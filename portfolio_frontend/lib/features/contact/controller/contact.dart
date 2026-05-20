@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/contact/model/connect_direct_model.dart';
+import 'package:portfolio/core/api_image.dart';
+import 'package:portfolio/features/contact/model/contact_content.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class Contact extends StatefulWidget {
-  const Contact({super.key});
+  const Contact({super.key, required this.items});
+
+  final List<ContactSocial> items;
 
   @override
   State<Contact> createState() => _ContactState();
@@ -18,7 +21,7 @@ class _ContactState extends State<Contact> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     barControllers = List.generate(
-      contact.length,
+      widget.items.length,
       (i) => AnimationController(
         vsync: this,
         duration: Duration(milliseconds: 700 + i * 150),
@@ -54,9 +57,9 @@ class _ContactState extends State<Contact> with TickerProviderStateMixin {
         mainAxisSpacing: 12,
         childAspectRatio: 2.8,
       ),
-      itemCount: contact.length,
+      itemCount: widget.items.length,
       itemBuilder: (context, index) {
-        final ContactModel item = contact[index];
+        final item = widget.items[index];
         return Container(
           decoration: BoxDecoration(
             color: AppColors.card,
@@ -66,11 +69,22 @@ class _ContactState extends State<Contact> with TickerProviderStateMixin {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset(
-                item.icon,
+              Image(
+                image: imageProviderFor(
+                  item.icon,
+                  fallbackAsset: 'assets/icons/github.png',
+                ),
                 width: 20,
                 height: 20,
                 color: AppColors.textSecondary,
+                errorBuilder: (context, error, stackTrace) {
+                  return Image.asset(
+                    'assets/icons/github.png',
+                    width: 20,
+                    height: 20,
+                    color: AppColors.textSecondary,
+                  );
+                },
               ),
               const SizedBox(width: 10),
               Text(

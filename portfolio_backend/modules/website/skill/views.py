@@ -1,10 +1,18 @@
 import os
-from modules.skill.models import TBL_SKILL
 from icb.core.db_session import get_db
 from main import website
-from fastapi import Depends, Query
+from fastapi import Depends, Query, Form, UploadFile, File, HTTPException
 from sqlalchemy.orm import Session
 import math
+from modules.location_id import generate_prefixed_id
+from datetime import datetime
+from modules.skill.models import (
+    TBL_SKILL,
+    TBL_SKILL_DELETED,
+    TBL_SKILL_HISTORY,
+    TBL_SKILL_REJECTED,
+    TBL_SKILL_UNAUTH,
+)
 
 @website.get("/skills", tags=["Skill"])
 async def get_skill(
@@ -45,4 +53,65 @@ async def get_skill(
             }
         },
         'error': {}
+    }
+
+
+def generate_id(db: Session) -> str:
+    result = generate_prefixed_id(db, [
+        TBL_SKILL,
+        TBL_SKILL_UNAUTH,
+        TBL_SKILL_HISTORY,
+        TBL_SKILL_DELETED,
+        TBL_SKILL_REJECTED,
+    ], "CAR")
+    if result is None:
+        raise HTTPException(status_code=500, detail="Failed to generate a unique ID")
+    return result
+
+@website.post("/skills", tags=["Skill"], status_code=201)
+async def create_skill(
+    name        : str     = Form(...,examples=[""]),
+    score       : str     = Form(...,examples=[""]),
+    description : str     = Form(...,examples=[""]),
+    active     : bool     = Form(True),
+    db          : Session = Depends(get_db),
+):
+    # 1. Generate a unique, prefixed ID
+    new_id = generate_id(db)
+
+    # 2. Insert the new record
+    new_item = TBL_SKILL(
+        id            = new_id,
+        name          = name,
+        score         = score,
+        description   = description,
+        active        = active,
+        company_id    = "SYSTEM",
+        branch_id     = "HQ",
+        store_id      = "",
+        re_version    = 0,
+        re_status     = "",
+        re_created_by = "",
+        re_updated_by = "",
+        re_is_public  = False,
+        flow_status   = "",
+        system_date   = "",
+        re_created_at = datetime.now(),
+    )
+    db.add(new_item)
+    db.commit()
+    db.refresh(new_item)
+    return {
+        "ok"     : True,
+        "status" : 201,
+        "title"  : "Skill",
+        "message": "Data created successfully",
+        "data"   : {
+            "id"         : new_item.id,
+            "name"       : new_item.name,
+            "score"      : new_item.score,
+            "description": new_item.description,
+            "active"     : new_item.active,
+        },
+        "error": {},
     }

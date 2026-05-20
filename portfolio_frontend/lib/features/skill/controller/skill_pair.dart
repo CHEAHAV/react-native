@@ -53,7 +53,7 @@ class SkillPair extends StatelessWidget {
             animation: animation,
             builder: (context, child) => FractionallySizedBox(
               alignment: Alignment.centerLeft,
-              widthFactor: animation.value * (skill.score / 10),
+              widthFactor: animation.value * (skill.score.toDouble() / 10),
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),

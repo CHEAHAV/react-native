@@ -41,8 +41,8 @@ website = FastAPI(
     swagger_ui_parameters={"docExpansion": "none", "filter": True, "tagsSorter": "alpha",},
 )
 
-if os.path.exists("static"):
-    app.mount("/static", StaticFiles(directory="static"), name="static")
+os.makedirs("static", exist_ok=True)
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 app.mount("/api/v1/website", website)
     

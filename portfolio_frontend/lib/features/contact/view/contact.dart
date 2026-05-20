@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/features/contact/controller/connect_direct.dart';
 import 'package:portfolio/features/contact/controller/contact.dart';
+import 'package:portfolio/features/contact/controller/contact_repository.dart';
 import 'package:portfolio/features/contact/controller/message.dart';
+import 'package:portfolio/features/contact/model/contact_content.dart';
 import 'package:portfolio/features/contact/model/work.dart';
-import 'package:portfolio/features/home/model/home_model.dart';
+import 'package:portfolio/features/home/model/headerdata.dart';
 import 'package:portfolio/shared/components/divider.dart';
 import 'package:portfolio/shared/style/style.dart';
 
@@ -15,53 +17,149 @@ class ContactPage extends StatefulWidget {
 }
 
 class _ContactPageState extends State<ContactPage> {
-  final HomeModel homeModel = HomeModel();
+  late Future<ContactContent> contactContentFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    contactContentFuture = _loadContactContent();
+  }
+
+  Future<ContactContent> _loadContactContent() {
+    return ContactRepository().loadContactContent();
+  }
+
+  void _retryLoadContactContent() {
+    setState(() {
+      contactContentFuture = _loadContactContent();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Row(
-          children: [
-            CircleAvatar(
-              backgroundImage: AssetImage(homeModel.headerdata.imageUrl),
-              radius: 20,
-            ),
-            SizedBox(width: 16),
-            Text(
-              homeModel.headerdata.name,
-              style: AppStyle.headline1.copyWith(fontSize: 18),
-            ),
-          ],
+    return RefreshIndicator(
+      onRefresh: () async {
+        setState(() {
+          contactContentFuture = _loadContactContent();
+        });
+        await contactContentFuture;
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Row(
+            children: [
+              CircleAvatar(
+                backgroundImage: AssetImage(headerdata.imageUrl),
+                radius: 20,
+              ),
+              SizedBox(width: 16),
+              Text(
+                headerdata.name,
+                style: AppStyle.headline1.copyWith(fontSize: 18),
+              ),
+            ],
+          ),
+          actions: [IconButton(onPressed: () {}, icon: Icon(headerdata.icon))],
+          bottom: PreferredSize(
+            preferredSize: Size.fromHeight(2),
+            child: AppDivider(),
+          ),
         ),
-        actions: [
-          IconButton(onPressed: () {}, icon: Icon(homeModel.headerdata.icon)),
-        ],
-        bottom: PreferredSize(
-          preferredSize: Size.fromHeight(2),
-          child: AppDivider(),
+        body: FutureBuilder<ContactContent>(
+          future: contactContentFuture,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            if (snapshot.hasError) {
+              return _ContactMessage(
+                title: 'Backend connection failed',
+                message:
+                    'Start the backend and check API_BASE_URL, then try again.',
+                actionLabel: 'Try again',
+                onActionPressed: _retryLoadContactContent,
+              );
+            }
+
+            final content = snapshot.data;
+            if (content == null || content.isEmpty) {
+              return const _ContactMessage(
+                title: 'No backend contact data yet',
+                message: 'Add active contact and social records first.',
+              );
+            }
+
+            return SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(title, style: AppStyle.headline2),
+                  SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 8,
+                      horizontal: 12,
+                    ),
+                    child: Text(
+                      description,
+                      style: AppStyle.bodyLarge,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  if (content.direct.isNotEmpty)
+                    ConnectDirect(items: content.direct),
+                  SizedBox(height: 10),
+                  if (content.social.isNotEmpty) Contact(items: content.social),
+                  SizedBox(height: 10),
+                  Message(),
+                ],
+              ),
+            );
+          },
         ),
       ),
-      body: SingleChildScrollView(
+    );
+  }
+}
+
+class _ContactMessage extends StatelessWidget {
+  const _ContactMessage({
+    required this.title,
+    required this.message,
+    this.actionLabel,
+    this.onActionPressed,
+  });
+
+  final String title;
+  final String message;
+  final String? actionLabel;
+  final VoidCallback? onActionPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(title, style: AppStyle.headline2),
-            SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-              child: Text(
-                description,
-                style: AppStyle.bodyLarge,
-                textAlign: TextAlign.center,
-              ),
+            Text(title, style: AppStyle.headline3, textAlign: TextAlign.center),
+            const SizedBox(height: 8),
+            Text(
+              message,
+              style: AppStyle.bodyMedium,
+              textAlign: TextAlign.center,
             ),
-            SizedBox(height: 20),
-            ConnectDirect(),
-            SizedBox(height: 10),
-            Contact(),
-            SizedBox(height: 10),
-            Message(),
+            if (actionLabel != null && onActionPressed != null) ...[
+              const SizedBox(height: 16),
+              TextButton.icon(
+                onPressed: onActionPressed,
+                icon: const Icon(Icons.refresh),
+                label: Text(actionLabel!),
+              ),
+            ],
           ],
         ),
       ),

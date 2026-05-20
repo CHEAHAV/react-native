@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/skill/model/dev_story_model.dart';
+import 'package:portfolio/features/skill/model/skill_content.dart';
+import 'package:portfolio/core/api_image.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class DevStory extends StatefulWidget {
-  const DevStory({super.key});
+  const DevStory({super.key, required this.stories});
+
+  final List<StoryContent> stories;
 
   @override
   State<DevStory> createState() => _DevStoryState();
@@ -11,19 +14,37 @@ class DevStory extends StatefulWidget {
 
 class _DevStoryState extends State<DevStory> with TickerProviderStateMixin {
   bool _expanded = false;
-  late List<AnimationController> _barControllers;
-  late List<Animation<double>> barAnimations;
+  List<AnimationController> _barControllers = [];
+  List<Animation<double>> barAnimations = [];
 
   @override
   void initState() {
     super.initState();
+    _setupAnimations(widget.stories.length);
+  }
+
+  @override
+  void didUpdateWidget(covariant DevStory oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.stories.length != widget.stories.length) {
+      _setupAnimations(widget.stories.length);
+    }
+  }
+
+  void _setupAnimations(int count) {
+    // Dispose old controllers if any
+    for (final c in _barControllers) {
+      c.dispose();
+    }
+
     _barControllers = List.generate(
-      devStory.length,
+      count,
       (i) => AnimationController(
         vsync: this,
         duration: Duration(milliseconds: 700 + i * 150),
       ),
     );
+
     barAnimations = _barControllers
         .map((c) => CurvedAnimation(parent: c, curve: Curves.easeOutCubic))
         .toList();
@@ -45,7 +66,10 @@ class _DevStoryState extends State<DevStory> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final story = devStory[0];
+    final stories = widget.stories;
+    if (stories.isEmpty) return const SizedBox.shrink();
+
+    final story = stories.first;
     final shortDesc = story.description.length > 80
         ? '${story.description.substring(0, 80)}...'
         : story.description;
@@ -76,7 +100,7 @@ class _DevStoryState extends State<DevStory> with TickerProviderStateMixin {
                 children: [
                   Text(
                     story.title,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
@@ -86,7 +110,7 @@ class _DevStoryState extends State<DevStory> with TickerProviderStateMixin {
                   const SizedBox(height: 10),
                   Text(
                     _expanded ? story.description : shortDesc,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 15,
                       height: 1.5,
@@ -97,7 +121,7 @@ class _DevStoryState extends State<DevStory> with TickerProviderStateMixin {
                     onTap: () => setState(() => _expanded = !_expanded),
                     child: Text(
                       _expanded ? 'Show Less' : '... Read More',
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: AppColors.accentGlow,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -108,34 +132,44 @@ class _DevStoryState extends State<DevStory> with TickerProviderStateMixin {
               ),
             ),
             const SizedBox(width: 16),
-            // Right: icon button
-            Column(
-              children: [
-                Container(
-                  width: 72,
-                  height: 72,
-                  decoration: BoxDecoration(
-                    color: AppColors.card,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.divider, width: 1),
+            // Right: icon
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.divider, width: 1),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image(
+                    image: imageProviderFor(
+                      story.iconImage,
+                      fallbackAsset: 'assets/icons/backend.png',
+                    ),
+                    width: 28,
+                    height: 28,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Image.asset(
+                        'assets/icons/backend.png',
+                        width: 28,
+                        height: 28,
+                      );
+                    },
                   ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(story.icon, color: AppColors.accentGlow, size: 28),
-                      const SizedBox(height: 4),
-                      Text(
-                        story.iconname,
-                        style: TextStyle(
-                          color: AppColors.textPrimary,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
+                  const SizedBox(height: 4),
+                  Text(
+                    story.iconName,
+                    style: const TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),

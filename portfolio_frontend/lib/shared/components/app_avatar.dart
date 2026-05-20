@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/core/api_image.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class AppAvatar extends StatelessWidget {
@@ -35,7 +36,10 @@ class AppAvatar extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(4),
           child: CircleAvatar(
-            backgroundImage: AssetImage(imageUrl),
+            backgroundImage: imageProviderFor(
+              imageUrl,
+              fallbackAsset: 'assets/images/profile.png',
+            ),
             radius: radius,
           ),
         ),

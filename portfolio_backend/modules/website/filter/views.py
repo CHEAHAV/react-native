@@ -1,10 +1,18 @@
 import os
-from modules.filter.models import TBL_FILTER
 from icb.core.db_session import get_db
 from main import website
-from fastapi import Depends, Query
+from fastapi import Depends, Query, Form, UploadFile, File, HTTPException
 from sqlalchemy.orm import Session
 import math
+from modules.location_id import generate_prefixed_id
+from datetime import datetime
+from modules.filter.models import (
+    TBL_FILTER,
+    TBL_FILTER_DELETED,
+    TBL_FILTER_HISTORY,
+    TBL_FILTER_REJECTED,
+    TBL_FILTER_UNAUTH,
+)
 
 @website.get("/filters", tags=["Filter"])
 async def get_filter(
@@ -43,4 +51,59 @@ async def get_filter(
             }
         },
         'error': {}
+    }
+
+
+def generate_id(db: Session) -> str:
+    result = generate_prefixed_id(db, [
+        TBL_FILTER,
+        TBL_FILTER_UNAUTH,
+        TBL_FILTER_HISTORY,
+        TBL_FILTER_DELETED,
+        TBL_FILTER_REJECTED,
+    ], "FIL")
+    if result is None:
+        raise HTTPException(status_code=500, detail="Failed to generate a unique ID")
+    return result
+
+@website.post("/filters", tags=["Filter"], status_code=201)
+async def create_filter(
+    name  : str  = Form(...,examples=[""]),
+    active: bool                 = Form(True),
+    db    : Session              = Depends(get_db),
+):
+    # 1. Generate a unique, prefixed ID
+    new_id = generate_id(db)
+
+    # 2. Insert the new record
+    new_item = TBL_FILTER(
+        id            = new_id,
+        name         = name,
+        active        = active,
+        company_id    = "SYSTEM",
+        branch_id     = "HQ",
+        store_id      = "",
+        re_version    = 0,
+        re_status     = "",
+        re_created_by = "",
+        re_updated_by = "",
+        re_is_public  = False,
+        flow_status   = "",
+        system_date   = "",
+        re_created_at = datetime.now(),
+    )
+    db.add(new_item)
+    db.commit()
+    db.refresh(new_item)
+    return {
+        "ok"     : True,
+        "status" : 201,
+        "title"  : "Filter",
+        "message": "Data created successfully",
+        "data"   : {
+            "id"         : new_item.id,
+            "name"      : new_item.name,
+            "active"     : new_item.active,
+        },
+        "error": {},
     }

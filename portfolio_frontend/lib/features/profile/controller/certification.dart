@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/profile/model/certification_model.dart';
+import 'package:portfolio/core/api_image.dart';
+import 'package:portfolio/features/profile/model/profile_content.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class Certification extends StatefulWidget {
-  const Certification({super.key});
+  const Certification({super.key, required this.items});
+
+  final List<ProfileCertification> items;
 
   @override
   State<Certification> createState() => _CertificationState();
@@ -19,7 +22,7 @@ class _CertificationState extends State<Certification>
   void initState() {
     super.initState();
     barControllers = List.generate(
-      certificationModel.length,
+      widget.items.length,
       (i) => AnimationController(
         vsync: this,
         duration: Duration(milliseconds: 700 + i * 150),
@@ -46,15 +49,17 @@ class _CertificationState extends State<Certification>
 
   @override
   Widget build(BuildContext context) {
+    if (widget.items.isEmpty) return const SizedBox.shrink();
+
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: SizedBox(
         height: 168,
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
-          itemCount: certificationModel.length,
+          itemCount: widget.items.length,
           itemBuilder: (context, index) {
-            final item = certificationModel[index];
+            final item = widget.items[index];
             return FadeTransition(
               opacity: barAnimations[index],
               child: SlideTransition(
@@ -92,10 +97,21 @@ class _CertificationState extends State<Certification>
                           ),
                           border: Border.all(color: AppColors.tileBorder),
                         ),
-                        child: Icon(
-                          item.icon,
-                          color: AppColors.accent,
-                          size: 24,
+                        child: Padding(
+                          padding: const EdgeInsets.all(9),
+                          child: Image(
+                            image: imageProviderFor(
+                              item.icon,
+                              fallbackAsset: 'assets/icons/resume.png',
+                            ),
+                            color: AppColors.accent,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Image.asset(
+                                'assets/icons/resume.png',
+                                color: AppColors.accent,
+                              );
+                            },
+                          ),
                         ),
                       ),
                       const SizedBox(height: 12),

@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/core/api_image.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class SkillTile extends StatelessWidget {
-  final String assetPath; 
+  final String assetPath;
   final String label;
 
-  const SkillTile({
-    super.key,
-    required this.assetPath,
-    required this.label,
-  });
+  const SkillTile({super.key, required this.assetPath, required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +33,21 @@ class SkillTile extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(assetPath, width: 36, height: 36),
+          Image(
+            image: imageProviderFor(
+              assetPath,
+              fallbackAsset: 'assets/icons/flutter.png',
+            ),
+            width: 36,
+            height: 36,
+            errorBuilder: (context, error, stackTrace) {
+              return Image.asset(
+                'assets/icons/flutter.png',
+                width: 36,
+                height: 36,
+              );
+            },
+          ),
           const SizedBox(height: 6),
           Text(
             label,

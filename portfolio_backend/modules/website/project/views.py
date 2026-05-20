@@ -1,10 +1,20 @@
 import os
-from modules.project.models import TBL_PROJECT
+import shutil
+import math
+from typing import Optional
 from icb.core.db_session import get_db
 from main import website
-from fastapi import Depends, Query
+from fastapi import Depends, Query, Form, UploadFile, File, HTTPException
 from sqlalchemy.orm import Session
-import math
+from modules.location_id import generate_prefixed_id
+from datetime import datetime
+from modules.project.models import (
+    TBL_PROJECT,
+    TBL_PROJECT_DELETED,
+    TBL_PROJECT_HISTORY,
+    TBL_PROJECT_REJECTED,
+    TBL_PROJECT_UNAUTH,
+)
 
 @website.get("/projects", tags=["Project"])
 async def get_project(
@@ -48,4 +58,86 @@ async def get_project(
             }
         },
         'error': {}
+    }
+
+
+IMAGE_DIR = "static/images/Project"
+os.makedirs(IMAGE_DIR, exist_ok=True)
+
+def generate_id(db: Session) -> str:
+    result = generate_prefixed_id(db, [
+        TBL_PROJECT,
+        TBL_PROJECT_UNAUTH,
+        TBL_PROJECT_HISTORY,
+        TBL_PROJECT_DELETED,
+        TBL_PROJECT_REJECTED,
+    ], "PRO")
+    if result is None:
+        raise HTTPException(status_code=500, detail="Failed to generate a unique ID")
+    return result
+
+
+def save_image(image: UploadFile) -> str:
+    if not image.filename:
+        raise HTTPException(status_code=400, detail="Uploaded file has no filename")
+
+    dest = os.path.join(IMAGE_DIR, image.filename)
+    with open(dest, "wb") as f:
+        shutil.copyfileobj(image.file, f)
+    return image.filename
+
+@website.post("/projects", tags=["Project"], status_code=201)
+async def create_project(
+    name        : str                  = Form(...,examples=[""]),
+    description : str                  = Form(...,examples=[""]),
+    image       : Optional[UploadFile] = File(None),
+    active     : bool                  = Form(True),
+    db          : Session              = Depends(get_db),
+):
+    # 1. Generate a unique, prefixed ID
+    new_id = generate_id(db)
+
+    # 2. Persist the image (if provided)
+    image_filename: Optional[str] = None
+    if image and image.filename:
+        image_filename = save_image(image)
+
+    # 3. Insert the new record
+    new_item = TBL_PROJECT(
+        id            = new_id,
+        name          = name,
+        description   = description,
+        image         = image_filename,
+        active        = active,
+        company_id    = "SYSTEM",
+        branch_id     = "HQ",
+        store_id      = "",
+        re_version    = 0,
+        re_status     = "",
+        re_created_by = "",
+        re_updated_by = "",
+        re_is_public  = False,
+        flow_status   = "",
+        system_date   = "",
+        re_created_at = datetime.now(),
+    )
+    db.add(new_item)
+    db.commit()
+    db.refresh(new_item)
+
+    base_url = os.getenv("APP_URL", "")
+    return {
+        "ok"     : True,
+        "status" : 201,
+        "title"  : "Project",
+        "message": "Data created successfully",
+        "data"   : {
+            "id"         : new_item.id,
+            "name"       : new_item.name,
+            "description": new_item.description,
+            "image"      : new_item.image,
+            "active"     : new_item.active,
+            "image_link": f"{base_url}/static/images/Project/{new_item.image}" if new_item.image else "",
+        },
+        "error": {},
     }

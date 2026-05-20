@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:portfolio/features/skill/model/skill_item.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
-
 class ExpertiseTabBar extends StatefulWidget {
   final ValueChanged<int> onTabSelected;
 
@@ -26,7 +25,7 @@ class _ExpertiseTabBarState extends State<ExpertiseTabBar> {
             return GestureDetector(
               onTap: () {
                 setState(() => _selectedTab = i);
-                widget.onTabSelected(i); 
+                widget.onTabSelected(i);
               },
               child: Column(
                 children: [

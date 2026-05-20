@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/skill/model/dev_story_model.dart';
+import 'package:portfolio/features/profile/model/profile_content.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class ExperienceHistory extends StatefulWidget {
-  const ExperienceHistory({super.key});
+  const ExperienceHistory({super.key, required this.stories});
+
+  final List<ProfileStory> stories;
 
   @override
   State<ExperienceHistory> createState() => _ExperienceHistoryState();
@@ -19,7 +21,7 @@ class _ExperienceHistoryState extends State<ExperienceHistory>
   void initState() {
     super.initState();
     barControllers = List.generate(
-      devStory.length,
+      widget.stories.length,
       (i) => AnimationController(
         vsync: this,
         duration: Duration(milliseconds: 700 + i * 150),
@@ -46,6 +48,10 @@ class _ExperienceHistoryState extends State<ExperienceHistory>
 
   @override
   Widget build(BuildContext context) {
+    if (widget.stories.isEmpty) return const SizedBox.shrink();
+
+    final story = widget.stories.first;
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -68,10 +74,10 @@ class _ExperienceHistoryState extends State<ExperienceHistory>
             // Header row: icon + // Title
             Row(
               children: [
-                Icon(terminalicon, color: AppColors.accentDim, size: 18),
+                Icon(Icons.terminal, color: AppColors.accentDim, size: 18),
                 const SizedBox(width: 8),
                 Text(
-                  '// ${devStory[0].title}',
+                  '// ${story.title}',
                   style: TextStyle(
                     color: AppColors.accentDim,
                     fontSize: 14,
@@ -84,7 +90,7 @@ class _ExperienceHistoryState extends State<ExperienceHistory>
             const SizedBox(height: 14),
             // Description
             Text(
-              devStory[0].description,
+              story.description,
               style: TextStyle(
                 color: AppColors.textSecondary,
                 fontSize: 14,

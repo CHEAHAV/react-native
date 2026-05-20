@@ -53,7 +53,7 @@ class FullWidthSkill extends StatelessWidget {
               animation: barAnimation,
               builder: (context, child) => FractionallySizedBox(
                 alignment: Alignment.centerLeft,
-                widthFactor: barAnimation.value * (skillItem.score / 10),
+                widthFactor: barAnimation.value * (skillItem.score.toDouble() / 10),
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(4),

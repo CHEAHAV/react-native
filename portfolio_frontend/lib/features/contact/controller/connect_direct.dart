@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/contact/model/connect_direct_model.dart';
+import 'package:portfolio/core/api_image.dart';
+import 'package:portfolio/features/contact/model/contact_content.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class ConnectDirect extends StatefulWidget {
-  const ConnectDirect({super.key});
+  const ConnectDirect({super.key, required this.items});
+
+  final List<ContactDirect> items;
 
   @override
   State<ConnectDirect> createState() => _ConnectDirectState();
@@ -18,8 +21,21 @@ class _ConnectDirectState extends State<ConnectDirect>
   @override
   void initState() {
     super.initState();
+    _setupAnimations();
+  }
+
+  @override
+  void didUpdateWidget(covariant ConnectDirect oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.items.length != widget.items.length) {
+      _disposeAnimations();
+      _setupAnimations();
+    }
+  }
+
+  void _setupAnimations() {
     barControllers = List.generate(
-      connectDirectModel.length,
+      widget.items.length,
       (i) => AnimationController(
         vsync: this,
         duration: Duration(milliseconds: 700 + i * 150),
@@ -36,11 +52,15 @@ class _ConnectDirectState extends State<ConnectDirect>
     }
   }
 
-  @override
-  void dispose() {
+  void _disposeAnimations() {
     for (final c in barControllers) {
       c.dispose();
     }
+  }
+
+  @override
+  void dispose() {
+    _disposeAnimations();
     super.dispose();
   }
 
@@ -66,7 +86,7 @@ class _ConnectDirectState extends State<ConnectDirect>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              connect,
+              'Connect Directly',
               style: TextStyle(
                 color: AppColors.textPrimary,
                 fontSize: 24,
@@ -74,7 +94,7 @@ class _ConnectDirectState extends State<ConnectDirect>
               ),
             ),
             const SizedBox(height: 20),
-            ...connectDirectModel.map(
+            ...widget.items.map(
               (item) => Padding(
                 padding: const EdgeInsets.only(bottom: 16),
                 child: Row(
@@ -87,10 +107,21 @@ class _ConnectDirectState extends State<ConnectDirect>
                         color: AppColors.divider,
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(
-                        item.icon,
-                        color: AppColors.accentGlow,
-                        size: 22,
+                      child: Padding(
+                        padding: const EdgeInsets.all(13),
+                        child: Image(
+                          image: imageProviderFor(
+                            item.icon,
+                            fallbackAsset: 'assets/icons/phone.png',
+                          ),
+                          color: AppColors.accentGlow,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Image.asset(
+                              'assets/icons/phone.png',
+                              color: AppColors.accentGlow,
+                            );
+                          },
+                        ),
                       ),
                     ),
                     const SizedBox(width: 16),

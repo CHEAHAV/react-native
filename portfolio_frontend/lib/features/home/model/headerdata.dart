@@ -11,3 +11,9 @@ class HeaderData {
     required this.icon,
   });
 }
+
+const HeaderData headerdata = HeaderData(
+  name: 'Portfolio',
+  imageUrl: 'assets/images/profile.png',
+  icon: Icons.search,
+);

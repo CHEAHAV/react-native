@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/core/api_image.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class ProfileCard extends StatelessWidget {
   final String assetPath;
 
-  const ProfileCard({super.key, required this.assetPath}); 
+  const ProfileCard({super.key, required this.assetPath});
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +38,16 @@ class ProfileCard extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(18),
-        child: Image.asset(assetPath, fit: BoxFit.cover),
+        child: Image(
+          image: imageProviderFor(
+            assetPath,
+            fallbackAsset: 'assets/images/profile.png',
+          ),
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) {
+            return Image.asset('assets/images/profile.png', fit: BoxFit.cover);
+          },
+        ),
       ),
     );
   }

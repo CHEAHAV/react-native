@@ -10,8 +10,8 @@ class TextFormArray extends StatelessWidget {
     return SizedBox(
       height: 150,
       child: TextFormField(
-        maxLines: null, 
-        expands: true, 
+        maxLines: null,
+        expands: true,
         textAlignVertical: TextAlignVertical.top,
         style: TextStyle(color: AppColors.textPrimary),
         decoration: InputDecoration(

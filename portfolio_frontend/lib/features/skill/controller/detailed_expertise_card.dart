@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/features/skill/model/skill_item.dart';
-import 'package:portfolio/shared/components/full_width_skill.dart';
-import 'package:portfolio/shared/components/skill_pair.dart';
+import 'package:portfolio/features/skill/controller/full_width_skill.dart';
+import 'package:portfolio/features/skill/controller/skill_pair.dart';
 import 'package:portfolio/shared/components/tab_bar.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class DetailedExpertiseCard extends StatefulWidget {
-  const DetailedExpertiseCard({super.key});
+  const DetailedExpertiseCard({super.key, required this.skills});
+
+  final List<SkillItem> skills;
 
   @override
   State<DetailedExpertiseCard> createState() => _DetailedExpertiseCardState();
@@ -21,8 +23,23 @@ class _DetailedExpertiseCardState extends State<DetailedExpertiseCard>
   @override
   void initState() {
     super.initState();
+    _setupAnimations(widget.skills.length);
+  }
+
+  @override
+  void didUpdateWidget(covariant DetailedExpertiseCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.skills.length != widget.skills.length) {
+      for (final c in _barControllers) {
+        c.dispose();
+      }
+      _setupAnimations(widget.skills.length);
+    }
+  }
+
+  void _setupAnimations(int count) {
     _barControllers = List.generate(
-      skillItems.length,
+      count,
       (i) => AnimationController(
         vsync: this,
         duration: Duration(milliseconds: 700 + i * 150),
@@ -49,6 +66,8 @@ class _DetailedExpertiseCardState extends State<DetailedExpertiseCard>
 
   @override
   Widget build(BuildContext context) {
+    final skills = widget.skills;
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -83,17 +102,28 @@ class _DetailedExpertiseCardState extends State<DetailedExpertiseCard>
           ),
           const SizedBox(height: 20),
 
-          if (skillItems.length >= 2)
+          if (skills.isEmpty)
+            const Text(
+              'No backend skills yet.',
+              style: TextStyle(color: AppColors.textSub, fontSize: 13),
+            ),
+          if (skills.length == 1)
+            FullWidthSkill(
+              skillItem: skills[0],
+              index: 0,
+              barAnimation: _barAnimations[0],
+            ),
+          if (skills.length >= 2)
             SkillPair(
-              left: skillItems[0],
-              right: skillItems[1],
+              left: skills[0],
+              right: skills[1],
               leftAnimation: _barAnimations[0],
               rightAnimation: _barAnimations[1],
             ),
           ...List.generate(
-            skillItems.length > 2 ? skillItems.length - 2 : 0,
+            skills.length > 2 ? skills.length - 2 : 0,
             (i) => FullWidthSkill(
-              skillItem: skillItems[i + 2],
+              skillItem: skills[i + 2],
               index: i + 2,
               barAnimation: _barAnimations[i + 2],
             ),

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/profile/model/career_timeline_model.dart';
-import 'package:portfolio/features/profile/model/study_timeline_model.dart';
+import 'package:portfolio/features/profile/model/profile_content.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class StudyTimeline extends StatefulWidget {
-  const StudyTimeline({super.key});
+  const StudyTimeline({super.key, required this.items});
+
+  final List<ProfileTimeline> items;
 
   @override
   State<StudyTimeline> createState() => _StudyTimelineState();
@@ -19,7 +20,7 @@ class _StudyTimelineState extends State<StudyTimeline>
   void initState() {
     super.initState();
     barControllers = List.generate(
-      studyTimeLine.length,
+      widget.items.length,
       (i) => AnimationController(
         vsync: this,
         duration: Duration(milliseconds: 700 + i * 150),
@@ -46,6 +47,8 @@ class _StudyTimelineState extends State<StudyTimeline>
 
   @override
   Widget build(BuildContext context) {
+    if (widget.items.isEmpty) return const SizedBox.shrink();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -60,7 +63,7 @@ class _StudyTimelineState extends State<StudyTimeline>
                   Container(
                     width: 1.5,
                     // Approximate height; stretches with content
-                    height: studyTimeLine.length * 250,
+                    height: widget.items.length * 250,
                     color: AppColors.accentGlow,
                   ),
                 ],
@@ -69,9 +72,9 @@ class _StudyTimelineState extends State<StudyTimeline>
 
             Expanded(
               child: Column(
-                children: List.generate(studyTimeLine.length, (index) {
-                  final item = studyTimeLine[index];
-                  final isLast = index == studyTimeLine.length - 1;
+                children: List.generate(widget.items.length, (index) {
+                  final item = widget.items[index];
+                  final isLast = index == widget.items.length - 1;
 
                   return FadeTransition(
                     opacity: barAnimations[index],
@@ -94,7 +97,9 @@ class _StudyTimelineState extends State<StudyTimeline>
                                 color: AppColors.accentDim,
                                 boxShadow: [
                                   BoxShadow(
-                                    color:AppColors.accentGlow.withValues(alpha: 0.4),
+                                    color: AppColors.accentGlow.withValues(
+                                      alpha: 0.4,
+                                    ),
                                     blurRadius: 6,
                                   ),
                                 ],
@@ -116,7 +121,9 @@ class _StudyTimelineState extends State<StudyTimeline>
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color:AppColors.bgColor.withValues(alpha: 0.4),
+                                    color: AppColors.bgColor.withValues(
+                                      alpha: 0.4,
+                                    ),
                                     blurRadius: 20,
                                     offset: const Offset(0, 6),
                                   ),
@@ -134,7 +141,7 @@ class _StudyTimelineState extends State<StudyTimeline>
                                         child: Text(
                                           item.title,
                                           style: const TextStyle(
-                                            color:AppColors.textPrimary,
+                                            color: AppColors.textPrimary,
                                             fontSize: 16,
                                             fontWeight: FontWeight.w700,
                                             letterSpacing: 0.2,
@@ -146,7 +153,7 @@ class _StudyTimelineState extends State<StudyTimeline>
                                       Text(
                                         item.date,
                                         style: const TextStyle(
-                                          color:AppColors.neutral,
+                                          color: AppColors.neutral,
                                           fontSize: 11.5,
                                           fontWeight: FontWeight.w500,
                                           letterSpacing: 0.4,
@@ -181,41 +188,6 @@ class _StudyTimelineState extends State<StudyTimeline>
                                   ),
 
                                   // Subject chips — first card only
-                                  if (index == 0) ...[
-                                    const SizedBox(height: 14),
-                                    Wrap(
-                                      spacing: 8,
-                                      runSpacing: 8,
-                                      children: subjects
-                                          .map(
-                                            (tag) => Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                    horizontal: 12,
-                                                    vertical: 5,
-                                                  ),
-                                              decoration: BoxDecoration(
-                                                color: AppColors.card,
-                                                borderRadius:
-                                                    BorderRadius.circular(20),
-                                                border: Border.all(
-                                                  color:AppColors.accentDim,
-                                                  width: 1,
-                                                ),
-                                              ),
-                                              child: Text(
-                                                tag,
-                                                style: const TextStyle(
-                                                  color:AppColors.textPrimary,
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w500,
-                                                ),
-                                              ),
-                                            ),
-                                          )
-                                          .toList(),
-                                    ),
-                                  ],
                                 ],
                               ),
                             ),

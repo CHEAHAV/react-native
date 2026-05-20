@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/home/model/home_model.dart';
+import 'package:portfolio/core/api_image.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class ProfileController extends StatelessWidget {
-  const ProfileController({super.key});
+  const ProfileController({super.key, required this.image});
+
+  final String image;
 
   @override
   Widget build(BuildContext context) {
-    HomeModel homeModel = HomeModel();
     return Center(
       child: Stack(
         children: [
@@ -19,7 +20,10 @@ class ProfileController extends StatelessWidget {
             ),
             child: CircleAvatar(
               radius: 55,
-              backgroundImage: AssetImage(homeModel.info.image),
+              backgroundImage: imageProviderFor(
+                image,
+                fallbackAsset: 'assets/images/profile.png',
+              ),
             ),
           ),
           Positioned(

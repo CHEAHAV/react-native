@@ -5,6 +5,6 @@ class NavigationController extends ChangeNotifier {
 
   void onTabTapped(int index) {
     currentTabIndex = index;
-    notifyListeners(); 
+    notifyListeners();
   }
 }

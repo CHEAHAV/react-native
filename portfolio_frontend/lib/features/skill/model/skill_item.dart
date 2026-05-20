@@ -1,6 +1,6 @@
 class SkillItem {
   final String name;
-  final int score;
+  final num score;
   final String description;
 
   const SkillItem({
@@ -9,25 +9,6 @@ class SkillItem {
     required this.description,
   });
 }
-
-const List<SkillItem> skillItems = [
-  SkillItem(
-    name: 'Python',
-    score: 8,
-    description: 'Advanced data processing, REST APIs, and backend...',
-  ),
-  SkillItem(
-    name: 'Flutter',
-    score: 9,
-    description: 'Cross-platform mobile apps, complex UI animations, state...',
-  ),
-  SkillItem(
-    name: 'FastAPI',
-    score: 5,
-    description:
-        'Building fast, asynchronous Python APIs with automatic interactive documentation.',
-  ),
-];
 
 const List<String> tabs = ['SKILLS', 'PROJECTS', 'TIMELINE', 'REVIEWS'];
 
