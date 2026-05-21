@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/api_image.dart';
-import 'package:portfolio/features/home/controller/home_repository.dart';
+import 'package:portfolio/API/controller/api_repository.dart';
+import 'package:portfolio/API/core/api_image.dart';
+import 'package:portfolio/API/model/api_model.dart';
+import 'package:portfolio/API/model/info.dart';
 import 'package:portfolio/features/home/model/headerdata.dart';
-import 'package:portfolio/features/home/model/home_content.dart';
 import 'package:portfolio/shared/components/app_avatar.dart';
 import 'package:portfolio/shared/components/appsearch_bar.dart';
 import 'package:portfolio/shared/components/divider.dart';
@@ -22,8 +23,8 @@ class _HomePageState extends State<HomePage>
   final TextEditingController searchController = TextEditingController();
   late AnimationController controller;
   late Animation<double> fadeIn;
-  late Future<HomeContent> homeContentFuture;
-  Map<String, dynamic>? _info;
+  late Future<ApiModel> apiModelFuture;
+  Info? _info;
 
   @override
   void initState() {
@@ -33,7 +34,7 @@ class _HomePageState extends State<HomePage>
       duration: const Duration(milliseconds: 800),
     )..forward();
     fadeIn = CurvedAnimation(parent: controller, curve: Curves.easeOut);
-    homeContentFuture = _loadHomeContent();
+    apiModelFuture = loadApiModel();
   }
 
   @override
@@ -43,13 +44,13 @@ class _HomePageState extends State<HomePage>
     super.dispose();
   }
 
-  Future<HomeContent> _loadHomeContent() {
-    return HomeRepository().loadHomeContent();
+  Future<ApiModel> loadApiModel() {
+    return ApiRepository().loadApiModel();
   }
 
   void _retryLoadHomeContent() {
     setState(() {
-      homeContentFuture = _loadHomeContent();
+      apiModelFuture = loadApiModel();
     });
   }
 
@@ -58,9 +59,9 @@ class _HomePageState extends State<HomePage>
     return RefreshIndicator(
       onRefresh: () async {
         setState(() {
-          homeContentFuture = _loadHomeContent();
+          apiModelFuture = loadApiModel();
         });
-        await homeContentFuture;
+        await apiModelFuture;
       },
       child: Scaffold(
         appBar: AppBar(
@@ -68,7 +69,7 @@ class _HomePageState extends State<HomePage>
             children: [
               CircleAvatar(
                 backgroundImage: _info != null
-                    ? NetworkImage(_info!['image'] as String)
+                    ? NetworkImage(_info!.image)
                     : null,
                 radius: 20,
                 child: _info == null
@@ -82,7 +83,9 @@ class _HomePageState extends State<HomePage>
               ),
             ],
           ),
-          actions: [IconButton(onPressed: () {}, icon: Icon(headerdata[0].icon))],
+          actions: [
+            IconButton(onPressed: () {}, icon: Icon(headerdata[0].icon)),
+          ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(1),
             child: AppDivider(),
@@ -90,8 +93,8 @@ class _HomePageState extends State<HomePage>
         ),
         body: FadeTransition(
           opacity: fadeIn,
-          child: FutureBuilder<HomeContent>(
-            future: homeContentFuture,
+          child: FutureBuilder<ApiModel>(
+            future: apiModelFuture,
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Center(child: CircularProgressIndicator());
@@ -114,12 +117,17 @@ class _HomePageState extends State<HomePage>
                   message: 'Add active home records in the backend first.',
                 );
               }
-
-              final filters = content.filters;
+              final filters = content.filter;
               final mycore = content.mycore;
               final projects = content.project;
-              final info = content.info;
-              if (_info == null && info != null) {
+              final info = content.info.isNotEmpty ? content.info.first : null;
+              if (info == null) {
+                return const _HomeMessage(
+                  title: 'No profile info yet',
+                  message: 'Add an info record in the backend first.',
+                );
+              }
+              if (_info == null) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   setState(() => _info = info);
                 });
@@ -136,7 +144,7 @@ class _HomePageState extends State<HomePage>
                         hinttext: 'Search Projects & Skills...',
                         prefixicon: const Icon(Icons.search, size: 24),
                       ),
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
                       if (filters.isNotEmpty)
                         SizedBox(
                           height: 35,
@@ -144,6 +152,7 @@ class _HomePageState extends State<HomePage>
                             scrollDirection: Axis.horizontal,
                             itemCount: filters.length,
                             itemBuilder: (context, index) {
+                              final filter = filters[index];
                               return Container(
                                 margin: const EdgeInsets.only(right: 8),
                                 padding: const EdgeInsets.symmetric(
@@ -157,61 +166,63 @@ class _HomePageState extends State<HomePage>
                                     color: AppColors.borderColor,
                                   ),
                                 ),
+                                // FIX: use typed field, not cast to String
                                 child: Text(
-                                  filters[index],
+                                  filter.name,
                                   style: AppStyle.label,
                                 ),
                               );
                             },
                           ),
                         ),
-                      SizedBox(height: 10),
-                      if (info != null)
-                        Container(
-                          height: 460,
-                          width: MediaQuery.of(context).size.width,
-                          decoration: BoxDecoration(color: AppColors.cardColor),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  info['name'] as String,
-                                  style: AppStyle.headline1,
+                      const SizedBox(height: 10),
+                      Container(
+                        height: 460,
+                        width: MediaQuery.of(context).size.width,
+                        decoration: BoxDecoration(color: AppColors.cardColor),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // FIX: use typed Info fields directly
+                              Text(
+                                info.name,
+                                style: AppStyle.headline1,
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                info.description,
+                                style: AppStyle.headline3,
+                              ),
+                              const SizedBox(height: 10),
+                              AppTextButton(
+                                text: 'Contact Me',
+                                onPressed: () {},
+                                icon: Icons.arrow_forward_ios,
+                              ),
+                              const SizedBox(height: 20),
+                              Center(
+                                child: AppAvatar(
+                                  imageUrl: info.image,
+                                  radius: 120,
                                 ),
-                                SizedBox(height: 10),
-                                Text(
-                                  info['description'] as String,
-                                  style: AppStyle.headline3,
-                                ),
-                                SizedBox(height: 10),
-                                AppTextButton(
-                                  text: info['button'] as String,
-                                  onPressed: () {},
-                                  icon: Icons.arrow_forward_ios,
-                                ),
-                                SizedBox(height: 20),
-                                Center(
-                                  child: AppAvatar(
-                                    imageUrl: info['image'] as String,
-                                    radius: 120,
-                                  ),
-                                ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
                         ),
+                      ),
                       if (mycore.isNotEmpty) ...[
-                        SizedBox(height: 20),
+                        const SizedBox(height: 20),
                         Text("My Core Competencies", style: AppStyle.headline3),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         SizedBox(
                           height: 80,
                           child: ListView.builder(
                             scrollDirection: Axis.horizontal,
                             itemCount: mycore.length,
                             itemBuilder: (context, index) {
+                              // FIX: typed MyCore object
                               final item = mycore[index];
                               return Container(
                                 width: 140,
@@ -232,7 +243,7 @@ class _HomePageState extends State<HomePage>
                                   children: [
                                     Image(
                                       image: imageProviderFor(
-                                        item['image'] as String,
+                                        item.image,
                                         fallbackAsset:
                                             'assets/icons/backend.png',
                                       ),
@@ -240,16 +251,16 @@ class _HomePageState extends State<HomePage>
                                       height: 24,
                                       errorBuilder:
                                           (context, error, stackTrace) {
-                                            return Image.asset(
-                                              'assets/icons/backend.png',
-                                              width: 24,
-                                              height: 24,
-                                            );
-                                          },
+                                        return Image.asset(
+                                          'assets/icons/backend.png',
+                                          width: 24,
+                                          height: 24,
+                                        );
+                                      },
                                     ),
-                                    SizedBox(height: 4),
+                                    const SizedBox(height: 4),
                                     Text(
-                                      item['name'] as String,
+                                      item.name,
                                       style: AppStyle.label,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
@@ -262,83 +273,78 @@ class _HomePageState extends State<HomePage>
                         ),
                       ],
                       if (projects.isNotEmpty) ...[
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         Text("Featured Project", style: AppStyle.headline3),
-                        SizedBox(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8),
-                            child: ListView.builder(
-                              shrinkWrap: true,
-                              physics: NeverScrollableScrollPhysics(),
-                              itemCount: projects.length,
-                              itemBuilder: (context, index) {
-                                final item = projects[index];
-                                return Container(
-                                  margin: const EdgeInsets.only(bottom: 12),
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.cardColor,
-                                    borderRadius: BorderRadius.circular(16),
-                                    border: Border.all(
-                                      color: AppColors.borderColor,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: projects.length,
+                            itemBuilder: (context, index) {
+                              final item = projects[index];
+                              return Container(
+                                margin: const EdgeInsets.only(bottom: 12),
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: AppColors.cardColor,
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(
+                                    color: AppColors.borderColor,
+                                  ),
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: Image(
+                                        image: imageProviderFor(
+                                          item.image,
+                                          fallbackAsset:
+                                              'assets/images/computer.png',
+                                        ),
+                                        width: 90,
+                                        height: 90,
+                                        fit: BoxFit.cover,
+                                        errorBuilder:
+                                            (context, error, stackTrace) {
+                                          return Image.asset(
+                                            'assets/images/computer.png',
+                                            width: 90,
+                                            height: 90,
+                                            fit: BoxFit.cover,
+                                          );
+                                        },
+                                      ),
                                     ),
-                                  ),
-                                  child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      ClipRRect(
-                                        borderRadius: BorderRadius.circular(12),
-                                        child: Image(
-                                          image: imageProviderFor(
-                                            item['image'] as String,
-                                            fallbackAsset:
-                                                'assets/images/computer.png',
+                                    const SizedBox(width: 16),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            item.name,
+                                            style: AppStyle.bodyLarge.copyWith(
+                                              fontWeight: FontWeight.w700,
+                                              color: AppColors.textPrimary,
+                                            ),
                                           ),
-                                          width: 90,
-                                          height: 90,
-                                          fit: BoxFit.cover,
-                                          errorBuilder:
-                                              (context, error, stackTrace) {
-                                                return Image.asset(
-                                                  'assets/images/computer.png',
-                                                  width: 90,
-                                                  height: 90,
-                                                  fit: BoxFit.cover,
-                                                );
-                                              },
-                                        ),
+                                          const SizedBox(height: 6),
+                                          Text(
+                                            item.description,
+                                            style: AppStyle.bodyMedium,
+                                            maxLines: 3,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ],
                                       ),
-                                      SizedBox(width: 16),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              item['name'] as String,
-                                              style: AppStyle.bodyLarge
-                                                  .copyWith(
-                                                    fontWeight: FontWeight.w700,
-                                                    color:
-                                                        AppColors.textPrimary,
-                                                  ),
-                                            ),
-                                            SizedBox(height: 6),
-                                            Text(
-                                              item['description'] as String,
-                                              style: AppStyle.bodyMedium,
-                                              maxLines: 3,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
                           ),
                         ),
                       ],

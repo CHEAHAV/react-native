@@ -1,5 +1,5 @@
-import 'package:portfolio/core/api_client.dart';
-import 'package:portfolio/core/api_config.dart';
+import 'package:portfolio/API/core/api_client.dart';
+import 'package:portfolio/API/core/api_config.dart';
 import 'package:portfolio/features/profile/model/profile_content.dart';
 
 class ProfileRepository {

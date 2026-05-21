@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/api_image.dart';
+import 'package:portfolio/API/core/api_image.dart';
+import 'package:portfolio/API/model/certification.dart';
+import 'package:portfolio/API/model/project.dart';
+import 'package:portfolio/API/model/skill.dart';
 import 'package:portfolio/features/skill/model/skill_item.dart';
 import 'package:portfolio/features/skill/controller/full_width_skill.dart';
 import 'package:portfolio/features/skill/controller/skill_pair.dart';
@@ -10,14 +13,14 @@ import 'package:portfolio/shared/theme/colors.dart';
 class DetailedExpertiseCard extends StatefulWidget {
   const DetailedExpertiseCard({
     super.key,
-    required this.skills,
-    required this.projects,
-    required this.certifications,
+    required this.skill,
+    required this.project,
+    required this.certification,
   });
 
-  final List<SkillItem> skills;
-  final List<Map<String, dynamic>> projects;
-  final List<Map<String, dynamic>> certifications;
+  final List<Skill> skill;
+  final List<Project> project;
+  final List<Certification> certification;
 
   @override
   State<DetailedExpertiseCard> createState() => _DetailedExpertiseCardState();
@@ -32,17 +35,17 @@ class _DetailedExpertiseCardState extends State<DetailedExpertiseCard>
   @override
   void initState() {
     super.initState();
-    _setupAnimations(widget.skills.length);
+    _setupAnimations(widget.skill.length);
   }
 
   @override
   void didUpdateWidget(covariant DetailedExpertiseCard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.skills.length != widget.skills.length) {
+    if (oldWidget.skill.length != widget.skill.length) {
       for (final c in _barControllers) {
         c.dispose();
       }
-      _setupAnimations(widget.skills.length);
+      _setupAnimations(widget.skill.length);
     }
   }
 
@@ -75,9 +78,9 @@ class _DetailedExpertiseCardState extends State<DetailedExpertiseCard>
 
   @override
   Widget build(BuildContext context) {
-    final skills = widget.skills;
-    final projects = widget.projects;
-    final certifications = widget.certifications;
+    final skill = widget.skill;
+    final project = widget.project;
+    final certification = widget.certification;
 
     return Container(
       width: double.infinity,
@@ -114,10 +117,10 @@ class _DetailedExpertiseCardState extends State<DetailedExpertiseCard>
           const SizedBox(height: 20),
 
           if (selectedTab == 0)
-            _SkillList(skills: skills, animations: _barAnimations),
-          if (selectedTab == 1) _ProjectList(projects: projects),
+            _SkillList(skill: skill, animations: _barAnimations),
+          if (selectedTab == 1) _ProjectList(project: project),
           if (selectedTab == 2)
-            CertificationList(certifications: certifications),
+            CertificationList(certification: certification),
           if (selectedTab > 2)
             const Text(
               'No backend data for this tab yet.',
@@ -130,39 +133,39 @@ class _DetailedExpertiseCardState extends State<DetailedExpertiseCard>
 }
 
 class _SkillList extends StatelessWidget {
-  const _SkillList({required this.skills, required this.animations});
+  const _SkillList({required this.skill, required this.animations});
 
-  final List<SkillItem> skills;
+  final List<Skill> skill;
   final List<Animation<double>> animations;
 
   @override
   Widget build(BuildContext context) {
-    if (skills.isEmpty) {
+    if (skill.isEmpty) {
       return const Text(
-        'No backend skills yet.',
+        'No backend skill yet.',
         style: TextStyle(color: AppColors.textSub, fontSize: 13),
       );
     }
 
     return Column(
       children: [
-        if (skills.length == 1)
+        if (skill.length == 1)
           FullWidthSkill(
-            skillItem: skills[0],
+            skill: skill[0],
             index: 0,
             barAnimation: animations[0],
           ),
-        if (skills.length >= 2)
+        if (skill.length >= 2)
           SkillPair(
-            left: skills[0],
-            right: skills[1],
+            left: skill[0],
+            right: skill[1],
             leftAnimation: animations[0],
             rightAnimation: animations[1],
           ),
         ...List.generate(
-          skills.length > 2 ? skills.length - 2 : 0,
+          skill.length > 2 ? skill.length - 2 : 0,
           (i) => FullWidthSkill(
-            skillItem: skills[i + 2],
+            skill: skill[i + 2],
             index: i + 2,
             barAnimation: animations[i + 2],
           ),
@@ -173,25 +176,25 @@ class _SkillList extends StatelessWidget {
 }
 
 class _ProjectList extends StatelessWidget {
-  const _ProjectList({required this.projects});
+  const _ProjectList({required this.project});
 
-  final List<Map<String, dynamic>> projects;
+  final List<Project> project;
 
   @override
   Widget build(BuildContext context) {
-    if (projects.isEmpty) {
+    if (project.isEmpty) {
       return const Text(
-        'No backend projects yet.',
+        'No backend project yet.',
         style: TextStyle(color: AppColors.textSub, fontSize: 13),
       );
     }
 
     return Column(
-      children: List.generate(projects.length, (index) {
-        final item = projects[index];
+      children: List.generate(project.length, (index) {
+        final item = project[index];
         return Container(
           margin: EdgeInsets.only(
-            bottom: index == projects.length - 1 ? 0 : 12,
+            bottom: index == project.length - 1 ? 0 : 12,
           ),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
@@ -206,7 +209,7 @@ class _ProjectList extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 child: Image(
                   image: imageProviderFor(
-                    item['image'] as String,
+                    item.image,
                     fallbackAsset: 'assets/images/computer.png',
                   ),
                   width: 90,
@@ -228,7 +231,7 @@ class _ProjectList extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      item['name'] as String,
+                      item.name,
                       style: AppStyle.bodyLarge.copyWith(
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
@@ -236,7 +239,7 @@ class _ProjectList extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      item['description'] as String,
+                      item.description,
                       style: AppStyle.bodyMedium,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
@@ -252,21 +255,21 @@ class _ProjectList extends StatelessWidget {
   }
 }
 class CertificationList extends StatelessWidget {
-  const CertificationList({super.key, required this.certifications});
-  final List<Map<String, dynamic>> certifications;
+  const CertificationList({super.key, required this.certification});
+  final List<Certification> certification;
 
   @override
   Widget build(BuildContext context) {
-    if (certifications.isEmpty) {
+    if (certification.isEmpty) {
       return const Text(
-        'No backend projects yet.',
+        'No backend project yet.',
         style: TextStyle(color: AppColors.textSub, fontSize: 13),
       );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
-      children: List.generate(certifications.length, (index) {
-        final item = certifications[index];
+      children: List.generate(certification.length, (index) {
+        final item = certification[index];
         return Padding(
           padding: const EdgeInsets.all(8.0),
           child: Container(
@@ -300,7 +303,7 @@ class CertificationList extends StatelessWidget {
                     padding: const EdgeInsets.all(9),
                     child: Image(
                       image: imageProviderFor(
-                        item['icon'] as String,
+                        item.icon,
                         fallbackAsset: 'assets/images/computer.png',
                       ),
                       color: AppColors.accent,
@@ -315,7 +318,7 @@ class CertificationList extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  item['name'] as String,
+                  item.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
@@ -326,7 +329,7 @@ class CertificationList extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  item['title'] as String,
+                  item.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,

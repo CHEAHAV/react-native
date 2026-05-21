@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/api_image.dart';
-import 'package:portfolio/features/contact/model/contact_content.dart';
+import 'package:portfolio/API/core/api_image.dart';
+import 'package:portfolio/API/model/social.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class Contact extends StatefulWidget {
-  const Contact({super.key, required this.items});
+  const Contact({super.key, required this.social});
 
-  final List<ContactSocial> items;
+  final List<Social> social;
 
   @override
   State<Contact> createState() => _ContactState();
@@ -21,7 +21,7 @@ class _ContactState extends State<Contact> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     barControllers = List.generate(
-      widget.items.length,
+      widget.social.length,
       (i) => AnimationController(
         vsync: this,
         duration: Duration(milliseconds: 700 + i * 150),
@@ -57,9 +57,9 @@ class _ContactState extends State<Contact> with TickerProviderStateMixin {
         mainAxisSpacing: 12,
         childAspectRatio: 2.8,
       ),
-      itemCount: widget.items.length,
+      itemCount: widget.social.length,
       itemBuilder: (context, index) {
-        final item = widget.items[index];
+        final item = widget.social[index];
         return Container(
           decoration: BoxDecoration(
             color: AppColors.card,

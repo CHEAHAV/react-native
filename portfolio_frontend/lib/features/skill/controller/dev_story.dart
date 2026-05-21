@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/skill/model/skill_content.dart';
-import 'package:portfolio/core/api_image.dart';
+import 'package:portfolio/API/model/story.dart';
+import 'package:portfolio/API/core/api_image.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class DevStory extends StatefulWidget {
   const DevStory({super.key, required this.stories});
 
-  final List<StoryContent> stories;
+  final List<Story> stories;
 
   @override
   State<DevStory> createState() => _DevStoryState();
@@ -146,7 +146,7 @@ class _DevStoryState extends State<DevStory> with TickerProviderStateMixin {
                 children: [
                   Image(
                     image: imageProviderFor(
-                      story.iconImage,
+                      story.icon,
                       fallbackAsset: 'assets/icons/backend.png',
                     ),
                     width: 28,
@@ -161,7 +161,7 @@ class _DevStoryState extends State<DevStory> with TickerProviderStateMixin {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    story.iconName,
+                    story.iconname,
                     style: const TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 11,

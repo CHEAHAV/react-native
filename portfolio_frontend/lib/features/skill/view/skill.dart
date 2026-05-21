@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/API/controller/api_repository.dart';
+import 'package:portfolio/API/model/api_model.dart';
+import 'package:portfolio/API/model/info.dart';
 import 'package:portfolio/features/home/model/headerdata.dart';
 import 'package:portfolio/features/skill/controller/dev_story.dart';
-import 'package:portfolio/features/skill/controller/skill_repository.dart';
-import 'package:portfolio/features/skill/model/skill_content.dart';
 import 'package:portfolio/shared/components/divider.dart';
 import 'package:portfolio/shared/components/profile_card.dart';
 import 'package:portfolio/features/skill/controller/detailed_expertise_card.dart';
@@ -21,8 +22,8 @@ class _SkillPageState extends State<SkillPage>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _fadeIn;
-  late Future<SkillContent> _skillContentFuture;
-  InfoContent? _info;
+  late Future<ApiModel> apiModelFuture;
+  Info? _info;
 
   @override
   void initState() {
@@ -32,7 +33,7 @@ class _SkillPageState extends State<SkillPage>
       duration: const Duration(milliseconds: 800),
     )..forward();
     _fadeIn = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
-    _skillContentFuture = _loadSkillContent();
+    apiModelFuture = loadApiModel();
   }
 
   @override
@@ -41,13 +42,13 @@ class _SkillPageState extends State<SkillPage>
     super.dispose();
   }
 
-  Future<SkillContent> _loadSkillContent() {
-    return SkillRepository().loadSkillContent();
+  Future<ApiModel> loadApiModel() {
+    return ApiRepository().loadApiModel();
   }
 
   void _retryLoadSkillContent() {
     setState(() {
-      _skillContentFuture = _loadSkillContent();
+      apiModelFuture = loadApiModel();
     });
   }
 
@@ -56,9 +57,9 @@ class _SkillPageState extends State<SkillPage>
     return RefreshIndicator(
       onRefresh: () async {
         setState(() {
-          _skillContentFuture = _loadSkillContent();
+          apiModelFuture = loadApiModel();
         });
-        await _skillContentFuture;
+        await apiModelFuture;
       },
       child: Scaffold(
         backgroundColor: AppColors.bgDeep,
@@ -74,7 +75,7 @@ class _SkillPageState extends State<SkillPage>
                     ? const Icon(Icons.person, size: 20)
                     : null,
               ),
-              SizedBox(width: 105),
+              const SizedBox(width: 105),
               Text(
                 headerdata[1].name,
                 style: AppStyle.headline1.copyWith(fontSize: 18),
@@ -91,8 +92,8 @@ class _SkillPageState extends State<SkillPage>
         ),
         body: FadeTransition(
           opacity: _fadeIn,
-          child: FutureBuilder<SkillContent>(
-            future: _skillContentFuture,
+          child: FutureBuilder<ApiModel>(
+            future: apiModelFuture,
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Center(child: CircularProgressIndicator());
@@ -117,15 +118,18 @@ class _SkillPageState extends State<SkillPage>
                 );
               }
 
-              final teachStack = content.teachStack.isNotEmpty
-                  ? content.teachStack.first
-                  : null;
-
+              // FIX: info is List<Info>, extract first item
               final info = content.info.isNotEmpty ? content.info.first : null;
 
-              if (_info == null && content.info.isNotEmpty) {
+              // FIX: teachstack is List<TeachStack>, extract first item
+              final teachStack = content.teachstack.isNotEmpty
+                  ? content.teachstack.first
+                  : null;
+
+              // FIX: assign typed Info directly, no cast
+              if (_info == null && info != null) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
-                  setState(() => _info = content.info.first);
+                  setState(() => _info = info);
                 });
               }
 
@@ -161,39 +165,40 @@ class _SkillPageState extends State<SkillPage>
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           SkillTile(
-                            assetPath: teachStack.imageLeft,
-                            label: teachStack.nameLeft.toUpperCase(),
+                            assetPath: teachStack.imageleft,
+                            label: teachStack.nameleft.toUpperCase(),
                           ),
                           const SizedBox(width: 12),
                           ProfileCard(assetPath: info.image),
                           const SizedBox(width: 12),
                           SkillTile(
-                            assetPath: teachStack.imageRight,
-                            label: teachStack.nameRight.toUpperCase(),
+                            assetPath: teachStack.imageright,
+                            label: teachStack.nameright.toUpperCase(),
                           ),
                         ],
                       ),
                     const SizedBox(height: 28),
-                    Text(
-                      info!.name,
-                      style: TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.3,
-                        shadows: [
-                          Shadow(
-                            color: AppColors.accent.withValues(alpha: 0.3),
-                            blurRadius: 12,
-                          ),
-                        ],
+                    if (info != null)
+                      Text(
+                        info.name,
+                        style: TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.3,
+                          shadows: [
+                            Shadow(
+                              color: AppColors.accent.withValues(alpha: 0.3),
+                              blurRadius: 12,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
                     const SizedBox(height: 20),
                     DetailedExpertiseCard(
-                      skills: content.skill,
-                      projects: content.project,
-                      certifications: content.certification,
+                      skill: content.skill,
+                      project: content.project,
+                      certification: content.certification,
                     ),
                     const SizedBox(height: 20),
                     DevStory(stories: content.story),

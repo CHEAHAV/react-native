@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/contact/controller/connect_direct.dart';
+import 'package:portfolio/API/controller/api_repository.dart';
+import 'package:portfolio/API/model/api_model.dart';
+import 'package:portfolio/API/model/info.dart';
 import 'package:portfolio/features/contact/controller/contact.dart';
-import 'package:portfolio/features/contact/controller/contact_repository.dart';
+import 'package:portfolio/features/contact/controller/connect_direct.dart';
 import 'package:portfolio/features/contact/controller/message.dart';
-import 'package:portfolio/features/contact/model/contact_content.dart';
 import 'package:portfolio/features/contact/model/work.dart';
 import 'package:portfolio/features/home/model/headerdata.dart';
 import 'package:portfolio/shared/components/divider.dart';
@@ -17,22 +18,22 @@ class ContactPage extends StatefulWidget {
 }
 
 class _ContactPageState extends State<ContactPage> {
-  late Future<ContactContent> contactContentFuture;
+  late Future<ApiModel> apiModelFuture;
   Info? _info;
 
   @override
   void initState() {
     super.initState();
-    contactContentFuture = _loadContactContent();
+    apiModelFuture = loadApiModel();
   }
 
-  Future<ContactContent> _loadContactContent() {
-    return ContactRepository().loadContactContent();
+  Future<ApiModel> loadApiModel() {
+    return ApiRepository().loadApiModel();
   }
 
   void _retryLoadContactContent() {
     setState(() {
-      contactContentFuture = _loadContactContent();
+      apiModelFuture = loadApiModel();
     });
   }
 
@@ -41,9 +42,9 @@ class _ContactPageState extends State<ContactPage> {
     return RefreshIndicator(
       onRefresh: () async {
         setState(() {
-          contactContentFuture = _loadContactContent();
+          apiModelFuture = loadApiModel();
         });
-        await contactContentFuture;
+        await apiModelFuture;
       },
       child: Scaffold(
         appBar: AppBar(
@@ -51,7 +52,7 @@ class _ContactPageState extends State<ContactPage> {
             children: [
               CircleAvatar(
                 backgroundImage: _info != null
-                    ? NetworkImage(_info!.image) 
+                    ? NetworkImage(_info!.image)
                     : null,
                 radius: 20,
                 child: _info == null
@@ -65,14 +66,16 @@ class _ContactPageState extends State<ContactPage> {
               ),
             ],
           ),
-          actions: [IconButton(onPressed: () {}, icon: Icon(headerdata[2].icon))],
+          actions: [
+            IconButton(onPressed: () {}, icon: Icon(headerdata[2].icon)),
+          ],
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(2),
             child: AppDivider(),
           ),
         ),
-        body: FutureBuilder<ContactContent>(
-          future: contactContentFuture,
+        body: FutureBuilder<ApiModel>(
+          future: apiModelFuture,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
@@ -89,15 +92,19 @@ class _ContactPageState extends State<ContactPage> {
             }
 
             final content = snapshot.data;
-            if (content == null || content.isEmpty) {
+            if (content == null) {
               return const _ContactMessage(
                 title: 'No backend contact data yet',
                 message: 'Add active contact and social records first.',
               );
             }
-            if (_info == null && content.info.isNotEmpty) {
+            if (_info == null) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
-                setState(() => _info = content.info.first);
+                setState(
+                  () => _info = content.info.isNotEmpty
+                      ? content.info.first
+                      : null,
+                );
               });
             }
 
@@ -119,10 +126,11 @@ class _ContactPageState extends State<ContactPage> {
                     ),
                   ),
                   SizedBox(height: 20),
-                  if (content.direct.isNotEmpty)
-                    ConnectDirect(items: content.direct),
+                  if (content.contactme.isNotEmpty)
+                    ConnectDirect(contactme: content.contactme),
                   SizedBox(height: 10),
-                  if (content.social.isNotEmpty) Contact(items: content.social),
+                  if (content.social.isNotEmpty)
+                    Contact(social: content.social),
                   SizedBox(height: 10),
                   Message(),
                 ],

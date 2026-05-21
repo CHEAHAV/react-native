@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/api_image.dart';
-import 'package:portfolio/features/contact/model/contact_content.dart';
+import 'package:portfolio/API/core/api_image.dart';
+import 'package:portfolio/API/model/contact_me.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class ConnectDirect extends StatefulWidget {
-  const ConnectDirect({super.key, required this.items});
+  const ConnectDirect({super.key, required this.contactme});
 
-  final List<ContactDirect> items;
+  final List<ContactMe> contactme;
 
   @override
   State<ConnectDirect> createState() => _ConnectDirectState();
@@ -27,7 +27,7 @@ class _ConnectDirectState extends State<ConnectDirect>
   @override
   void didUpdateWidget(covariant ConnectDirect oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.items.length != widget.items.length) {
+    if (oldWidget.contactme.length != widget.contactme.length) {
       _disposeAnimations();
       _setupAnimations();
     }
@@ -35,7 +35,7 @@ class _ConnectDirectState extends State<ConnectDirect>
 
   void _setupAnimations() {
     barControllers = List.generate(
-      widget.items.length,
+      widget.contactme.length,
       (i) => AnimationController(
         vsync: this,
         duration: Duration(milliseconds: 700 + i * 150),
@@ -94,7 +94,7 @@ class _ConnectDirectState extends State<ConnectDirect>
               ),
             ),
             const SizedBox(height: 20),
-            ...widget.items.map(
+            ...widget.contactme.map(
               (item) => Padding(
                 padding: const EdgeInsets.only(bottom: 16),
                 child: Row(

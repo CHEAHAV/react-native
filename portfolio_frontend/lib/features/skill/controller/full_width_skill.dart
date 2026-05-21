@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/skill/model/skill_item.dart';
+import 'package:portfolio/API/model/skill.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class FullWidthSkill extends StatelessWidget {
-  final SkillItem skillItem;
+  final Skill skill;
   final int index;
   final Animation<double> barAnimation;
 
   const FullWidthSkill({
     super.key,
-    required this.skillItem,
+    required this.skill,
     required this.index,
     required this.barAnimation,
   });
@@ -25,7 +25,7 @@ class FullWidthSkill extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                skillItem.name,
+                skill.name,
                 style: const TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 15,
@@ -33,7 +33,7 @@ class FullWidthSkill extends StatelessWidget {
                 ),
               ),
               Text(
-                '${skillItem.score}/10',
+                '${skill.score}/10',
                 style: const TextStyle(
                   color: AppColors.accent,
                   fontSize: 13,
@@ -53,7 +53,7 @@ class FullWidthSkill extends StatelessWidget {
               animation: barAnimation,
               builder: (context, child) => FractionallySizedBox(
                 alignment: Alignment.centerLeft,
-                widthFactor: barAnimation.value * (skillItem.score.toDouble() / 10),
+                widthFactor: barAnimation.value * (skill.score.toDouble() / 10),
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(4),
@@ -74,7 +74,7 @@ class FullWidthSkill extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            skillItem.description,
+            skill.description,
             style: const TextStyle(
               color: AppColors.textSub,
               fontSize: 12,

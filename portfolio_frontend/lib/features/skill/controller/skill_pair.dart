@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/skill/model/skill_item.dart';
+import 'package:portfolio/API/model/skill.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class SkillPair extends StatelessWidget {
-  final SkillItem left;
-  final SkillItem right;
+  final Skill left;
+  final Skill right;
   final Animation<double> leftAnimation;
   final Animation<double> rightAnimation;
 
@@ -17,7 +17,7 @@ class SkillPair extends StatelessWidget {
   });
 
   // ── Single column ─────────────────────────────────────────────────────────
-  Widget skillColumn(SkillItem skill, Animation<double> animation) {
+  Widget skillColumn(Skill skill, Animation<double> animation) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

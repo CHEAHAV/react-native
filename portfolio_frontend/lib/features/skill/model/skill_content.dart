@@ -1,62 +1,32 @@
-import 'package:portfolio/features/skill/model/skill_item.dart';
+// import 'package:portfolio/API/model/certification.dart';
+// import 'package:portfolio/API/model/info.dart';
+// import 'package:portfolio/API/model/project.dart';
+// import 'package:portfolio/API/model/skill.dart';
+// import 'package:portfolio/API/model/story.dart';
+// import 'package:portfolio/API/model/teach_stack.dart';
 
-class SkillContent {
-  const SkillContent({
-    required this.teachStack,
-    required this.skill,
-    required this.project,
-    required this.story,
-    required this.certification,
-    required this.info,
-  });
+// class SkillContent {
+//   const SkillContent({
+//     required this.info,
+//     required this.teachStack,
+//     required this.skill,
+//     required this.project,
+//     required this.certification,
+//     required this.story,
+//   });
 
-  final List<TeachStackContent> teachStack;
-  final List<SkillItem> skill;
-  final List<Map<String, dynamic>> project;
-  final List<StoryContent> story;
-  final List<Map<String, dynamic>> certification;
-  final List<InfoContent> info;
+//   final Info? info;
+//   final TeachStack? teachStack;
+//   final List<Skill> skill;
+//   final List<Project> project;
+//   final List<Certification> certification;
+//   final List<Story> story;
 
-  bool get isEmpty =>
-      teachStack.isEmpty && skill.isEmpty && project.isEmpty && story.isEmpty;
-}
-
-class TeachStackContent {
-  const TeachStackContent({
-    required this.nameLeft,
-    required this.imageLeft,
-    required this.nameRight,
-    required this.imageRight,
-  });
-
-  final String nameLeft;
-  final String imageLeft;
-  final String nameRight;
-  final String imageRight;
-}
-
-class InfoContent {
-  final String name;
-  final String image;
-  final String description;
-
-  const InfoContent({
-    required this.name,
-    required this.description,
-    required this.image,
-  });
-}
-
-class StoryContent {
-  const StoryContent({
-    required this.title,
-    required this.description,
-    required this.iconName,
-    required this.iconImage,
-  });
-
-  final String title;
-  final String description;
-  final String iconName;
-  final String iconImage;
-}
+//   bool get isEmpty =>
+//       info == null &&
+//       teachStack == null &&
+//       skill.isEmpty &&
+//       project.isEmpty &&
+//       certification.isEmpty &&
+//       story.isEmpty;
+// }
