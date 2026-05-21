@@ -6,10 +6,17 @@ class AppDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Divider(
-      color: AppColors.accent.withValues(alpha: 0.5),
-      thickness: 1,
+    return Container(
       height: 1,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            AppColors.bgCard,
+            AppColors.accent.withValues(alpha: 0.5),
+            AppColors.bgCard,
+          ],
+        ),
+      ),
     );
   }
 }

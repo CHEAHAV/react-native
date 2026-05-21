@@ -10,6 +10,6 @@ class SkillItem {
   });
 }
 
-const List<String> tabs = ['SKILLS', 'PROJECTS', 'TIMELINE', 'REVIEWS'];
+const List<String> tabs = ['SKILLS', 'PROJECTS', 'CERTIFICATION'];
 
 const String detail = 'Detailed Expertise';

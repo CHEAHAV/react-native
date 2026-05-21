@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 
 class HeaderData {
+  final String id;
   final String name;
-  final String imageUrl;
   final IconData icon;
 
-  const HeaderData({
-    required this.name,
-    required this.imageUrl,
-    required this.icon,
-  });
+  const HeaderData({required this.id, required this.name, required this.icon});
 }
 
-const HeaderData headerdata = HeaderData(
-  name: 'Portfolio',
-  imageUrl: 'assets/images/profile.png',
-  icon: Icons.search,
-);
+const List<HeaderData> headerdata = [
+  HeaderData(id: '1', name: 'Portfolio', icon: Icons.search),
+  HeaderData(id: '3', name: 'Skill', icon: Icons.search),
+  HeaderData(id: '2', name: 'Contact', icon: Icons.search),
+  HeaderData(id: '4', name: 'Profile', icon: Icons.search),
+];

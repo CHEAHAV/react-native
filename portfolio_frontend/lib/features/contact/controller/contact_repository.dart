@@ -9,14 +9,16 @@ class ContactRepository {
   final ApiClient apiClient;
 
   Future<ContactContent> loadContactContent() async {
-    final [direct, social] = await Future.wait([
+    final [direct, social, info] = await Future.wait([
       apiClient.getWebsiteList('/contacts'),
       apiClient.getWebsiteList('/socials'),
+      apiClient.getAllWebsiteList('/infos'),
     ]);
 
     return ContactContent(
       direct: direct.map(_mapDirect).toList(),
       social: social.map(_mapSocial).toList(),
+      info: info.map(_mapInfo).toList(),
     );
   }
 
@@ -33,6 +35,10 @@ class ContactRepository {
       name: (item['name'] ?? '').toString(),
       icon: _resolveImage(item),
     );
+  }
+
+  Info _mapInfo(Map<String, dynamic> item) {
+    return Info(image: _resolveImage(item));
   }
 
   String _resolveImage(Map<String, dynamic> item) {

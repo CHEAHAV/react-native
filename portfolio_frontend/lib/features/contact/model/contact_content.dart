@@ -1,8 +1,13 @@
 class ContactContent {
-  const ContactContent({required this.direct, required this.social});
+  const ContactContent({
+    required this.direct,
+    required this.social,
+    required this.info,
+  });
 
   final List<ContactDirect> direct;
   final List<ContactSocial> social;
+  final List<Info> info;
 
   bool get isEmpty => direct.isEmpty && social.isEmpty;
 }
@@ -24,4 +29,10 @@ class ContactSocial {
 
   final String name;
   final String icon;
+}
+
+class Info {
+  const Info({required this.image});
+
+  final String image;
 }

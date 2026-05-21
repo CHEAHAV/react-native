@@ -18,6 +18,7 @@ class ContactPage extends StatefulWidget {
 
 class _ContactPageState extends State<ContactPage> {
   late Future<ContactContent> contactContentFuture;
+  Info? _info;
 
   @override
   void initState() {
@@ -49,17 +50,22 @@ class _ContactPageState extends State<ContactPage> {
           title: Row(
             children: [
               CircleAvatar(
-                backgroundImage: AssetImage(headerdata.imageUrl),
+                backgroundImage: _info != null
+                    ? NetworkImage(_info!.image) 
+                    : null,
                 radius: 20,
+                child: _info == null
+                    ? const Icon(Icons.person, size: 20)
+                    : null,
               ),
-              SizedBox(width: 16),
+              SizedBox(width: 85),
               Text(
-                headerdata.name,
+                headerdata[2].name,
                 style: AppStyle.headline1.copyWith(fontSize: 18),
               ),
             ],
           ),
-          actions: [IconButton(onPressed: () {}, icon: Icon(headerdata.icon))],
+          actions: [IconButton(onPressed: () {}, icon: Icon(headerdata[2].icon))],
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(2),
             child: AppDivider(),
@@ -88,6 +94,11 @@ class _ContactPageState extends State<ContactPage> {
                 title: 'No backend contact data yet',
                 message: 'Add active contact and social records first.',
               );
+            }
+            if (_info == null && content.info.isNotEmpty) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                setState(() => _info = content.info.first);
+              });
             }
 
             return SingleChildScrollView(

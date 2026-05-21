@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/features/home/model/headerdata.dart';
 import 'package:portfolio/features/skill/controller/dev_story.dart';
 import 'package:portfolio/features/skill/controller/skill_repository.dart';
-import 'package:portfolio/features/skill/model/headerdata.dart';
 import 'package:portfolio/features/skill/model/skill_content.dart';
+import 'package:portfolio/shared/components/divider.dart';
 import 'package:portfolio/shared/components/profile_card.dart';
 import 'package:portfolio/features/skill/controller/detailed_expertise_card.dart';
 import 'package:portfolio/shared/components/skill_title.dart';
@@ -21,6 +22,7 @@ class _SkillPageState extends State<SkillPage>
   late AnimationController _controller;
   late Animation<double> _fadeIn;
   late Future<SkillContent> _skillContentFuture;
+  InfoContent? _info;
 
   @override
   void initState() {
@@ -61,42 +63,30 @@ class _SkillPageState extends State<SkillPage>
       child: Scaffold(
         backgroundColor: AppColors.bgDeep,
         appBar: AppBar(
-          backgroundColor: AppColors.bgCard,
-          elevation: 0,
           title: Row(
             children: [
-              Icon(headerData.iconLeft, color: AppColors.textPrimary, size: 18),
-              const SizedBox(width: 8),
+              CircleAvatar(
+                backgroundImage: _info != null
+                    ? NetworkImage(_info!.image)
+                    : null,
+                radius: 20,
+                child: _info == null
+                    ? const Icon(Icons.person, size: 20)
+                    : null,
+              ),
+              SizedBox(width: 105),
               Text(
-                headerData.title,
-                style: AppStyle.headline1.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 18,
-                ),
+                headerdata[1].name,
+                style: AppStyle.headline1.copyWith(fontSize: 18),
               ),
             ],
           ),
           actions: [
-            IconButton(
-              onPressed: () {},
-              icon: Icon(headerData.iconRight, color: AppColors.textPrimary),
-            ),
+            IconButton(onPressed: () {}, icon: Icon(headerdata[1].icon)),
           ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(1),
-            child: Container(
-              height: 1,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.bgCard,
-                    AppColors.accent.withValues(alpha: 0.5),
-                    AppColors.bgCard,
-                  ],
-                ),
-              ),
-            ),
+            child: AppDivider(),
           ),
         ),
         body: FadeTransition(
@@ -131,6 +121,14 @@ class _SkillPageState extends State<SkillPage>
                   ? content.teachStack.first
                   : null;
 
+              final info = content.info.isNotEmpty ? content.info.first : null;
+
+              if (_info == null && content.info.isNotEmpty) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  setState(() => _info = content.info.first);
+                });
+              }
+
               return SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
@@ -156,7 +154,7 @@ class _SkillPageState extends State<SkillPage>
                       ),
                     ),
                     const SizedBox(height: 36),
-                    if (teachStack != null)
+                    if (teachStack != null && info != null)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -167,9 +165,7 @@ class _SkillPageState extends State<SkillPage>
                             label: teachStack.nameLeft.toUpperCase(),
                           ),
                           const SizedBox(width: 12),
-                          const ProfileCard(
-                            assetPath: 'assets/images/profile.png',
-                          ),
+                          ProfileCard(assetPath: info.image),
                           const SizedBox(width: 12),
                           SkillTile(
                             assetPath: teachStack.imageRight,
@@ -179,7 +175,7 @@ class _SkillPageState extends State<SkillPage>
                       ),
                     const SizedBox(height: 28),
                     Text(
-                      'IT CHEAHAV',
+                      info!.name,
                       style: TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 22,
@@ -194,7 +190,11 @@ class _SkillPageState extends State<SkillPage>
                       ),
                     ),
                     const SizedBox(height: 20),
-                    DetailedExpertiseCard(skills: content.skill),
+                    DetailedExpertiseCard(
+                      skills: content.skill,
+                      projects: content.project,
+                      certifications: content.certification,
+                    ),
                     const SizedBox(height: 20),
                     DevStory(stories: content.story),
                   ],

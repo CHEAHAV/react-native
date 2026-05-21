@@ -72,7 +72,7 @@ def generate_id(db: Session) -> str:
         TBL_CONTACT_ME_HISTORY,
         TBL_CONTACT_ME_DELETED,
         TBL_CONTACT_ME_REJECTED,
-    ], "MCO")
+    ], "CON")
     if result is None:
         raise HTTPException(status_code=500, detail="Failed to generate a unique ID")
     return result

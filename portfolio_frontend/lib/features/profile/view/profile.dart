@@ -23,6 +23,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   late Future<ProfileContent> profileContentFuture;
+  ProfileInfo? _info;
 
   @override
   void initState() {
@@ -55,17 +56,24 @@ class _ProfilePageState extends State<ProfilePage> {
           title: Row(
             children: [
               CircleAvatar(
-                backgroundImage: AssetImage(headerdata.imageUrl),
+                backgroundImage: _info != null
+                    ? NetworkImage(_info!.image)
+                    : null,
                 radius: 20,
+                child: _info == null
+                    ? const Icon(Icons.person, size: 20)
+                    : null,
               ),
-              SizedBox(width: 16),
+              SizedBox(width: 90),
               Text(
-                headerdata.name,
+                headerdata[3].name,
                 style: AppStyle.headline1.copyWith(fontSize: 18),
               ),
             ],
           ),
-          actions: [IconButton(onPressed: () {}, icon: Icon(headerdata.icon))],
+          actions: [
+            IconButton(onPressed: () {}, icon: Icon(headerdata[3].icon)),
+          ],
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(2),
             child: AppDivider(),
@@ -77,7 +85,7 @@ class _ProfilePageState extends State<ProfilePage> {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
             }
-      
+
             if (snapshot.hasError) {
               return _ProfileMessage(
                 title: 'Backend connection failed',
@@ -87,7 +95,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 onActionPressed: _retryLoadProfileContent,
               );
             }
-      
+
             final content = snapshot.data;
             if (content == null || content.isEmpty || content.info == null) {
               return const _ProfileMessage(
@@ -96,9 +104,14 @@ class _ProfilePageState extends State<ProfilePage> {
                     'Add active info, story, study, career, or certification records first.',
               );
             }
-      
+
             final info = content.info!;
-      
+            if (_info == null) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                setState(() => _info = info);
+              });
+            }
+
             return SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -142,7 +155,10 @@ class _ProfilePageState extends State<ProfilePage> {
                     ExperienceHistory(stories: content.story),
                     if (content.study.isNotEmpty) ...[
                       SizedBox(height: 10),
-                      _SectionTitle(icon: Icons.school, title: 'Study Timeline'),
+                      _SectionTitle(
+                        icon: Icons.school,
+                        title: 'Study Timeline',
+                      ),
                       SizedBox(height: 10),
                       StudyTimeline(items: content.study),
                     ],

@@ -4,14 +4,21 @@ class SkillContent {
   const SkillContent({
     required this.teachStack,
     required this.skill,
+    required this.project,
     required this.story,
+    required this.certification,
+    required this.info,
   });
 
   final List<TeachStackContent> teachStack;
   final List<SkillItem> skill;
+  final List<Map<String, dynamic>> project;
   final List<StoryContent> story;
+  final List<Map<String, dynamic>> certification;
+  final List<InfoContent> info;
 
-  bool get isEmpty => teachStack.isEmpty && skill.isEmpty && story.isEmpty;
+  bool get isEmpty =>
+      teachStack.isEmpty && skill.isEmpty && project.isEmpty && story.isEmpty;
 }
 
 class TeachStackContent {
@@ -26,6 +33,18 @@ class TeachStackContent {
   final String imageLeft;
   final String nameRight;
   final String imageRight;
+}
+
+class InfoContent {
+  final String name;
+  final String image;
+  final String description;
+
+  const InfoContent({
+    required this.name,
+    required this.description,
+    required this.image,
+  });
 }
 
 class StoryContent {
