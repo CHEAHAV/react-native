@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/api/core/api_image.dart';
 import 'package:portfolio/api/model/project.dart';
+import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class MyprojectList extends StatelessWidget {
-  const MyprojectList({super.key, required this.projects});
+  const MyprojectList({super.key, required this.projects, this.onContactTap});
 
   final List<Project> projects;
+  final VoidCallback? onContactTap;
 
   @override
   Widget build(BuildContext context) {
@@ -27,52 +29,56 @@ class MyprojectList extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.borderColor),
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image(
-                    image: imageProviderFor(
-                      item.image,
-                      fallbackAsset: 'assets/images/computer.png',
+            child: GestureDetector(
+              onTap: onContactTap ??
+                  () => Navigator.pushNamed(context, projectRoute),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image(
+                      image: imageProviderFor(
+                        item.image,
+                        fallbackAsset: 'assets/images/computer.png',
+                      ),
+                      width: 90,
+                      height: 90,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Image.asset(
+                          'assets/images/computer.png',
+                          width: 90,
+                          height: 90,
+                          fit: BoxFit.cover,
+                        );
+                      },
                     ),
-                    width: 90,
-                    height: 90,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Image.asset(
-                        'assets/images/computer.png',
-                        width: 90,
-                        height: 90,
-                        fit: BoxFit.cover,
-                      );
-                    },
                   ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.name,
-                        style: AppStyle.bodyLarge.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.name,
+                          style: AppStyle.bodyLarge.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        item.description,
-                        style: AppStyle.bodyMedium,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
+                        const SizedBox(height: 6),
+                        Text(
+                          item.description,
+                          style: AppStyle.bodyMedium,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },
