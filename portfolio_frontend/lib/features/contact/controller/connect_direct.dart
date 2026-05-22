@@ -114,11 +114,11 @@ class _ConnectDirectState extends State<ConnectDirect>
                             item.icon,
                             fallbackAsset: 'assets/icons/phone.png',
                           ),
-                          color: AppColors.accentGlow,
+                          color: AppColors.primary,
                           errorBuilder: (context, error, stackTrace) {
                             return Image.asset(
                               'assets/icons/phone.png',
-                              color: AppColors.accentGlow,
+                              color: AppColors.primary,
                             );
                           },
                         ),

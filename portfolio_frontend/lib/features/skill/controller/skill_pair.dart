@@ -33,7 +33,7 @@ class SkillPair extends StatelessWidget {
               ),
             ),
             Text(
-              '${skill.score}/10',
+              '${skill.score}/5',
               style: const TextStyle(
                 color: AppColors.accent,
                 fontSize: 12,

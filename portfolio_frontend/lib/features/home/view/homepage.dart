@@ -3,10 +3,10 @@ import 'package:portfolio/api/repository/api_repository.dart';
 import 'package:portfolio/api/core/api_image.dart';
 import 'package:portfolio/api/model/api_model.dart';
 import 'package:portfolio/api/model/info.dart';
-import 'package:portfolio/features/home/model/headerdata.dart';
 import 'package:portfolio/shared/components/app_avatar.dart';
+import 'package:portfolio/shared/components/backend_message.dart';
+import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/components/appsearch_bar.dart';
-import 'package:portfolio/shared/components/divider.dart';
 import 'package:portfolio/shared/components/text_button.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
@@ -64,33 +64,7 @@ class _HomePageState extends State<HomePage>
         await apiModelFuture;
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: Row(
-            children: [
-              CircleAvatar(
-                backgroundImage: _info != null
-                    ? NetworkImage(_info!.image)
-                    : null,
-                radius: 20,
-                child: _info == null
-                    ? const Icon(Icons.person, size: 20)
-                    : null,
-              ),
-              const SizedBox(width: 80),
-              Text(
-                headerdata[0].name,
-                style: AppStyle.headline1.copyWith(fontSize: 18),
-              ),
-            ],
-          ),
-          actions: [
-            IconButton(onPressed: () {}, icon: Icon(headerdata[0].icon)),
-          ],
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(1),
-            child: AppDivider(),
-          ),
-        ),
+        appBar: MyAppBar(info: _info, index: 0),
         body: FadeTransition(
           opacity: fadeIn,
           child: FutureBuilder<ApiModel>(
@@ -101,7 +75,7 @@ class _HomePageState extends State<HomePage>
               }
 
               if (snapshot.hasError) {
-                return _HomeMessage(
+                return BackendMessage(
                   title: 'Backend connection failed',
                   message:
                       'Start the backend and check API_BASE_URL, then try again.',
@@ -112,7 +86,7 @@ class _HomePageState extends State<HomePage>
 
               final content = snapshot.data;
               if (content == null || content.isEmpty) {
-                return const _HomeMessage(
+                return const BackendMessage(
                   title: 'No backend data yet',
                   message: 'Add active home records in the backend first.',
                 );
@@ -122,7 +96,7 @@ class _HomePageState extends State<HomePage>
               final projects = content.project;
               final info = content.info.isNotEmpty ? content.info.first : null;
               if (info == null) {
-                return const _HomeMessage(
+                return const BackendMessage(
                   title: 'No profile info yet',
                   message: 'Add an info record in the backend first.',
                 );
@@ -167,10 +141,7 @@ class _HomePageState extends State<HomePage>
                                   ),
                                 ),
                                 // FIX: use typed field, not cast to String
-                                child: Text(
-                                  filter.name,
-                                  style: AppStyle.label,
-                                ),
+                                child: Text(filter.name, style: AppStyle.label),
                               );
                             },
                           ),
@@ -186,15 +157,9 @@ class _HomePageState extends State<HomePage>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               // FIX: use typed Info fields directly
-                              Text(
-                                info.name,
-                                style: AppStyle.headline1,
-                              ),
+                              Text(info.name, style: AppStyle.headline1),
                               const SizedBox(height: 10),
-                              Text(
-                                info.description,
-                                style: AppStyle.headline3,
-                              ),
+                              Text(info.description, style: AppStyle.headline3),
                               const SizedBox(height: 10),
                               AppTextButton(
                                 text: 'Contact Me',
@@ -251,12 +216,12 @@ class _HomePageState extends State<HomePage>
                                       height: 24,
                                       errorBuilder:
                                           (context, error, stackTrace) {
-                                        return Image.asset(
-                                          'assets/icons/backend.png',
-                                          width: 24,
-                                          height: 24,
-                                        );
-                                      },
+                                            return Image.asset(
+                                              'assets/icons/backend.png',
+                                              width: 24,
+                                              height: 24,
+                                            );
+                                          },
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
@@ -309,13 +274,13 @@ class _HomePageState extends State<HomePage>
                                         fit: BoxFit.cover,
                                         errorBuilder:
                                             (context, error, stackTrace) {
-                                          return Image.asset(
-                                            'assets/images/computer.png',
-                                            width: 90,
-                                            height: 90,
-                                            fit: BoxFit.cover,
-                                          );
-                                        },
+                                              return Image.asset(
+                                                'assets/images/computer.png',
+                                                width: 90,
+                                                height: 90,
+                                                fit: BoxFit.cover,
+                                              );
+                                            },
                                       ),
                                     ),
                                     const SizedBox(width: 16),
@@ -354,49 +319,6 @@ class _HomePageState extends State<HomePage>
               );
             },
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _HomeMessage extends StatelessWidget {
-  const _HomeMessage({
-    required this.title,
-    required this.message,
-    this.actionLabel,
-    this.onActionPressed,
-  });
-
-  final String title;
-  final String message;
-  final String? actionLabel;
-  final VoidCallback? onActionPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(title, style: AppStyle.headline3, textAlign: TextAlign.center),
-            const SizedBox(height: 8),
-            Text(
-              message,
-              style: AppStyle.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-            if (actionLabel != null && onActionPressed != null) ...[
-              const SizedBox(height: 16),
-              AppTextButton(
-                text: actionLabel!,
-                onPressed: onActionPressed!,
-                icon: Icons.refresh,
-              ),
-            ],
-          ],
         ),
       ),
     );

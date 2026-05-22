@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+import 'package:portfolio/api/model/info.dart';
+import 'package:portfolio/features/home/model/headerdata.dart';
+import 'package:portfolio/shared/components/divider.dart';
+import 'package:portfolio/shared/style/style.dart';
+
+class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const MyAppBar({super.key, required this.info, required this.index});
+
+  final Info? info;
+  final int index;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 1);
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      title: Row(
+        children: [
+          CircleAvatar(
+            backgroundImage: info != null ? NetworkImage(info!.image) : null,
+            radius: 20,
+            child: info == null ? const Icon(Icons.person, size: 20) : null,
+          ),
+          const SizedBox(width: 18),
+          Text(
+            headerdata[index].name,
+            style: AppStyle.headline1.copyWith(fontSize: 18),
+          ),
+        ],
+      ),
+      actions: [
+        IconButton(onPressed: () {}, icon: Icon(headerdata[index].icon)),
+      ],
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(1),
+        child: AppDivider(),
+      ),
+    );
+  }
+}

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:portfolio/api/model/api_model.dart';
 import 'package:portfolio/api/model/info.dart';
 import 'package:portfolio/api/repository/api_repository.dart';
-import 'package:portfolio/features/home/model/headerdata.dart';
 import 'package:portfolio/features/profile/controller/contace_button.dart';
 import 'package:portfolio/features/profile/controller/experience_controller.dart';
 import 'package:portfolio/features/profile/controller/experience_history.dart';
@@ -10,7 +9,8 @@ import 'package:portfolio/features/profile/controller/career_timeline.dart';
 import 'package:portfolio/features/profile/controller/profile_controller.dart';
 import 'package:portfolio/features/profile/controller/resume_button.dart';
 import 'package:portfolio/features/profile/controller/study_timeline.dart';
-import 'package:portfolio/shared/components/divider.dart';
+import 'package:portfolio/shared/components/backend_message.dart';
+import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 import 'package:portfolio/features/profile/controller/certification.dart';
@@ -53,33 +53,7 @@ class _ProfilePageState extends State<ProfilePage> {
       },
       child: Scaffold(
         backgroundColor: AppColors.bgDeep,
-        appBar: AppBar(
-          title: Row(
-            children: [
-              CircleAvatar(
-                backgroundImage: _info != null
-                    ? NetworkImage(_info!.image)
-                    : null,
-                radius: 20,
-                child: _info == null
-                    ? const Icon(Icons.person, size: 20)
-                    : null,
-              ),
-              const SizedBox(width: 90),
-              Text(
-                headerdata[3].name,
-                style: AppStyle.headline1.copyWith(fontSize: 18),
-              ),
-            ],
-          ),
-          actions: [
-            IconButton(onPressed: () {}, icon: Icon(headerdata[3].icon)),
-          ],
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(2),
-            child: AppDivider(),
-          ),
-        ),
+        appBar: MyAppBar(info: _info, index: 3),
         body: FutureBuilder<ApiModel>(
           future: apiModelFuture,
           builder: (context, snapshot) {
@@ -88,7 +62,7 @@ class _ProfilePageState extends State<ProfilePage> {
             }
 
             if (snapshot.hasError) {
-              return _ProfileMessage(
+              return BackendMessage(
                 title: 'Backend connection failed',
                 message:
                     'Start the backend and check API_BASE_URL, then try again.',
@@ -99,7 +73,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
             final content = snapshot.data;
             if (content == null || content.isEmpty) {
-              return const _ProfileMessage(
+              return const BackendMessage(
                 title: 'No backend profile data yet',
                 message:
                     'Add active info, story, study, career, or certification records first.',
@@ -108,7 +82,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
             final info = content.info.isNotEmpty ? content.info.first : null;
             if (info == null) {
-              return const _ProfileMessage(
+              return const BackendMessage(
                 title: 'No profile info yet',
                 message: 'Add an info record in the backend first.',
               );
@@ -216,49 +190,6 @@ class _SectionTitle extends StatelessWidget {
           style: AppStyle.labelLarge.copyWith(color: AppColors.accent),
         ),
       ],
-    );
-  }
-}
-
-class _ProfileMessage extends StatelessWidget {
-  const _ProfileMessage({
-    required this.title,
-    required this.message,
-    this.actionLabel,
-    this.onActionPressed,
-  });
-
-  final String title;
-  final String message;
-  final String? actionLabel;
-  final VoidCallback? onActionPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(title, style: AppStyle.headline3, textAlign: TextAlign.center),
-            const SizedBox(height: 8),
-            Text(
-              message,
-              style: AppStyle.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-            if (actionLabel != null && onActionPressed != null) ...[
-              const SizedBox(height: 16),
-              TextButton.icon(
-                onPressed: onActionPressed,
-                icon: const Icon(Icons.refresh),
-                label: Text(actionLabel!),
-              ),
-            ],
-          ],
-        ),
-      ),
     );
   }
 }

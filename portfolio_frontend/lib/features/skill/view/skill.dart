@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:portfolio/api/repository/api_repository.dart';
 import 'package:portfolio/api/model/api_model.dart';
 import 'package:portfolio/api/model/info.dart';
-import 'package:portfolio/features/home/model/headerdata.dart';
 import 'package:portfolio/features/skill/controller/dev_story.dart';
-import 'package:portfolio/shared/components/divider.dart';
+import 'package:portfolio/shared/components/backend_message.dart';
+import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/components/profile_card.dart';
 import 'package:portfolio/features/skill/controller/detailed_expertise_card.dart';
-import 'package:portfolio/shared/components/skill_title.dart';
-import 'package:portfolio/shared/style/style.dart';
+import 'package:portfolio/features/skill/controller/skill_title.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class SkillPage extends StatefulWidget {
@@ -63,33 +62,7 @@ class _SkillPageState extends State<SkillPage>
       },
       child: Scaffold(
         backgroundColor: AppColors.bgDeep,
-        appBar: AppBar(
-          title: Row(
-            children: [
-              CircleAvatar(
-                backgroundImage: _info != null
-                    ? NetworkImage(_info!.image)
-                    : null,
-                radius: 20,
-                child: _info == null
-                    ? const Icon(Icons.person, size: 20)
-                    : null,
-              ),
-              const SizedBox(width: 105),
-              Text(
-                headerdata[1].name,
-                style: AppStyle.headline1.copyWith(fontSize: 18),
-              ),
-            ],
-          ),
-          actions: [
-            IconButton(onPressed: () {}, icon: Icon(headerdata[1].icon)),
-          ],
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(1),
-            child: AppDivider(),
-          ),
-        ),
+        appBar: MyAppBar(info: _info, index: 1),
         body: FadeTransition(
           opacity: _fadeIn,
           child: FutureBuilder<ApiModel>(
@@ -100,7 +73,7 @@ class _SkillPageState extends State<SkillPage>
               }
 
               if (snapshot.hasError) {
-                return _SkillMessage(
+                return BackendMessage(
                   title: 'Backend connection failed',
                   message:
                       'Start the backend and check API_BASE_URL, then try again.',
@@ -111,7 +84,7 @@ class _SkillPageState extends State<SkillPage>
 
               final content = snapshot.data;
               if (content == null || content.isEmpty) {
-                return const _SkillMessage(
+                return const BackendMessage(
                   title: 'No backend skill data yet',
                   message:
                       'Add active teach stack, skill, or story records first.',
@@ -207,49 +180,6 @@ class _SkillPageState extends State<SkillPage>
               );
             },
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SkillMessage extends StatelessWidget {
-  const _SkillMessage({
-    required this.title,
-    required this.message,
-    this.actionLabel,
-    this.onActionPressed,
-  });
-
-  final String title;
-  final String message;
-  final String? actionLabel;
-  final VoidCallback? onActionPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(title, style: AppStyle.headline3, textAlign: TextAlign.center),
-            const SizedBox(height: 8),
-            Text(
-              message,
-              style: AppStyle.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-            if (actionLabel != null && onActionPressed != null) ...[
-              const SizedBox(height: 16),
-              TextButton.icon(
-                onPressed: onActionPressed,
-                icon: const Icon(Icons.refresh),
-                label: Text(actionLabel!),
-              ),
-            ],
-          ],
         ),
       ),
     );
