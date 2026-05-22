@@ -88,7 +88,7 @@ class _CertificationCardState extends State<CertificationCard>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Container(
-                        width: 70,
+                        width: 67,
                         height: 54,
                         decoration: BoxDecoration(
                           color: AppColors.bgTile,
@@ -98,18 +98,21 @@ class _CertificationCardState extends State<CertificationCard>
                           border: Border.all(color: AppColors.tileBorder),
                         ),
                         child: Padding(
-                          padding: const EdgeInsets.all(9),
-                          child: Image(
-                            image: imageProviderFor(
-                              item.icon,
-                              fallbackAsset: 'assets/icons/resume.png',
+                          padding: const EdgeInsets.all(6),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(AppStyle.radiusSm),
+                            child: Image(
+                              image: imageProviderFor(
+                                item.icon,
+                                fallbackAsset: 'assets/icons/resume.png',
+                              ),
+                              errorBuilder: (context, error, stackTrace) {
+                                return Image.asset(
+                                  'assets/icons/resume.png',
+                                  color: AppColors.accent,
+                                );
+                              },
                             ),
-                            errorBuilder: (context, error, stackTrace) {
-                              return Image.asset(
-                                'assets/icons/resume.png',
-                                color: AppColors.accent,
-                              );
-                            },
                           ),
                         ),
                       ),

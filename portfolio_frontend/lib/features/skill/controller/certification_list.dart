@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:portfolio/api/core/api_image.dart';
 import 'package:portfolio/api/model/certification.dart';
@@ -24,7 +23,7 @@ class CertificationList extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.all(8.0),
           child: Container(
-            width: double.infinity, 
+            width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: AppColors.card,
@@ -52,17 +51,20 @@ class CertificationList extends StatelessWidget {
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(9),
-                    child: Image(
-                      image: imageProviderFor(
-                        item.icon,
-                        fallbackAsset: 'assets/images/computer.png',
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(AppStyle.radiusSm),
+                      child: Image(
+                        image: imageProviderFor(
+                          item.icon,
+                          fallbackAsset: 'assets/images/computer.png',
+                        ),
+                        errorBuilder: (context, error, stackTrace) {
+                          return Image.asset(
+                            'assets/icons/resume.png',
+                            color: AppColors.accent,
+                          );
+                        },
                       ),
-                      errorBuilder: (context, error, stackTrace) {
-                        return Image.asset(
-                          'assets/icons/resume.png',
-                          color: AppColors.accent,
-                        );
-                      },
                     ),
                   ),
                 ),

@@ -6,17 +6,12 @@ import 'package:portfolio/shared/components/text_button.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
-class MyInfo extends StatefulWidget {
+class MyInfo extends StatelessWidget {
   const MyInfo({super.key, required this.info, this.onContactTap});
 
   final Info info;
   final VoidCallback? onContactTap;
 
-  @override
-  State<MyInfo> createState() => _MyInfoState();
-}
-
-class _MyInfoState extends State<MyInfo> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -28,19 +23,19 @@ class _MyInfoState extends State<MyInfo> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(widget.info.name, style: AppStyle.headline1),
+            Text(info.name, style: AppStyle.headline1),
             const SizedBox(height: 10),
-            Text(widget.info.description, style: AppStyle.headline3),
+            Text(info.description, style: AppStyle.headline3),
             const SizedBox(height: 10),
             AppTextButton(
               text: 'Contact Me',
               onPressed:
-                  widget.onContactTap ??
+                  onContactTap ??
                   () => Navigator.pushNamed(context, contactRoute),
               icon: Icons.arrow_forward_ios,
             ),
             const SizedBox(height: 20),
-            Center(child: AppAvatar(imageUrl: widget.info.image, radius: 120)),
+            Center(child: AppAvatar(imageUrl: info.image, radius: 120)),
           ],
         ),
       ),
