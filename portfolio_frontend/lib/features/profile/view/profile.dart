@@ -8,10 +8,10 @@ import 'package:portfolio/features/profile/controller/experience_history.dart';
 import 'package:portfolio/features/profile/controller/career_timeline.dart';
 import 'package:portfolio/features/profile/controller/profile_controller.dart';
 import 'package:portfolio/features/profile/controller/resume_button.dart';
+import 'package:portfolio/features/profile/controller/section_title.dart';
 import 'package:portfolio/features/profile/controller/study_timeline.dart';
 import 'package:portfolio/shared/components/backend_message.dart';
 import 'package:portfolio/shared/components/myapp_bar.dart';
-import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 import 'package:portfolio/features/profile/controller/certification.dart';
 
@@ -136,7 +136,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     ExperienceHistory(stories: content.story),
                     if (content.study.isNotEmpty) ...[
                       const SizedBox(height: 10),
-                      const _SectionTitle(
+                      const SectionTitle(
                         icon: Icons.school,
                         title: 'Study Timeline',
                       ),
@@ -145,7 +145,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     ],
                     if (content.career.isNotEmpty) ...[
                       const SizedBox(height: 10),
-                      const _SectionTitle(
+                      const SectionTitle(
                         icon: Icons.work,
                         title: 'Career Timeline',
                       ),
@@ -154,7 +154,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     ],
                     if (content.certification.isNotEmpty) ...[
                       const SizedBox(height: 10),
-                      const _SectionTitle(
+                      const SectionTitle(
                         icon: Icons.verified,
                         title: 'Certifications',
                       ),
@@ -173,23 +173,3 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 }
 
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.icon, required this.title});
-
-  final IconData icon;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Icon(icon, color: AppColors.accent),
-        const SizedBox(width: 5),
-        Text(
-          '// $title',
-          style: AppStyle.labelLarge.copyWith(color: AppColors.accent),
-        ),
-      ],
-    );
-  }
-}

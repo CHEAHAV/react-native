@@ -91,15 +91,10 @@ class _SkillPageState extends State<SkillPage>
                 );
               }
 
-              // FIX: info is List<Info>, extract first item
-              final info = content.info.isNotEmpty ? content.info.first : null;
-
-              // FIX: teachstack is List<TeachStack>, extract first item
               final teachStack = content.teachstack.isNotEmpty
                   ? content.teachstack.first
                   : null;
-
-              // FIX: assign typed Info directly, no cast
+              final info = content.info.isNotEmpty ? content.info.first : null;
               if (_info == null && info != null) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   setState(() => _info = info);
