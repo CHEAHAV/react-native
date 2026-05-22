@@ -12,14 +12,9 @@ import 'package:portfolio/features/skill/controller/skill_title.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class SkillPage extends StatefulWidget {
-  const SkillPage({
-    super.key,
-    required this.skillBackendMessage,
-    required this.index,
-  });
+  const SkillPage({super.key, required this.skillBackendMessage});
 
   final List<SkillbackendMessage> skillBackendMessage;
-  final int index;
 
   @override
   State<SkillPage> createState() => _SkillPageState();
@@ -82,9 +77,9 @@ class _SkillPageState extends State<SkillPage>
 
               if (snapshot.hasError) {
                 return BackendMessage(
-                  title: skillBackendMessage[widget.index].title,
-                  message: skillBackendMessage[widget.index].message,
-                  actionLabel: skillBackendMessage[widget.index].actionLabel,
+                  title: skillBackendMessage[0].title,
+                  message: skillBackendMessage[0].message,
+                  actionLabel: skillBackendMessage[0].actionLabel,
                   onActionPressed: _retryLoadSkillContent,
                 );
               }
@@ -92,8 +87,8 @@ class _SkillPageState extends State<SkillPage>
               final content = snapshot.data;
               if (content == null || content.isEmpty) {
                 return BackendMessage(
-                  title: skillBackendMessage[widget.index].title,
-                  message: skillBackendMessage[widget.index].message,
+                  title: skillBackendMessage[1].title,
+                  message: skillBackendMessage[1].message,
                 );
               }
 

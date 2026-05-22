@@ -21,12 +21,10 @@ class ProfilePage extends StatefulWidget {
   const ProfilePage({
     super.key,
     required this.profileBackendMessage,
-    required this.index,
     required this.dataSectionTitle,
   });
 
   final List<ProfileBackendMessage> profileBackendMessage;
-  final int index;
   final List<DataSectionTitle> dataSectionTitle;
 
   @override
@@ -74,9 +72,9 @@ class _ProfilePageState extends State<ProfilePage> {
 
             if (snapshot.hasError) {
               return BackendMessage(
-                title: profileBackendMessage[widget.index].title,
-                message: profileBackendMessage[widget.index].message,
-                actionLabel: profileBackendMessage[widget.index].actionLabel,
+                title: profileBackendMessage[0].title,
+                message: profileBackendMessage[0].message,
+                actionLabel: profileBackendMessage[0].actionLabel,
                 onActionPressed: _retryLoadProfileContent,
               );
             }
@@ -84,16 +82,16 @@ class _ProfilePageState extends State<ProfilePage> {
             final content = snapshot.data;
             if (content == null || content.isEmpty) {
               return BackendMessage(
-                title: profileBackendMessage[widget.index].title,
-                message: profileBackendMessage[widget.index].message,
+                title: profileBackendMessage[1].title,
+                message: profileBackendMessage[1].message,
               );
             }
 
             final info = content.info.isNotEmpty ? content.info.first : null;
             if (info == null) {
               return BackendMessage(
-                title: profileBackendMessage[widget.index].title,
-                message: profileBackendMessage[widget.index].message,
+                title: profileBackendMessage[2].title,
+                message: profileBackendMessage[2].message,
               );
             }
             if (_info == null) {
@@ -146,8 +144,8 @@ class _ProfilePageState extends State<ProfilePage> {
                     if (content.study.isNotEmpty) ...[
                       const SizedBox(height: 10),
                       SectionTitle(
-                        icon: dataSectionTitle[widget.index].icon,
-                        title: dataSectionTitle[widget.index].title,
+                        icon: dataSectionTitle[0].icon,
+                        title: dataSectionTitle[0].title,
                       ),
                       const SizedBox(height: 10),
                       StudyTimeline(items: content.study),
@@ -155,8 +153,8 @@ class _ProfilePageState extends State<ProfilePage> {
                     if (content.career.isNotEmpty) ...[
                       const SizedBox(height: 10),
                       SectionTitle(
-                        icon: dataSectionTitle[widget.index].icon,
-                        title: dataSectionTitle[widget.index].title,
+                        icon: dataSectionTitle[1].icon,
+                        title: dataSectionTitle[1].title,
                       ),
                       const SizedBox(height: 10),
                       CareerTimeline(items: content.career),
@@ -164,8 +162,8 @@ class _ProfilePageState extends State<ProfilePage> {
                     if (content.certification.isNotEmpty) ...[
                       const SizedBox(height: 10),
                       SectionTitle(
-                        icon: dataSectionTitle[widget.index].icon,
-                        title: dataSectionTitle[widget.index].title,
+                        icon: dataSectionTitle[2].icon,
+                        title: dataSectionTitle[2].title,
                       ),
                       const SizedBox(height: 10),
                       CertificationCard(items: content.certification),

@@ -13,14 +13,9 @@ import 'package:portfolio/shared/components/appsearch_bar.dart';
 import 'package:portfolio/shared/style/style.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({
-    super.key,
-    required this.homeBackendMessage,
-    required this.index,
-  });
+  const HomePage({super.key, required this.homeBackendMessage});
 
   final List<HomeBackendMessage> homeBackendMessage;
-  final int index;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -84,9 +79,9 @@ class _HomePageState extends State<HomePage>
 
               if (snapshot.hasError) {
                 return BackendMessage(
-                  title: homeBackendMessage[widget.index].title,
-                  message: homeBackendMessage[widget.index].message,
-                  actionLabel: homeBackendMessage[widget.index].actionLabel,
+                  title: homeBackendMessage[0].title,
+                  message: homeBackendMessage[0].message,
+                  actionLabel: homeBackendMessage[0].actionLabel,
                   onActionPressed: _retryLoadHomeContent,
                 );
               }
@@ -94,8 +89,8 @@ class _HomePageState extends State<HomePage>
               final content = snapshot.data;
               if (content == null || content.isEmpty) {
                 return BackendMessage(
-                  title: homeBackendMessage[widget.index].title,
-                  message: homeBackendMessage[widget.index].message,
+                  title: homeBackendMessage[1].title,
+                  message: homeBackendMessage[1].message,
                 );
               }
               final filters = content.filter;
@@ -104,8 +99,8 @@ class _HomePageState extends State<HomePage>
               final info = content.info.isNotEmpty ? content.info.first : null;
               if (info == null) {
                 return BackendMessage(
-                  title: homeBackendMessage[widget.index].title,
-                  message: homeBackendMessage[widget.index].message,
+                  title: homeBackendMessage[2].title,
+                  message: homeBackendMessage[2].message,
                 );
               }
               if (_info == null) {

@@ -7,10 +7,10 @@ import 'package:portfolio/shared/theme/colors.dart';
 
 class NavigationModel {
   final List<Widget> pages = [
-    HomePage(homeBackendMessage: [], index: 0),
-    SkillPage(skillBackendMessage: [], index: 0),
-    ContactPage(contactBackendMessage: [], index: 0),
-    ProfilePage(profileBackendMessage: [], index: 0, dataSectionTitle: [],),
+    HomePage(homeBackendMessage: []),
+    SkillPage(skillBackendMessage: []),
+    ContactPage(contactBackendMessage: []),
+    ProfilePage(profileBackendMessage: [], dataSectionTitle: []),
   ];
 
   final List<Widget> navIcons = const [

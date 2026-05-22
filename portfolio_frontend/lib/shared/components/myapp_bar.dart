@@ -3,6 +3,7 @@ import 'package:portfolio/api/model/info.dart';
 import 'package:portfolio/features/home/model/headerdata.dart';
 import 'package:portfolio/shared/components/divider.dart';
 import 'package:portfolio/shared/style/style.dart';
+import 'package:portfolio/shared/theme/colors.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   const MyAppBar({super.key, required this.info, required this.index});
@@ -18,15 +19,33 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       title: Row(
         children: [
-          CircleAvatar(
-            backgroundImage: info != null ? NetworkImage(info!.image) : null,
-            radius: 20,
-            child: info == null ? const Icon(Icons.person, size: 20) : null,
+          Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: AppColors.primary, width: 1),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(2),
+              child: CircleAvatar(
+                backgroundImage: info != null
+                    ? NetworkImage(info!.image)
+                    : null,
+                radius: 20,
+                child: info == null ? const Icon(Icons.person, size: 20) : null,
+              ),
+            ),
           ),
           const SizedBox(width: 18),
-          Text(
-            headerdata[index].name,
-            style: AppStyle.headline1.copyWith(fontSize: 18),
+          ShaderMask(
+            shaderCallback: (bounds) => const LinearGradient(
+              colors: [AppColors.accent, Color(0xFFB0C4FF)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ).createShader(bounds),
+            child: Text(
+              headerdata[index].name.toUpperCase(),
+              style: AppStyle.headline1.copyWith(fontSize: 18),
+            ),
           ),
         ],
       ),

@@ -12,14 +12,9 @@ import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/style/style.dart';
 
 class ContactPage extends StatefulWidget {
-  const ContactPage({
-    super.key,
-    required this.contactBackendMessage,
-    required this.index,
-  });
+  const ContactPage({super.key, required this.contactBackendMessage});
 
   final List<ContactBackendMessage> contactBackendMessage;
-  final int index;
 
   @override
   State<ContactPage> createState() => _ContactPageState();
@@ -65,9 +60,9 @@ class _ContactPageState extends State<ContactPage> {
 
             if (snapshot.hasError) {
               return BackendMessage(
-                title: contactBackendMessage[widget.index].title,
-                message: contactBackendMessage[widget.index].message,
-                actionLabel: contactBackendMessage[widget.index].actionLabel,
+                title: contactBackendMessage[0].title,
+                message: contactBackendMessage[0].message,
+                actionLabel: contactBackendMessage[0].actionLabel,
                 onActionPressed: _retryLoadContactContent,
               );
             }
@@ -75,8 +70,8 @@ class _ContactPageState extends State<ContactPage> {
             final content = snapshot.data;
             if (content == null) {
               return BackendMessage(
-                title: contactBackendMessage[widget.index].title,
-                message: contactBackendMessage[widget.index].message,
+                title: contactBackendMessage[1].title,
+                message: contactBackendMessage[1].message,
               );
             }
             if (_info == null) {

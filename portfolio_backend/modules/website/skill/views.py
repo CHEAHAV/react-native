@@ -68,14 +68,18 @@ def generate_id(db: Session) -> str:
         raise HTTPException(status_code=500, detail="Failed to generate a unique ID")
     return result
 
+
 @website.post("/skills", tags=["Skill"], status_code=201)
 async def create_skill(
     name        : str     = Form(...,examples=[""]),
-    score       : str     = Form(...,examples=[""]),
+    score       : float     = Form(...,examples=[""]),
     description : str     = Form(...,examples=[""]),
     active     : bool     = Form(True),
     db          : Session = Depends(get_db),
 ):
+    if score < 0 or score > 5:
+        raise HTTPException(status_code=400, detail="Score must be between 0 and 5")
+
     # 1. Generate a unique, prefixed ID
     new_id = generate_id(db)
 
