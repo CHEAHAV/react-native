@@ -21,16 +21,7 @@ String resolveImage(Map<String, dynamic> item) {
   final link = (item['image_link'] ?? item['icon_link'] ?? '').toString();
   if (link.isNotEmpty) return _toAbsoluteUrl(link);
 
-  return (item['image'] ??
-          item['icon'] ??
-          item['imageleft'] ??
-          item['image_left'] ??
-          item['image_left_link'] ??
-          item['imageright'] ??
-          item['image_right'] ??
-          item['image_right_link'] ??
-          '')
-      .toString();
+  return (item['image'] ?? item['icon'] ?? '').toString();
 }
 
 String resolveImageLeft(Map<String, dynamic> item) {

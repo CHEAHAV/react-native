@@ -4,14 +4,7 @@ class ApiObject {
   }
 
   static String resolveName(Map<String, dynamic> item) {
-    return (item['name'] ??
-            item['Name'] ??
-            item['nameleft'] ??
-            item['name_left'] ??
-            item['nameright'] ??
-            item['name_right'] ??
-            '')
-        .toString();
+    return (item['name'] ?? item['Name'] ?? '').toString();
   }
 
   static String resolveTitle(Map<String, dynamic> item) {
