@@ -105,7 +105,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 padding: const EdgeInsets.all(8.0),
                 child: Column(
                   children: [
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 20),
                     ProfileController(image: info.image),
                     const SizedBox(height: 16),
                     Text(

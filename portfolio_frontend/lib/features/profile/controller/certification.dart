@@ -88,8 +88,8 @@ class _CertificationCardState extends State<CertificationCard>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Container(
-                        width: 42,
-                        height: 42,
+                        width: 70,
+                        height: 54,
                         decoration: BoxDecoration(
                           color: AppColors.bgTile,
                           borderRadius: BorderRadius.circular(
@@ -104,7 +104,6 @@ class _CertificationCardState extends State<CertificationCard>
                               item.icon,
                               fallbackAsset: 'assets/icons/resume.png',
                             ),
-                            color: AppColors.accent,
                             errorBuilder: (context, error, stackTrace) {
                               return Image.asset(
                                 'assets/icons/resume.png',

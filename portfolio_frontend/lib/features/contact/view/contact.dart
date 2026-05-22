@@ -87,6 +87,7 @@ class _ContactPageState extends State<ContactPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
+                  SizedBox(height: 20,),
                   Text(title, style: AppStyle.headline2),
                   SizedBox(height: 10),
                   Padding(

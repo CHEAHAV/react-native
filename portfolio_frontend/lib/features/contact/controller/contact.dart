@@ -65,6 +65,13 @@ class _ContactState extends State<Contact> with TickerProviderStateMixin {
             color: AppColors.card,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: AppColors.divider, width: 1),
+            boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.32),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
+                ),
+              ],
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -76,13 +83,13 @@ class _ContactState extends State<Contact> with TickerProviderStateMixin {
                 ),
                 width: 20,
                 height: 20,
-                color: AppColors.textSecondary,
+                color: AppColors.textPrimary,
                 errorBuilder: (context, error, stackTrace) {
                   return Image.asset(
                     'assets/icons/github.png',
                     width: 20,
                     height: 20,
-                    color: AppColors.textSecondary,
+                    color: AppColors.textPrimary,
                   );
                 },
               ),

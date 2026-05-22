@@ -140,6 +140,13 @@ class _DevStoryState extends State<DevStory> with TickerProviderStateMixin {
                 color: AppColors.card,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppColors.divider, width: 1),
+                boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.32),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
+                ),
+              ],
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,

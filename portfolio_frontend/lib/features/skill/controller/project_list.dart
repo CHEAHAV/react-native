@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:portfolio/api/core/api_image.dart';
 import 'package:portfolio/api/model/project.dart';
@@ -23,14 +22,19 @@ class ProjectList extends StatelessWidget {
       children: List.generate(project.length, (index) {
         final item = project[index];
         return Container(
-          margin: EdgeInsets.only(
-            bottom: index == project.length - 1 ? 0 : 12,
-          ),
+          margin: EdgeInsets.only(bottom: index == project.length - 1 ? 0 : 12),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: AppColors.cardColor,
+            color: AppColors.card,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.borderColor),
+            border: Border.all(color: AppColors.divider),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.32),
+                blurRadius: 20,
+                offset: const Offset(0, 8),
+              ),
+            ],
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,

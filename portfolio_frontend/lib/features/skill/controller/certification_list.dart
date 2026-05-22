@@ -43,8 +43,8 @@ class CertificationList extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
-                  width: 42,
-                  height: 42,
+                  width: 100,
+                  height: 80,
                   decoration: BoxDecoration(
                     color: AppColors.bgTile,
                     borderRadius: BorderRadius.circular(AppStyle.radiusMd),
@@ -57,7 +57,6 @@ class CertificationList extends StatelessWidget {
                         item.icon,
                         fallbackAsset: 'assets/images/computer.png',
                       ),
-                      color: AppColors.accent,
                       errorBuilder: (context, error, stackTrace) {
                         return Image.asset(
                           'assets/icons/resume.png',

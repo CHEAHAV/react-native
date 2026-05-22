@@ -104,7 +104,7 @@ class _SkillPageState extends State<SkillPage>
               return SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
-                  vertical: 32,
+                  vertical: 20,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -125,7 +125,7 @@ class _SkillPageState extends State<SkillPage>
                         ),
                       ),
                     ),
-                    const SizedBox(height: 36),
+                    const SizedBox(height: 28),
                     if (teachStack != null && info != null)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -145,7 +145,7 @@ class _SkillPageState extends State<SkillPage>
                           ),
                         ],
                       ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 20),
                     if (info != null)
                       Text(
                         info.name,
