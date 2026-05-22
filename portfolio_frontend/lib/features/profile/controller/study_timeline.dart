@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/profile/model/profile_content.dart';
+import 'package:portfolio/api/model/study.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class StudyTimeline extends StatefulWidget {
   const StudyTimeline({super.key, required this.items});
 
-  final List<ProfileTimeline> items;
+  final List<Study> items;
 
   @override
   State<StudyTimeline> createState() => _StudyTimelineState();

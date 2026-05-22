@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/api/core/api_image.dart';
-import 'package:portfolio/features/profile/model/profile_content.dart';
+import 'package:portfolio/api/model/certification.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
-class Certification extends StatefulWidget {
-  const Certification({super.key, required this.items});
+class CertificationCard extends StatefulWidget {
+  const CertificationCard({super.key, required this.items});
 
-  final List<ProfileCertification> items;
+  final List<Certification> items;
 
   @override
-  State<Certification> createState() => _CertificationState();
+  State<CertificationCard> createState() => _CertificationCardState();
 }
 
-class _CertificationState extends State<Certification>
+class _CertificationCardState extends State<CertificationCard>
     with TickerProviderStateMixin {
   late List<AnimationController> barControllers;
   late List<Animation<double>> barAnimations;

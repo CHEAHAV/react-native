@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/api/model/api_model.dart';
+import 'package:portfolio/api/model/info.dart';
+import 'package:portfolio/api/repository/api_repository.dart';
 import 'package:portfolio/features/home/model/headerdata.dart';
-import 'package:portfolio/features/profile/controller/certification.dart';
 import 'package:portfolio/features/profile/controller/contace_button.dart';
 import 'package:portfolio/features/profile/controller/experience_controller.dart';
 import 'package:portfolio/features/profile/controller/experience_history.dart';
 import 'package:portfolio/features/profile/controller/career_timeline.dart';
 import 'package:portfolio/features/profile/controller/profile_controller.dart';
-import 'package:portfolio/features/profile/controller/profile_repository.dart';
 import 'package:portfolio/features/profile/controller/resume_button.dart';
 import 'package:portfolio/features/profile/controller/study_timeline.dart';
-import 'package:portfolio/features/profile/model/profile_content.dart';
 import 'package:portfolio/shared/components/divider.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
+import 'package:portfolio/features/profile/controller/certification.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -22,22 +23,22 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-  late Future<ProfileContent> profileContentFuture;
-  ProfileInfo? _info;
+  late Future<ApiModel> apiModelFuture;
+  Info? _info;
 
   @override
   void initState() {
     super.initState();
-    profileContentFuture = _loadProfileContent();
+    apiModelFuture = loadApiModel();
   }
 
-  Future<ProfileContent> _loadProfileContent() {
-    return ProfileRepository().loadProfileContent();
+  Future<ApiModel> loadApiModel() {
+    return ApiRepository().loadApiModel();
   }
 
   void _retryLoadProfileContent() {
     setState(() {
-      profileContentFuture = _loadProfileContent();
+      apiModelFuture = loadApiModel();
     });
   }
 
@@ -46,9 +47,9 @@ class _ProfilePageState extends State<ProfilePage> {
     return RefreshIndicator(
       onRefresh: () async {
         setState(() {
-          profileContentFuture = _loadProfileContent();
+          apiModelFuture = loadApiModel();
         });
-        await profileContentFuture;
+        await apiModelFuture;
       },
       child: Scaffold(
         backgroundColor: AppColors.bgDeep,
@@ -64,7 +65,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     ? const Icon(Icons.person, size: 20)
                     : null,
               ),
-              SizedBox(width: 90),
+              const SizedBox(width: 90),
               Text(
                 headerdata[3].name,
                 style: AppStyle.headline1.copyWith(fontSize: 18),
@@ -75,12 +76,12 @@ class _ProfilePageState extends State<ProfilePage> {
             IconButton(onPressed: () {}, icon: Icon(headerdata[3].icon)),
           ],
           bottom: PreferredSize(
-            preferredSize: Size.fromHeight(2),
+            preferredSize: const Size.fromHeight(2),
             child: AppDivider(),
           ),
         ),
-        body: FutureBuilder<ProfileContent>(
-          future: profileContentFuture,
+        body: FutureBuilder<ApiModel>(
+          future: apiModelFuture,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
@@ -97,7 +98,7 @@ class _ProfilePageState extends State<ProfilePage> {
             }
 
             final content = snapshot.data;
-            if (content == null || content.isEmpty || content.info == null) {
+            if (content == null || content.isEmpty) {
               return const _ProfileMessage(
                 title: 'No backend profile data yet',
                 message:
@@ -105,7 +106,13 @@ class _ProfilePageState extends State<ProfilePage> {
               );
             }
 
-            final info = content.info!;
+            final info = content.info.isNotEmpty ? content.info.first : null;
+            if (info == null) {
+              return const _ProfileMessage(
+                title: 'No profile info yet',
+                message: 'Add an info record in the backend first.',
+              );
+            }
             if (_info == null) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 setState(() => _info = info);
@@ -122,7 +129,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     const SizedBox(height: 16),
                     Text(
                       info.name,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
@@ -131,7 +138,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     const SizedBox(height: 6),
                     Text(
                       info.description.toUpperCase(),
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -139,7 +146,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    ExperienceController(),
+                    const ExperienceController(),
                     const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -151,31 +158,35 @@ class _ProfilePageState extends State<ProfilePage> {
                         ],
                       ),
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                     ExperienceHistory(stories: content.story),
                     if (content.study.isNotEmpty) ...[
-                      SizedBox(height: 10),
-                      _SectionTitle(
+                      const SizedBox(height: 10),
+                      const _SectionTitle(
                         icon: Icons.school,
                         title: 'Study Timeline',
                       ),
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
                       StudyTimeline(items: content.study),
                     ],
                     if (content.career.isNotEmpty) ...[
-                      SizedBox(height: 10),
-                      _SectionTitle(icon: Icons.work, title: 'Career Timeline'),
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
+                      const _SectionTitle(
+                        icon: Icons.work,
+                        title: 'Career Timeline',
+                      ),
+                      const SizedBox(height: 10),
                       CareerTimeline(items: content.career),
                     ],
                     if (content.certification.isNotEmpty) ...[
-                      SizedBox(height: 10),
-                      _SectionTitle(
+                      const SizedBox(height: 10),
+                      const _SectionTitle(
                         icon: Icons.verified,
                         title: 'Certifications',
                       ),
-                      SizedBox(height: 10),
-                      Certification(items: content.certification),
+                      const SizedBox(height: 10),
+                      // FIX: use renamed widget CertificationCard
+                      CertificationCard(items: content.certification),
                     ],
                   ],
                 ),
@@ -199,7 +210,7 @@ class _SectionTitle extends StatelessWidget {
     return Row(
       children: [
         Icon(icon, color: AppColors.accent),
-        SizedBox(width: 5),
+        const SizedBox(width: 5),
         Text(
           '// $title',
           style: AppStyle.labelLarge.copyWith(color: AppColors.accent),

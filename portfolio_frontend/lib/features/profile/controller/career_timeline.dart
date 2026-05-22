@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/profile/model/profile_content.dart';
+import 'package:portfolio/api/model/career.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class CareerTimeline extends StatefulWidget {
   const CareerTimeline({super.key, required this.items});
 
-  final List<ProfileTimeline> items;
+  final List<Career> items;
 
   @override
   State<CareerTimeline> createState() => _CareerTimelineState();

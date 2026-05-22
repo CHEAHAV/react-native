@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/features/profile/model/profile_content.dart';
+import 'package:portfolio/api/model/story.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class ExperienceHistory extends StatefulWidget {
   const ExperienceHistory({super.key, required this.stories});
 
-  final List<ProfileStory> stories;
+  final List<Story> stories;
 
   @override
   State<ExperienceHistory> createState() => _ExperienceHistoryState();
