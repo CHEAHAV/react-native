@@ -29,7 +29,10 @@ class MyApp extends StatelessWidget {
           iconTheme: IconThemeData(color: AppColors.textPrimary),
         ),
       ),
-      routes: {bottomNavRoute: (context) => const BottomNav()},
+      routes: {
+        bottomNavRoute: (context) => const BottomNav(),
+        contactRoute: (context) => const BottomNav(initialIndex: 2),
+      },
     );
   }
 }

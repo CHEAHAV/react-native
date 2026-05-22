@@ -13,9 +13,14 @@ import 'package:portfolio/shared/components/appsearch_bar.dart';
 import 'package:portfolio/shared/style/style.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, required this.homeBackendMessage});
+  const HomePage({
+    super.key,
+    required this.homeBackendMessage,
+    this.onContactTap,
+  });
 
   final List<HomeBackendMessage> homeBackendMessage;
+  final VoidCallback? onContactTap;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -123,7 +128,7 @@ class _HomePageState extends State<HomePage>
                       const SizedBox(height: 10),
                       if (filters.isNotEmpty) MyFilter(filters: filters),
                       const SizedBox(height: 10),
-                      MyInfo(info: info),
+                      MyInfo(info: info, onContactTap: widget.onContactTap),
                       if (mycore.isNotEmpty) ...[
                         const SizedBox(height: 20),
                         Text("My Core Competencies", style: AppStyle.headline3),

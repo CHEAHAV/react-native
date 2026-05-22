@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/features/profile/model/button_data.dart';
+import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class ContaceButton extends StatefulWidget {
-  const ContaceButton({super.key});
+  const ContaceButton({super.key, this.onContactTap});
+  final VoidCallback? onContactTap;
 
   @override
   State<ContaceButton> createState() => _ContaceButtonState();
@@ -13,7 +15,7 @@ class _ContaceButtonState extends State<ContaceButton> {
   @override
   Widget build(BuildContext context) {
     return OutlinedButton.icon(
-      onPressed: () {},
+      onPressed: widget.onContactTap??()=> Navigator.pushNamed(context, contactRoute),
       icon: Icon(buttonData[1].icon, color: AppColors.textPrimary, size: 18),
       label: Text(
         buttonData[1].title,

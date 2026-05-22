@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class NavigationController extends ChangeNotifier {
-  int currentTabIndex = 0;
+  NavigationController({int initialIndex = 0}) : currentTabIndex = initialIndex;
+
+  int currentTabIndex;
 
   void onTabTapped(int index) {
     currentTabIndex = index;

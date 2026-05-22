@@ -5,19 +5,29 @@ import 'package:portfolio/navigation/model/navigation_model.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class BottomNav extends StatefulWidget {
-  const BottomNav({super.key});
+  const BottomNav({super.key, this.initialIndex = 0});
+
+  final int initialIndex;
 
   @override
   State<BottomNav> createState() => _BottomNavState();
 }
 
 class _BottomNavState extends State<BottomNav> {
-  final NavigationModel _model = NavigationModel();
-  final NavigationController _controller = NavigationController();
+  late final NavigationController _controller;
+  late final NavigationModel _model;
+  final GlobalKey<CurvedNavigationBarState> _bottomNavigationKey = GlobalKey();
 
   @override
   void initState() {
     super.initState();
+    _controller = NavigationController(initialIndex: widget.initialIndex);
+    _model = NavigationModel(
+      onContactTap: () {
+        _bottomNavigationKey.currentState?.setPage(2);
+        _controller.onTabTapped(2);
+      },
+    );
     _controller.addListener(() {
       setState(() {});
     });
@@ -33,6 +43,7 @@ class _BottomNavState extends State<BottomNav> {
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: CurvedNavigationBar(
+        key: _bottomNavigationKey,
         items: _model.navIcons,
         index: _controller.currentTabIndex,
         height: 65,

@@ -6,12 +6,19 @@ import 'package:portfolio/features/skill/view/skill.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class NavigationModel {
-  final List<Widget> pages = [
-    HomePage(homeBackendMessage: []),
-    SkillPage(skillBackendMessage: []),
-    ContactPage(contactBackendMessage: []),
-    ProfilePage(profileBackendMessage: [], dataSectionTitle: []),
-  ];
+  NavigationModel({required VoidCallback onContactTap})
+    : pages = [
+        HomePage(homeBackendMessage: [], onContactTap: onContactTap),
+        SkillPage(skillBackendMessage: []),
+        ContactPage(contactBackendMessage: []),
+        ProfilePage(
+          profileBackendMessage: [],
+          dataSectionTitle: [],
+          onContactTap: onContactTap,
+        ),
+      ];
+
+  final List<Widget> pages;
 
   final List<Widget> navIcons = const [
     Icon(Icons.home, size: 24, color: AppColors.textPrimary),

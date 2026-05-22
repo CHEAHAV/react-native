@@ -22,10 +22,12 @@ class ProfilePage extends StatefulWidget {
     super.key,
     required this.profileBackendMessage,
     required this.dataSectionTitle,
+    this.onContactTap,
   });
 
   final List<ProfileBackendMessage> profileBackendMessage;
   final List<DataSectionTitle> dataSectionTitle;
+  final VoidCallback? onContactTap;
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -135,7 +137,11 @@ class _ProfilePageState extends State<ProfilePage> {
                         children: [
                           Expanded(child: ResumeButton()),
                           const SizedBox(width: 12),
-                          Expanded(child: ContaceButton()),
+                          Expanded(
+                            child: ContaceButton(
+                              onContactTap: widget.onContactTap,
+                            ),
+                          ),
                         ],
                       ),
                     ),
