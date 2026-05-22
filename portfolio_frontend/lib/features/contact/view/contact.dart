@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/API/controller/api_repository.dart';
-import 'package:portfolio/API/model/api_model.dart';
-import 'package:portfolio/API/model/info.dart';
+import 'package:portfolio/api/repository/api_repository.dart';
+import 'package:portfolio/api/model/api_model.dart';
+import 'package:portfolio/api/model/info.dart';
 import 'package:portfolio/features/contact/controller/contact.dart';
 import 'package:portfolio/features/contact/controller/connect_direct.dart';
 import 'package:portfolio/features/contact/controller/message.dart';

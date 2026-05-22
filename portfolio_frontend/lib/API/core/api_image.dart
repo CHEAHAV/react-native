@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/API/core/api_config.dart';
+import 'package:portfolio/api/core/api_config.dart';
 
 bool isNetworkImage(String image) {
   return image.startsWith('http://') || image.startsWith('https://');

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/API/core/api_image.dart';
-import 'package:portfolio/API/model/social.dart';
+import 'package:portfolio/api/core/api_image.dart';
+import 'package:portfolio/api/model/social.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class Contact extends StatefulWidget {

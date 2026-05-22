@@ -1,6 +1,6 @@
-import 'package:portfolio/API/core/api_image.dart';
-import 'package:portfolio/API/core/api_object.dart';
-import 'package:portfolio/API/model/teach_stack.dart';
+import 'package:portfolio/api/core/api_image.dart';
+import 'package:portfolio/api/core/api_object.dart';
+import 'package:portfolio/api/model/teach_stack.dart';
 
 TeachStack mapTeachStack(Map<String, dynamic> item) {
   return TeachStack(

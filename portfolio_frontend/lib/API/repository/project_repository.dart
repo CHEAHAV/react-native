@@ -1,6 +1,6 @@
-import 'package:portfolio/API/core/api_image.dart';
-import 'package:portfolio/API/core/api_object.dart';
-import 'package:portfolio/API/model/project.dart';
+import 'package:portfolio/api/core/api_image.dart';
+import 'package:portfolio/api/core/api_object.dart';
+import 'package:portfolio/api/model/project.dart';
 
 Project mapProject(Map<String, dynamic> item) {
   return Project(

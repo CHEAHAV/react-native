@@ -1,5 +1,5 @@
-import 'package:portfolio/API/core/api_object.dart';
-import 'package:portfolio/API/model/skill.dart';
+import 'package:portfolio/api/core/api_object.dart';
+import 'package:portfolio/api/model/skill.dart';
 
 Skill mapSkill(Map<String, dynamic> item) => Skill(
   id: ApiObject.resolveID(item),

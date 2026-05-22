@@ -1,6 +1,6 @@
-import 'package:portfolio/API/core/api_image.dart';
-import 'package:portfolio/API/core/api_object.dart';
-import 'package:portfolio/API/model/contact_me.dart';
+import 'package:portfolio/api/core/api_image.dart';
+import 'package:portfolio/api/core/api_object.dart';
+import 'package:portfolio/api/model/contact_me.dart';
 
 ContactMe mapContactMe(Map<String, dynamic> item) {
   return ContactMe(

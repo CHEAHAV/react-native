@@ -1,5 +1,5 @@
-import 'package:portfolio/API/core/api_object.dart';
-import 'package:portfolio/API/model/filter.dart';
+import 'package:portfolio/api/core/api_object.dart';
+import 'package:portfolio/api/model/filter.dart';
 
 Filter mapFilter(Map<String, dynamic> item) {
   return Filter(

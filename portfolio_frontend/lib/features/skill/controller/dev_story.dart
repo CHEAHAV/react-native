@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/API/model/story.dart';
-import 'package:portfolio/API/core/api_image.dart';
+import 'package:portfolio/api/model/story.dart';
+import 'package:portfolio/api/core/api_image.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class DevStory extends StatefulWidget {

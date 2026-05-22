@@ -1,6 +1,6 @@
-import 'package:portfolio/API/core/api_image.dart';
-import 'package:portfolio/API/core/api_object.dart';
-import 'package:portfolio/API/model/social.dart';
+import 'package:portfolio/api/core/api_image.dart';
+import 'package:portfolio/api/core/api_object.dart';
+import 'package:portfolio/api/model/social.dart';
 
 Social mapSocial(Map<String, dynamic> item) => Social(
   id: ApiObject.resolveID(item),

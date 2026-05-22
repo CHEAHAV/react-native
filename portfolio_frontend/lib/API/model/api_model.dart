@@ -1,15 +1,15 @@
-import 'package:portfolio/API/model/career.dart';
-import 'package:portfolio/API/model/contact_me.dart';
-import 'package:portfolio/API/model/filter.dart';
-import 'package:portfolio/API/model/info.dart';
-import 'package:portfolio/API/model/my_core.dart';
-import 'package:portfolio/API/model/project.dart';
-import 'package:portfolio/API/model/skill.dart';
-import 'package:portfolio/API/model/social.dart';
-import 'package:portfolio/API/model/story.dart';
-import 'package:portfolio/API/model/study.dart';
-import 'package:portfolio/API/model/teach_stack.dart';
-import 'package:portfolio/API/model/certification.dart';
+import 'package:portfolio/api/model/career.dart';
+import 'package:portfolio/api/model/contact_me.dart';
+import 'package:portfolio/api/model/filter.dart';
+import 'package:portfolio/api/model/info.dart';
+import 'package:portfolio/api/model/my_core.dart';
+import 'package:portfolio/api/model/project.dart';
+import 'package:portfolio/api/model/skill.dart';
+import 'package:portfolio/api/model/social.dart';
+import 'package:portfolio/api/model/story.dart';
+import 'package:portfolio/api/model/study.dart';
+import 'package:portfolio/api/model/teach_stack.dart';
+import 'package:portfolio/api/model/certification.dart';
 
 class ApiModel {
   final List<Career> career;

@@ -1,5 +1,5 @@
-import 'package:portfolio/API/core/api_object.dart';
-import 'package:portfolio/API/model/study.dart';
+import 'package:portfolio/api/core/api_object.dart';
+import 'package:portfolio/api/model/study.dart';
 
 Study mapStudy(Map<String, dynamic> item) {
   return Study(

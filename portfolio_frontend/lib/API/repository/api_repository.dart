@@ -1,17 +1,17 @@
-import 'package:portfolio/API/controller/career_repository.dart';
-import 'package:portfolio/API/controller/certification_repository.dart';
-import 'package:portfolio/API/controller/contact_me_repository.dart';
-import 'package:portfolio/API/controller/filter_repository.dart';
-import 'package:portfolio/API/controller/info_repository.dart';
-import 'package:portfolio/API/controller/my_core_repository.dart';
-import 'package:portfolio/API/controller/project_repository.dart';
-import 'package:portfolio/API/controller/skill_repository.dart';
-import 'package:portfolio/API/controller/social_repository.dart';
-import 'package:portfolio/API/controller/story_repository.dart';
-import 'package:portfolio/API/controller/study_repository.dart';
-import 'package:portfolio/API/controller/teach_stack_repository.dart';
-import 'package:portfolio/API/core/api_client.dart';
-import 'package:portfolio/API/model/api_model.dart';
+import 'package:portfolio/api/repository/career_repository.dart';
+import 'package:portfolio/api/repository/certification_repository.dart';
+import 'package:portfolio/api/repository/contact_me_repository.dart';
+import 'package:portfolio/api/repository/filter_repository.dart';
+import 'package:portfolio/api/repository/info_repository.dart';
+import 'package:portfolio/api/repository/my_core_repository.dart';
+import 'package:portfolio/api/repository/project_repository.dart';
+import 'package:portfolio/api/repository/skill_repository.dart';
+import 'package:portfolio/api/repository/social_repository.dart';
+import 'package:portfolio/api/repository/story_repository.dart';
+import 'package:portfolio/api/repository/study_repository.dart';
+import 'package:portfolio/api/repository/teach_stack_repository.dart';
+import 'package:portfolio/api/core/api_client.dart';
+import 'package:portfolio/api/model/api_model.dart';
 
 class ApiRepository {
   final ApiClient apiClient;

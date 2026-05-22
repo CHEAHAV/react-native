@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/API/model/skill.dart';
+import 'package:portfolio/api/model/skill.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class FullWidthSkill extends StatelessWidget {

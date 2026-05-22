@@ -1,6 +1,6 @@
-import 'package:portfolio/API/core/api_image.dart';
-import 'package:portfolio/API/core/api_object.dart';
-import 'package:portfolio/API/model/certification.dart';
+import 'package:portfolio/api/core/api_image.dart';
+import 'package:portfolio/api/core/api_object.dart';
+import 'package:portfolio/api/model/certification.dart';
 
 Certification mapCertification(Map<String, dynamic> item) {
   return Certification(

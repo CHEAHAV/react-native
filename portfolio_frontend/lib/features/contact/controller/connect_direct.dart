@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/API/core/api_image.dart';
-import 'package:portfolio/API/model/contact_me.dart';
+import 'package:portfolio/api/core/api_image.dart';
+import 'package:portfolio/api/model/contact_me.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class ConnectDirect extends StatefulWidget {

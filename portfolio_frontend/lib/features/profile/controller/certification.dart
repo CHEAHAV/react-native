@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/API/core/api_image.dart';
+import 'package:portfolio/api/core/api_image.dart';
 import 'package:portfolio/features/profile/model/profile_content.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';

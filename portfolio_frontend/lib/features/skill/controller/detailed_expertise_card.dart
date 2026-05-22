@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/API/core/api_image.dart';
-import 'package:portfolio/API/model/certification.dart';
-import 'package:portfolio/API/model/project.dart';
-import 'package:portfolio/API/model/skill.dart';
+import 'package:portfolio/api/core/api_image.dart';
+import 'package:portfolio/api/model/certification.dart';
+import 'package:portfolio/api/model/project.dart';
+import 'package:portfolio/api/model/skill.dart';
 import 'package:portfolio/features/skill/model/skill_item.dart';
 import 'package:portfolio/features/skill/controller/full_width_skill.dart';
 import 'package:portfolio/features/skill/controller/skill_pair.dart';
