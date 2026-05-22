@@ -10,13 +10,24 @@ import 'package:portfolio/features/profile/controller/profile_controller.dart';
 import 'package:portfolio/features/profile/controller/resume_button.dart';
 import 'package:portfolio/features/profile/controller/section_title.dart';
 import 'package:portfolio/features/profile/controller/study_timeline.dart';
+import 'package:portfolio/features/profile/model/data_section_title.dart';
+import 'package:portfolio/features/profile/model/profilebackend_message.dart';
 import 'package:portfolio/shared/components/backend_message.dart';
 import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 import 'package:portfolio/features/profile/controller/certification.dart';
 
 class ProfilePage extends StatefulWidget {
-  const ProfilePage({super.key});
+  const ProfilePage({
+    super.key,
+    required this.profileBackendMessage,
+    required this.index,
+    required this.dataSectionTitle,
+  });
+
+  final List<ProfileBackendMessage> profileBackendMessage;
+  final int index;
+  final List<DataSectionTitle> dataSectionTitle;
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -63,28 +74,26 @@ class _ProfilePageState extends State<ProfilePage> {
 
             if (snapshot.hasError) {
               return BackendMessage(
-                title: 'Backend connection failed',
-                message:
-                    'Start the backend and check API_BASE_URL, then try again.',
-                actionLabel: 'Try again',
+                title: profileBackendMessage[widget.index].title,
+                message: profileBackendMessage[widget.index].message,
+                actionLabel: profileBackendMessage[widget.index].actionLabel,
                 onActionPressed: _retryLoadProfileContent,
               );
             }
 
             final content = snapshot.data;
             if (content == null || content.isEmpty) {
-              return const BackendMessage(
-                title: 'No backend profile data yet',
-                message:
-                    'Add active info, story, study, career, or certification records first.',
+              return BackendMessage(
+                title: profileBackendMessage[widget.index].title,
+                message: profileBackendMessage[widget.index].message,
               );
             }
 
             final info = content.info.isNotEmpty ? content.info.first : null;
             if (info == null) {
-              return const BackendMessage(
-                title: 'No profile info yet',
-                message: 'Add an info record in the backend first.',
+              return BackendMessage(
+                title: profileBackendMessage[widget.index].title,
+                message: profileBackendMessage[widget.index].message,
               );
             }
             if (_info == null) {
@@ -136,30 +145,29 @@ class _ProfilePageState extends State<ProfilePage> {
                     ExperienceHistory(stories: content.story),
                     if (content.study.isNotEmpty) ...[
                       const SizedBox(height: 10),
-                      const SectionTitle(
-                        icon: Icons.school,
-                        title: 'Study Timeline',
+                      SectionTitle(
+                        icon: dataSectionTitle[widget.index].icon,
+                        title: dataSectionTitle[widget.index].title,
                       ),
                       const SizedBox(height: 10),
                       StudyTimeline(items: content.study),
                     ],
                     if (content.career.isNotEmpty) ...[
                       const SizedBox(height: 10),
-                      const SectionTitle(
-                        icon: Icons.work,
-                        title: 'Career Timeline',
+                      SectionTitle(
+                        icon: dataSectionTitle[widget.index].icon,
+                        title: dataSectionTitle[widget.index].title,
                       ),
                       const SizedBox(height: 10),
                       CareerTimeline(items: content.career),
                     ],
                     if (content.certification.isNotEmpty) ...[
                       const SizedBox(height: 10),
-                      const SectionTitle(
-                        icon: Icons.verified,
-                        title: 'Certifications',
+                      SectionTitle(
+                        icon: dataSectionTitle[widget.index].icon,
+                        title: dataSectionTitle[widget.index].title,
                       ),
                       const SizedBox(height: 10),
-                      // FIX: use renamed widget CertificationCard
                       CertificationCard(items: content.certification),
                     ],
                   ],
@@ -172,4 +180,3 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 }
-

@@ -5,13 +5,21 @@ import 'package:portfolio/api/model/info.dart';
 import 'package:portfolio/features/contact/controller/contact.dart';
 import 'package:portfolio/features/contact/controller/connect_direct.dart';
 import 'package:portfolio/features/contact/controller/message.dart';
+import 'package:portfolio/features/contact/model/contactbackend_message.dart';
 import 'package:portfolio/features/contact/model/work.dart';
 import 'package:portfolio/shared/components/backend_message.dart';
 import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/style/style.dart';
 
 class ContactPage extends StatefulWidget {
-  const ContactPage({super.key});
+  const ContactPage({
+    super.key,
+    required this.contactBackendMessage,
+    required this.index,
+  });
+
+  final List<ContactBackendMessage> contactBackendMessage;
+  final int index;
 
   @override
   State<ContactPage> createState() => _ContactPageState();
@@ -57,19 +65,18 @@ class _ContactPageState extends State<ContactPage> {
 
             if (snapshot.hasError) {
               return BackendMessage(
-                title: 'Backend connection failed',
-                message:
-                    'Start the backend and check API_BASE_URL, then try again.',
-                actionLabel: 'Try again',
+                title: contactBackendMessage[widget.index].title,
+                message: contactBackendMessage[widget.index].message,
+                actionLabel: contactBackendMessage[widget.index].actionLabel,
                 onActionPressed: _retryLoadContactContent,
               );
             }
 
             final content = snapshot.data;
             if (content == null) {
-              return const BackendMessage(
-                title: 'No backend contact data yet',
-                message: 'Add active contact and social records first.',
+              return BackendMessage(
+                title: contactBackendMessage[widget.index].title,
+                message: contactBackendMessage[widget.index].message,
               );
             }
             if (_info == null) {
@@ -81,7 +88,6 @@ class _ContactPageState extends State<ContactPage> {
                 );
               });
             }
-
             return SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,

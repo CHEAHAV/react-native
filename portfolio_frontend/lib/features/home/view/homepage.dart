@@ -6,13 +6,21 @@ import 'package:portfolio/features/home/controller/mycore_list.dart';
 import 'package:portfolio/features/home/controller/myfilter.dart';
 import 'package:portfolio/features/home/controller/myinfo.dart';
 import 'package:portfolio/features/home/controller/myproject_list.dart';
+import 'package:portfolio/features/home/model/homebackend_message.dart';
 import 'package:portfolio/shared/components/backend_message.dart';
 import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/components/appsearch_bar.dart';
 import 'package:portfolio/shared/style/style.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({
+    super.key,
+    required this.homeBackendMessage,
+    required this.index,
+  });
+
+  final List<HomeBackendMessage> homeBackendMessage;
+  final int index;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -76,19 +84,18 @@ class _HomePageState extends State<HomePage>
 
               if (snapshot.hasError) {
                 return BackendMessage(
-                  title: 'Backend connection failed',
-                  message:
-                      'Start the backend and check API_BASE_URL, then try again.',
-                  actionLabel: 'Try again',
+                  title: homeBackendMessage[widget.index].title,
+                  message: homeBackendMessage[widget.index].message,
+                  actionLabel: homeBackendMessage[widget.index].actionLabel,
                   onActionPressed: _retryLoadHomeContent,
                 );
               }
 
               final content = snapshot.data;
               if (content == null || content.isEmpty) {
-                return const BackendMessage(
-                  title: 'No backend data yet',
-                  message: 'Add active home records in the backend first.',
+                return BackendMessage(
+                  title: homeBackendMessage[widget.index].title,
+                  message: homeBackendMessage[widget.index].message,
                 );
               }
               final filters = content.filter;
@@ -96,9 +103,9 @@ class _HomePageState extends State<HomePage>
               final projects = content.project;
               final info = content.info.isNotEmpty ? content.info.first : null;
               if (info == null) {
-                return const BackendMessage(
-                  title: 'No profile info yet',
-                  message: 'Add an info record in the backend first.',
+                return BackendMessage(
+                  title: homeBackendMessage[widget.index].title,
+                  message: homeBackendMessage[widget.index].message,
                 );
               }
               if (_info == null) {

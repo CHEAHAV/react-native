@@ -3,6 +3,7 @@ import 'package:portfolio/api/repository/api_repository.dart';
 import 'package:portfolio/api/model/api_model.dart';
 import 'package:portfolio/api/model/info.dart';
 import 'package:portfolio/features/skill/controller/dev_story.dart';
+import 'package:portfolio/features/skill/model/skillbackend_message.dart';
 import 'package:portfolio/shared/components/backend_message.dart';
 import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/components/profile_card.dart';
@@ -11,7 +12,14 @@ import 'package:portfolio/features/skill/controller/skill_title.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class SkillPage extends StatefulWidget {
-  const SkillPage({super.key});
+  const SkillPage({
+    super.key,
+    required this.skillBackendMessage,
+    required this.index,
+  });
+
+  final List<SkillbackendMessage> skillBackendMessage;
+  final int index;
 
   @override
   State<SkillPage> createState() => _SkillPageState();
@@ -74,20 +82,18 @@ class _SkillPageState extends State<SkillPage>
 
               if (snapshot.hasError) {
                 return BackendMessage(
-                  title: 'Backend connection failed',
-                  message:
-                      'Start the backend and check API_BASE_URL, then try again.',
-                  actionLabel: 'Try again',
+                  title: skillBackendMessage[widget.index].title,
+                  message: skillBackendMessage[widget.index].message,
+                  actionLabel: skillBackendMessage[widget.index].actionLabel,
                   onActionPressed: _retryLoadSkillContent,
                 );
               }
 
               final content = snapshot.data;
               if (content == null || content.isEmpty) {
-                return const BackendMessage(
-                  title: 'No backend skill data yet',
-                  message:
-                      'Add active teach stack, skill, or story records first.',
+                return BackendMessage(
+                  title: skillBackendMessage[widget.index].title,
+                  message: skillBackendMessage[widget.index].message,
                 );
               }
 
@@ -100,7 +106,6 @@ class _SkillPageState extends State<SkillPage>
                   setState(() => _info = info);
                 });
               }
-
               return SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
