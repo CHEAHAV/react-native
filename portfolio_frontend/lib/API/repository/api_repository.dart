@@ -12,6 +12,7 @@ import 'package:portfolio/api/repository/study_repository.dart';
 import 'package:portfolio/api/repository/teach_stack_repository.dart';
 import 'package:portfolio/api/core/api_client.dart';
 import 'package:portfolio/api/model/api_model.dart';
+import 'package:portfolio/routes/api_route.dart';
 
 class ApiRepository {
   final ApiClient apiClient;
@@ -33,18 +34,18 @@ class ApiRepository {
       study,
       teachstack,
     ] = await Future.wait([
-      apiClient.getAllWebsiteList('/careers'),
-      apiClient.getAllWebsiteList('/certifications'),
-      apiClient.getAllWebsiteList('/contact-mes'),
-      apiClient.getAllWebsiteList('/filters'),
-      apiClient.getAllWebsiteList('/infos'),
-      apiClient.getAllWebsiteList('/my-cores'),
-      apiClient.getAllWebsiteList('/projects'),
-      apiClient.getAllWebsiteList('/skills'),
-      apiClient.getAllWebsiteList('/socials'),
-      apiClient.getAllWebsiteList('/stories'),
-      apiClient.getAllWebsiteList('/studies'),
-      apiClient.getAllWebsiteList('/teach-stacks'),
+      apiClient.getAllWebsiteList(ApiRoutes.careers),
+      apiClient.getAllWebsiteList(ApiRoutes.certifications),
+      apiClient.getAllWebsiteList(ApiRoutes.contactMes),
+      apiClient.getAllWebsiteList(ApiRoutes.filters),
+      apiClient.getAllWebsiteList(ApiRoutes.infos),
+      apiClient.getAllWebsiteList(ApiRoutes.myCores),
+      apiClient.getAllWebsiteList(ApiRoutes.projects),
+      apiClient.getAllWebsiteList(ApiRoutes.skills),
+      apiClient.getAllWebsiteList(ApiRoutes.socials),
+      apiClient.getAllWebsiteList(ApiRoutes.stories),
+      apiClient.getAllWebsiteList(ApiRoutes.studies),
+      apiClient.getAllWebsiteList(ApiRoutes.teachStacks),
     ]);
     return ApiModel(
       career: career.cast<Map<String, dynamic>>().map(mapCareer).toList(),
