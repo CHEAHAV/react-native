@@ -3,7 +3,7 @@ import 'package:portfolio/api/core/api_object.dart';
 import 'package:portfolio/api/model/social.dart';
 
 Social mapSocial(Map<String, dynamic> item) => Social(
-  id: ApiObject.resolveID(item),
+  id  : ApiObject.resolveID(item),
   name: ApiObject.resolveName(item),
   icon: resolveIcon(item),
 );

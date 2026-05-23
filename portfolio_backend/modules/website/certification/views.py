@@ -1,13 +1,14 @@
 import os
 import shutil
 import math
-from typing import Optional
+from typing import Annotated, Optional
 from icb.core.db_session import get_db
 from main import website
 from fastapi import Depends, Query, Form, UploadFile, File, HTTPException
 from sqlalchemy.orm import Session
 from modules.location_id import generate_prefixed_id
-from datetime import datetime
+from datetime import date, datetime
+from pydantic import BeforeValidator
 from modules.certification.models import (
     TBL_CERTIFICATION,
     TBL_CERTIFICATION_DELETED,
@@ -35,12 +36,15 @@ async def get_certification(
     base_url = os.getenv("APP_URL", "")
 
     data_list = [{
-        'id'         : c.id,
-        'name'      : c.name,
-        'title'      : c.title,
-        'icon'       : c.icon,
-        "icon_link"  : f"{base_url}/static/images/Certification/{c.icon}" if c.icon  is not None else "",
-        'active'     : c.active
+        'id'           : c.id,
+        'name'         : c.name,
+        'title'        : c.title,
+        'issuer'       : c.issuer,
+        'date_earned'  : c.date_earned,
+        'credential_id': c.credential_id,
+        'icon'         : c.icon,
+        "icon_link"    : f"{base_url}/static/images/Certification/{c.icon}" if c.icon  is not None else "",
+        'active'       : c.active
     } for c in results]
 
     return {
@@ -71,7 +75,7 @@ def generate_id(db: Session) -> str:
         TBL_CERTIFICATION_HISTORY,
         TBL_CERTIFICATION_DELETED,
         TBL_CERTIFICATION_REJECTED,
-    ], "MCO")
+    ], "CER")
     if result is None:
         raise HTTPException(status_code=500, detail="Failed to generate a unique ID")
     return result
@@ -86,14 +90,21 @@ def save_icon(icon: UploadFile) -> str:
         shutil.copyfileobj(icon.file, f)
     return icon.filename
 
+def parse_date(v: str) -> date:
+    return date.fromisoformat(v)
+
+DateForm = Annotated[date, BeforeValidator(parse_date)]
+
 @website.post("/certifications", tags=["Certification"], status_code=201)
-@website.post("/certificaions", tags=["Certification"], status_code=201, include_in_schema=False)
 async def create_certification(
-    name  : str  = Form(...,examples=[""]),
-    title  : str  = Form(...,examples=[""]),
-    icon : Optional[UploadFile] = File(None),
-    active: bool                 = Form(True),
-    db    : Session              = Depends(get_db),
+    name          : str                  = Form(...,examples=[""]),
+    title         : str                  = Form(...,examples=[""]),
+    issuer        : str                  = Form(...,examples=[""]),
+    date_earned: DateForm = Form(..., examples=["2024-01-01"]),
+    credential_id : str                  = Form(...,examples=[""]),
+    icon          : Optional[UploadFile] = File(None),
+    active        : bool                 = Form(True),
+    db            : Session              = Depends(get_db),
 ):
     # 1. Generate a unique, prefixed ID
     new_id = generate_id(db)
@@ -107,8 +118,11 @@ async def create_certification(
     new_item = TBL_CERTIFICATION(
         id            = new_id,
         name          = name,
-        title          = title,
-        icon         = icon_filename,
+        title         = title,
+        issuer        = issuer,
+        date_earned   = date_earned,
+        credential_id = credential_id,
+        icon          = icon_filename,
         active        = active,
         company_id    = "SYSTEM",
         branch_id     = "HQ",
@@ -133,12 +147,15 @@ async def create_certification(
         "title"  : "Certification",
         "message": "Data created successfully",
         "data"   : {
-            "id"        : new_item.id,
-            "name"      : new_item.name,
-            "title"      : new_item.title,
-            "icon"     : new_item.icon,
-            "icon_link": f"{base_url}/static/images/Certification/{new_item.icon}" if new_item.icon else "",
-            "active"    : new_item.active,
+        "id"           : new_item.id,
+        "name"         : new_item.name,
+        "title"        : new_item.title,
+        "issuer"       : new_item.issuer,
+        "date_earned"  : new_item.date_earned,
+        "credential_id": new_item.credential_id,
+        "icon"         : new_item.icon,
+        "icon_link"    : f"{base_url}/static/images/Certification/{new_item.icon}" if new_item.icon else "",
+        "active"       : new_item.active,
         },
         "error": {},
     }

@@ -4,9 +4,13 @@ import 'package:portfolio/api/model/project.dart';
 
 Project mapProject(Map<String, dynamic> item) {
   return Project(
-    id: ApiObject.resolveID(item),
-    name: ApiObject.resolveName(item),
+    id         : ApiObject.resolveID(item),
+    name       : ApiObject.resolveName(item),
     description: ApiObject.resolveDescription(item),
-    image: resolveImage(item),
+    duration   : ApiObject.resolveDuration(item),
+    role       : ApiObject.resolveRole(item),
+    platform   : ApiObject.resolvePlatform(item),
+    challenge  : ApiObject.resolveChallenge(item),
+    image      : resolveImage(item),
   );
 }

@@ -41,4 +41,40 @@ class ApiObject {
   static String resolveNameRight(Map<String, dynamic> item) {
     return (item['nameright'] ?? item['name_right'] ?? '').toString();
   }
+
+  static String resolveDuration(Map<String, dynamic> item) {
+    return (item['duration'] ?? item['Duration'] ?? '').toString();
+  }
+
+  static String resolveRole(Map<String, dynamic> item) {
+    return (item['role'] ?? item['Role'] ?? '').toString();
+  }
+
+  static String resolvePlatform(Map<String, dynamic> item) {
+    return (item['platform'] ?? item['Platform'] ?? '').toString();
+  }
+
+  static String resolveChallenge(Map<String, dynamic> item) {
+    return (item['challenge'] ?? item['Challenge'] ?? '').toString();
+  }
+
+  static String resolveIssuer(Map<String, dynamic> item) {
+    return (item['issuer'] ?? item['Issuer'] ?? '').toString();
+  }
+
+  static String resolveDateEarned(Map<String, dynamic> item) {
+    return (item['date_earned'] ??
+            item['DateEarned'] ??
+            item['dateearned'] ??
+            '')
+        .toString();
+  }
+
+  static String resolveCredentialId(Map<String, dynamic> item) {
+    return (item['credential_id'] ??
+            item['CredentialId'] ??
+            item['credentialid'] ??
+            '')
+        .toString();
+  }
 }

@@ -17,10 +17,10 @@ class ApiClient {
     String path, {
     int pageSize = 100,
   }) async {
-    final firstPath = _pathWithQuery(path, page: 1, size: pageSize);
+    final firstPath     = _pathWithQuery(path, page: 1, size: pageSize);
     final firstResponse = await _getWebsiteResponse(firstPath);
-    final lists = [..._listsFromResponse(firstResponse)];
-    final totalPages = _totalPagesFromResponse(firstResponse);
+    final lists         = [..._listsFromResponse(firstResponse)];
+    final totalPages    = _totalPagesFromResponse(firstResponse);
 
     for (var page = 2; page <= totalPages; page++) {
       final pagePath = _pathWithQuery(path, page: page, size: pageSize);
@@ -32,7 +32,7 @@ class ApiClient {
   }
 
   Future<Map<String, dynamic>> _getWebsiteResponse(String path) async {
-    final uri = Uri.parse('${ApiConfig.websiteBaseUrl}$path');
+    final uri      = Uri.parse('${ApiConfig.websiteBaseUrl}$path');
     final response = await _client
         .get(uri)
         .timeout(const Duration(seconds: 15));
@@ -73,7 +73,7 @@ class ApiClient {
     final metaData = data['meta_data'];
     if (metaData is! Map<String, dynamic>) return 1;
 
-    final totalPages = int.tryParse((metaData['total_page'] ?? 1).toString());
+    final  totalPages  = int.tryParse((metaData['total_page'] ?? 1).toString());
     return totalPages == null || totalPages < 1 ? 1 : totalPages;
   }
 
