@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/api/core/api_image.dart';
 import 'package:portfolio/api/model/certification.dart';
+import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class CertificationList extends StatelessWidget {
-  const CertificationList({super.key, required this.certification});
+  const CertificationList({
+    super.key,
+    required this.certification,
+    this.onCertificatePage,
+  });
   final List<Certification> certification;
+  final VoidCallback? onCertificatePage;
 
   @override
   Widget build(BuildContext context) {
@@ -37,60 +43,65 @@ class CertificationList extends StatelessWidget {
                 ),
               ],
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  width: 100,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    color: AppColors.bgTile,
-                    borderRadius: BorderRadius.circular(AppStyle.radiusMd),
-                    border: Border.all(color: AppColors.tileBorder),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(9),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(AppStyle.radiusSm),
-                      child: Image(
-                        image: imageProviderFor(
-                          item.icon,
-                          fallbackAsset: 'assets/images/computer.png',
+            child: GestureDetector(
+              onTap:
+                  onCertificatePage ??
+                  () => Navigator.pushNamed(context, certificateRoute),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 100,
+                    height: 80,
+                    decoration: BoxDecoration(
+                      color: AppColors.bgTile,
+                      borderRadius: BorderRadius.circular(AppStyle.radiusMd),
+                      border: Border.all(color: AppColors.tileBorder),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(9),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(AppStyle.radiusSm),
+                        child: Image(
+                          image: imageProviderFor(
+                            item.icon,
+                            fallbackAsset: 'assets/images/computer.png',
+                          ),
+                          errorBuilder: (context, error, stackTrace) {
+                            return Image.asset(
+                              'assets/icons/resume.png',
+                              color: AppColors.accent,
+                            );
+                          },
                         ),
-                        errorBuilder: (context, error, stackTrace) {
-                          return Image.asset(
-                            'assets/icons/resume.png',
-                            color: AppColors.accent,
-                          );
-                        },
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  item.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: AppStyle.bodyLarge.copyWith(
-                    fontWeight: FontWeight.w700,
-                    height: 1.2,
+                  const SizedBox(height: 12),
+                  Text(
+                    item.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: AppStyle.bodyLarge.copyWith(
+                      fontWeight: FontWeight.w700,
+                      height: 1.2,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  item.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: AppStyle.bodySmall.copyWith(
-                    color: AppColors.textSub,
-                    height: 1.35,
+                  const SizedBox(height: 6),
+                  Text(
+                    item.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: AppStyle.bodySmall.copyWith(
+                      color: AppColors.textSub,
+                      height: 1.35,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );

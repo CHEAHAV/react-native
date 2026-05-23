@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/api/core/api_image.dart';
 import 'package:portfolio/api/model/certification.dart';
+import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class CertificationCard extends StatefulWidget {
-  const CertificationCard({super.key, required this.items});
+  const CertificationCard({
+    super.key,
+    required this.items,
+    this.onCertificatePage,
+  });
 
   final List<Certification> items;
+  final VoidCallback? onCertificatePage;
 
   @override
   State<CertificationCard> createState() => _CertificationCardState();
@@ -83,62 +89,69 @@ class _CertificationCardState extends State<CertificationCard>
                       ),
                     ],
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 67,
-                        height: 54,
-                        decoration: BoxDecoration(
-                          color: AppColors.bgTile,
-                          borderRadius: BorderRadius.circular(
-                            AppStyle.radiusMd,
+                  child: GestureDetector(
+                    onTap:
+                        widget.onCertificatePage ??
+                        () => Navigator.pushNamed(context, certificateRoute),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 67,
+                          height: 54,
+                          decoration: BoxDecoration(
+                            color: AppColors.bgTile,
+                            borderRadius: BorderRadius.circular(
+                              AppStyle.radiusMd,
+                            ),
+                            border: Border.all(color: AppColors.tileBorder),
                           ),
-                          border: Border.all(color: AppColors.tileBorder),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(6),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(AppStyle.radiusSm),
-                            child: Image(
-                              image: imageProviderFor(
-                                item.icon,
-                                fallbackAsset: 'assets/icons/resume.png',
+                          child: Padding(
+                            padding: const EdgeInsets.all(6),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(
+                                AppStyle.radiusSm,
                               ),
-                              errorBuilder: (context, error, stackTrace) {
-                                return Image.asset(
-                                  'assets/icons/resume.png',
-                                  color: AppColors.accent,
-                                );
-                              },
+                              child: Image(
+                                image: imageProviderFor(
+                                  item.icon,
+                                  fallbackAsset: 'assets/icons/resume.png',
+                                ),
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Image.asset(
+                                    'assets/icons/resume.png',
+                                    color: AppColors.accent,
+                                  );
+                                },
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        item.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: AppStyle.bodyLarge.copyWith(
-                          fontWeight: FontWeight.w700,
-                          height: 1.2,
+                        const SizedBox(height: 12),
+                        Text(
+                          item.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: AppStyle.bodyLarge.copyWith(
+                            fontWeight: FontWeight.w700,
+                            height: 1.2,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        item.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: AppStyle.bodySmall.copyWith(
-                          color: AppColors.textSub,
-                          height: 1.35,
+                        const SizedBox(height: 6),
+                        Text(
+                          item.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: AppStyle.bodySmall.copyWith(
+                            color: AppColors.textSub,
+                            height: 1.35,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
