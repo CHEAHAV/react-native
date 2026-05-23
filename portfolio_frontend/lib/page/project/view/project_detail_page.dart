@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/api/core/api_image.dart';
 import 'package:portfolio/api/model/api_model.dart';
 import 'package:portfolio/api/model/info.dart';
 import 'package:portfolio/api/repository/api_repository.dart';
 import 'package:portfolio/features/home/model/homebackend_message.dart';
+import 'package:portfolio/page/project/controller/meta_tile.dart';
+import 'package:portfolio/page/project/controller/project_card.dart';
+import 'package:portfolio/page/project/model/project_model.dart';
 import 'package:portfolio/shared/components/backend_message.dart';
 import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class ProjectDetailPage extends StatefulWidget {
-  const ProjectDetailPage({super.key});
+  const ProjectDetailPage({super.key, required List<dynamic> projectModel});
 
   @override
   State<ProjectDetailPage> createState() => _ProjectDetailPageState();
@@ -50,9 +52,7 @@ class _ProjectDetailPageState extends State<ProjectDetailPage>
     super.dispose();
   }
 
-  Future<ApiModel> loadApiModel() {
-    return ApiRepository().loadApiModel();
-  }
+  Future<ApiModel> loadApiModel() => ApiRepository().loadApiModel();
 
   void _retryLoadHomeContent() {
     setState(() {
@@ -64,12 +64,11 @@ class _ProjectDetailPageState extends State<ProjectDetailPage>
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: () async {
-        setState(() {
-          apiModelFuture = loadApiModel();
-        });
+        setState(() => apiModelFuture = loadApiModel());
         await apiModelFuture;
       },
       child: Scaffold(
+        backgroundColor: AppColors.bgColor,
         appBar: MyAppBar(info: _info, index: 4),
         body: FadeTransition(
           opacity: fadeIn,
@@ -79,7 +78,6 @@ class _ProjectDetailPageState extends State<ProjectDetailPage>
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Center(child: CircularProgressIndicator());
               }
-
               if (snapshot.hasError) {
                 return BackendMessage(
                   title: homeBackendMessage[0].title,
@@ -88,7 +86,6 @@ class _ProjectDetailPageState extends State<ProjectDetailPage>
                   onActionPressed: _retryLoadHomeContent,
                 );
               }
-
               final content = snapshot.data;
               if (content == null || content.isEmpty) {
                 return BackendMessage(
@@ -96,7 +93,6 @@ class _ProjectDetailPageState extends State<ProjectDetailPage>
                   message: homeBackendMessage[1].message,
                 );
               }
-
               final info = content.info.isNotEmpty ? content.info.first : null;
               if (info == null) {
                 return BackendMessage(
@@ -104,65 +100,121 @@ class _ProjectDetailPageState extends State<ProjectDetailPage>
                   message: homeBackendMessage[2].message,
                 );
               }
-
               final projects = content.project;
               final selectedIndex = _projectIndex ?? 0;
               if (projects.isEmpty ||
                   selectedIndex < 0 ||
                   selectedIndex >= projects.length) {
-                return const BackendMessage(
-                  title: 'Project not found',
-                  message: 'This project is not available anymore.',
+                return BackendMessage(
+                  title: homeBackendMessage[3].title,
+                  message: homeBackendMessage[3].message,
                 );
               }
-
               final project = projects[selectedIndex];
-
               if (_info == null) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   setState(() => _info = info);
                 });
               }
+
               return SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(AppStyle.radiusLg),
-                      child: Image(
-                        image: imageProviderFor(
-                          project.image,
-                          fallbackAsset: 'assets/images/computer.png',
-                        ),
-                        width: double.infinity,
-                        height: 240,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Image.asset(
-                            'assets/images/computer.png',
-                            width: double.infinity,
-                            height: 240,
-                            fit: BoxFit.cover,
-                          );
-                        },
-                      ),
-                    ),
+                    // ── Hero image card ──
+                    ProjectCard(project: project),
+
                     const SizedBox(height: 20),
-                    Text(project.name, style: AppStyle.headline2),
-                    const SizedBox(height: 12),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: AppColors.card,
-                        borderRadius: BorderRadius.circular(AppStyle.radiusLg),
-                        border: Border.all(color: AppColors.divider),
-                      ),
-                      child: Text(
-                        project.description,
-                        style: AppStyle.bodyMedium.copyWith(height: 1.6),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: MetaTile(
+                              icon: projectModel[0].icon,
+                              label: projectModel[0].label,
+                              value: project.duration,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: MetaTile(
+                              icon: projectModel[1].icon,
+                              label: projectModel[1].label,
+                              value: project.role,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
+
+                    const SizedBox(height: 12),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Center(
+                        child: SizedBox(
+                          width: 250,
+                          child: MetaTile(
+                            icon: projectModel[2].icon,
+                            label: projectModel[2].label,
+                            value: project.platform,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 28),
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: AppColors.card,
+                          borderRadius: BorderRadius.circular(AppStyle.radiusLg),
+                          border: Border.all(color: AppColors.divider),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 0, 0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    width: 4,
+                                    height: 26,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.accentCyan,
+                                      borderRadius: BorderRadius.circular(2),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Text(
+                                    projectModel[3].label,
+                                    style: AppStyle.headline2.copyWith(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.textPrimary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(12),
+                                child: Text(
+                                  project.challenge,
+                                  style: AppStyle.bodyMedium.copyWith(
+                                    color: AppColors.textSub,
+                                    height: 1.7,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 32),
                   ],
                 ),
               );

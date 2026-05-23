@@ -34,8 +34,8 @@ class MyApp extends StatelessWidget {
       routes: {
         bottomNavRoute: (context) => const BottomNav(),
         contactRoute: (context) => const BottomNav(initialIndex: 2),
-        projectRoute: (context) => const ProjectDetailPage(),
-        certificateRoute:(context) => const CertificateDetailPage(),
+        projectRoute: (context) => const ProjectDetailPage(projectModel: [],),
+        certificateRoute:(context) => const CertificateDetailPage(actionButtonModel: [],),
       },
     );
   }

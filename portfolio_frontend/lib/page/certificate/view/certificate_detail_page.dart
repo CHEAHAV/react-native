@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/api/core/api_image.dart';
 import 'package:portfolio/api/model/api_model.dart';
 import 'package:portfolio/api/model/info.dart';
 import 'package:portfolio/api/repository/api_repository.dart';
 import 'package:portfolio/features/home/model/homebackend_message.dart';
+import 'package:portfolio/page/certificate/controller/certificate_card.dart';
+import 'package:portfolio/page/certificate/controller/action_button.dart';
+import 'package:portfolio/page/certificate/model/action_button_model.dart';
 import 'package:portfolio/shared/components/backend_message.dart';
 import 'package:portfolio/shared/components/myapp_bar.dart';
-import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
+import 'package:portfolio/page/certificate/model/meta_item_model.dart';
 
 class CertificateDetailPage extends StatefulWidget {
-  const CertificateDetailPage({super.key});
+  const CertificateDetailPage({super.key, required this.actionButtonModel});
+
+  final List<ActionButtonModel> actionButtonModel;
 
   @override
   State<CertificateDetailPage> createState() => _CertificateDetailPageState();
@@ -70,6 +74,7 @@ class _CertificateDetailPageState extends State<CertificateDetailPage>
         await apiModelFuture;
       },
       child: Scaffold(
+        backgroundColor: AppColors.tertiary,
         appBar: MyAppBar(info: _info, index: 5),
         body: FadeTransition(
           opacity: fadeIn,
@@ -77,7 +82,9 @@ class _CertificateDetailPageState extends State<CertificateDetailPage>
             future: apiModelFuture,
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(child: CircularProgressIndicator());
+                return const Center(
+                  child: CircularProgressIndicator(color: AppColors.primary),
+                );
               }
 
               if (snapshot.hasError) {
@@ -110,9 +117,9 @@ class _CertificateDetailPageState extends State<CertificateDetailPage>
               if (certifications.isEmpty ||
                   selectedIndex < 0 ||
                   selectedIndex >= certifications.length) {
-                return const BackendMessage(
-                  title: 'Certification not found',
-                  message: 'This project is not available anymore.',
+                return BackendMessage(
+                  title: homeBackendMessage[3].title,
+                  message: homeBackendMessage[3].message,
                 );
               }
 
@@ -123,46 +130,43 @@ class _CertificateDetailPageState extends State<CertificateDetailPage>
                   setState(() => _info = info);
                 });
               }
+
               return SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 24,
+                ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(AppStyle.radiusLg),
-                      child: Image(
-                        image: imageProviderFor(
-                          certification.icon,
-                          fallbackAsset: 'assets/images/computer.png',
-                        ),
-                        width: double.infinity,
-                        height: 240,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Image.asset(
-                            'assets/images/computer.png',
-                            width: double.infinity,
-                            height: 240,
-                            fit: BoxFit.cover,
-                          );
-                        },
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Text(certification.name, style: AppStyle.headline2),
-                    const SizedBox(height: 12),
                     Container(
-                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.card,
-                        borderRadius: BorderRadius.circular(AppStyle.radiusLg),
-                        border: Border.all(color: AppColors.divider),
+                        color: AppColors.divider,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: AppColors.accent, width: 1),
                       ),
-                      child: Text(
-                        certification.title,
-                        style: AppStyle.bodyMedium.copyWith(height: 1.6),
+                      child: CertificateCard(
+                        certification: certification,
+                        metaItemModel: metaItemModel,
                       ),
                     ),
+
+                    const SizedBox(height: 16),
+                    ActionButton(
+                      icon: actionButtonModel[0].icon,
+                      label: actionButtonModel[0].label,
+                      onTap: () {},
+                      filled: true,
+                    ),
+
+                    const SizedBox(height: 12),
+                    ActionButton(
+                      icon: actionButtonModel[1].icon,
+                      label: actionButtonModel[1].label,
+                      onTap: () {},
+                      filled: false,
+                    ),
+                    const SizedBox(height: 32),
                   ],
                 ),
               );
