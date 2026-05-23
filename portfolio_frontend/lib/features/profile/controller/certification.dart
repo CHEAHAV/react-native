@@ -9,11 +9,11 @@ class CertificationCard extends StatefulWidget {
   const CertificationCard({
     super.key,
     required this.items,
-    this.onCertificatePage,
+    this.onCertificateDetailPage,
   });
 
   final List<Certification> items;
-  final VoidCallback? onCertificatePage;
+  final void Function(int index)? onCertificateDetailPage;
 
   @override
   State<CertificationCard> createState() => _CertificationCardState();
@@ -90,9 +90,17 @@ class _CertificationCardState extends State<CertificationCard>
                     ],
                   ),
                   child: GestureDetector(
-                    onTap:
-                        widget.onCertificatePage ??
-                        () => Navigator.pushNamed(context, certificateRoute),
+                    onTap: () {
+                      if (widget.onCertificateDetailPage != null) {
+                        widget.onCertificateDetailPage!(index);
+                        return;
+                      }
+                      Navigator.pushNamed(
+                        context,
+                        certificateRoute,
+                        arguments: index,
+                      );
+                    },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.center,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/navigation/view/bottom_nav.dart';
-import 'package:portfolio/page/certificate/view/certificate_page.dart';
-import 'package:portfolio/page/project/view/project_page.dart';
+import 'package:portfolio/page/certificate/view/certificate_detail_page.dart';
+import 'package:portfolio/page/project/view/project_detail_page.dart';
 import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
@@ -34,8 +34,8 @@ class MyApp extends StatelessWidget {
       routes: {
         bottomNavRoute: (context) => const BottomNav(),
         contactRoute: (context) => const BottomNav(initialIndex: 2),
-        projectRoute: (context) => const ProjectPage(),
-        certificateRoute:(context) => const CertificatePage(),
+        projectRoute: (context) => const ProjectDetailPage(),
+        certificateRoute:(context) => const CertificateDetailPage(),
       },
     );
   }

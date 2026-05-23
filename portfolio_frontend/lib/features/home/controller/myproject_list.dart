@@ -6,11 +6,15 @@ import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class MyprojectList extends StatelessWidget {
-  const MyprojectList({super.key, required this.projects, this.onContactTap, this.onProjectPage});
+  const MyprojectList({
+    super.key,
+    required this.projects,
+    this.onContactTap, this.onProjectDetailPage,
+  });
 
   final List<Project> projects;
   final VoidCallback? onContactTap;
-  final VoidCallback? onProjectPage;
+  final void Function(int index)? onProjectDetailPage;
 
   @override
   Widget build(BuildContext context) {
@@ -31,9 +35,14 @@ class MyprojectList extends StatelessWidget {
               border: Border.all(color: AppColors.borderColor),
             ),
             child: GestureDetector(
-              onTap:
-                  onProjectPage ??
-                  () => Navigator.pushNamed(context, projectRoute),
+              onTap: () {
+                if (onProjectDetailPage != null) {
+                  onProjectDetailPage!(index);
+                  return;
+                }
+
+                Navigator.pushNamed(context, projectRoute, arguments: index);
+              },
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [

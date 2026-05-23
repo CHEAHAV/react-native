@@ -9,10 +9,10 @@ class CertificationList extends StatelessWidget {
   const CertificationList({
     super.key,
     required this.certification,
-    this.onCertificatePage,
+    this.onCertificateDetailPage,
   });
   final List<Certification> certification;
-  final VoidCallback? onCertificatePage;
+  final void Function(int index)? onCertificateDetailPage;
 
   @override
   Widget build(BuildContext context) {
@@ -44,9 +44,17 @@ class CertificationList extends StatelessWidget {
               ],
             ),
             child: GestureDetector(
-              onTap:
-                  onCertificatePage ??
-                  () => Navigator.pushNamed(context, certificateRoute),
+              onTap: () {
+                if (onCertificateDetailPage != null) {
+                  onCertificateDetailPage!(index);
+                  return;
+                }
+                Navigator.pushNamed(
+                  context,
+                  certificateRoute,
+                  arguments: index,
+                );
+              },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
