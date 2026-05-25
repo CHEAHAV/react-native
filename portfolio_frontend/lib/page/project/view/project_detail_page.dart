@@ -121,7 +121,6 @@ class _ProjectDetailPageState extends State<ProjectDetailPage>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // ── Hero image card ──
                     ProjectCard(project: project),
 
                     const SizedBox(height: 20),

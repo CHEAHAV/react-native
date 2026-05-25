@@ -101,7 +101,7 @@ class _SkillDetailPageState extends State<SkillDetailPage>
                   selectedIndex >= skills.length) {
                 return BackendMessage(
                   title: skillBackendMessage[1].title,
-                  message: 'This skill detail is not available.',
+                  message: skillBackendMessage[1].message,
                 );
               }
 

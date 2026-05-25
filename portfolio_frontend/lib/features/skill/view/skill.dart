@@ -12,9 +12,14 @@ import 'package:portfolio/features/skill/controller/skill_title.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class SkillPage extends StatefulWidget {
-  const SkillPage({super.key, required this.skillBackendMessage});
+  const SkillPage({
+    super.key,
+    required this.skillBackendMessage,
+    this.onProfileTap,
+  });
 
   final List<SkillbackendMessage> skillBackendMessage;
+  final VoidCallback? onProfileTap;
 
   @override
   State<SkillPage> createState() => _SkillPageState();
@@ -65,7 +70,11 @@ class _SkillPageState extends State<SkillPage>
       },
       child: Scaffold(
         backgroundColor: AppColors.bgDeep,
-        appBar: MyAppBar(info: _info, index: 1),
+        appBar: MyAppBar(
+          info: _info,
+          index: 1,
+          onProfileTap: widget.onProfileTap,
+        ),
         body: FadeTransition(
           opacity: _fadeIn,
           child: FutureBuilder<ApiModel>(

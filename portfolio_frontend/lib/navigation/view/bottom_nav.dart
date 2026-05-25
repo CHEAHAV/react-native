@@ -27,6 +27,10 @@ class _BottomNavState extends State<BottomNav> {
         _bottomNavigationKey.currentState?.setPage(2);
         _controller.onTabTapped(2);
       },
+      onProfileTap: () {
+        _bottomNavigationKey.currentState?.setPage(3);
+        _controller.onTabTapped(3);
+      },
     );
     _controller.addListener(() {
       setState(() {});

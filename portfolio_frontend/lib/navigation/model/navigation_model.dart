@@ -6,17 +6,24 @@ import 'package:portfolio/features/skill/view/skill.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class NavigationModel {
-  NavigationModel({required VoidCallback onContactTap})
-    : pages = [
-        HomePage(homeBackendMessage: [], onContactTap: onContactTap),
-        SkillPage(skillBackendMessage: []),
-        ContactPage(contactBackendMessage: []),
-        ProfilePage(
-          profileBackendMessage: [],
-          dataSectionTitle: [],
-          onContactTap: onContactTap,
-        ),
-      ];
+  NavigationModel({
+    required VoidCallback onContactTap,
+    required VoidCallback onProfileTap,
+  }) : pages = [
+         HomePage(
+           homeBackendMessage: [],
+           onContactTap: onContactTap,
+           onProfileTap: onProfileTap,
+         ),
+         SkillPage(skillBackendMessage: [], onProfileTap: onProfileTap),
+         ContactPage(contactBackendMessage: [], onProfileTap: onProfileTap),
+         ProfilePage(
+           profileBackendMessage: [],
+           dataSectionTitle: [],
+           onContactTap: onContactTap,
+           onProfileTap: onProfileTap,
+         ),
+       ];
 
   final List<Widget> pages;
 

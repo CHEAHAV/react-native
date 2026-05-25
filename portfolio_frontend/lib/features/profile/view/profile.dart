@@ -23,11 +23,13 @@ class ProfilePage extends StatefulWidget {
     required this.profileBackendMessage,
     required this.dataSectionTitle,
     this.onContactTap,
+    this.onProfileTap,
   });
 
   final List<ProfileBackendMessage> profileBackendMessage;
   final List<DataSectionTitle> dataSectionTitle;
   final VoidCallback? onContactTap;
+  final VoidCallback? onProfileTap;
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -64,7 +66,11 @@ class _ProfilePageState extends State<ProfilePage> {
       },
       child: Scaffold(
         backgroundColor: AppColors.bgDeep,
-        appBar: MyAppBar(info: _info, index: 3),
+        appBar: MyAppBar(
+          info: _info,
+          index: 3,
+          onProfileTap: widget.onProfileTap,
+        ),
         body: FutureBuilder<ApiModel>(
           future: apiModelFuture,
           builder: (context, snapshot) {

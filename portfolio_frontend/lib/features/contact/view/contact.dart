@@ -12,9 +12,14 @@ import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/style/style.dart';
 
 class ContactPage extends StatefulWidget {
-  const ContactPage({super.key, required this.contactBackendMessage});
+  const ContactPage({
+    super.key,
+    required this.contactBackendMessage,
+    this.onProfileTap,
+  });
 
   final List<ContactBackendMessage> contactBackendMessage;
+  final VoidCallback? onProfileTap;
 
   @override
   State<ContactPage> createState() => _ContactPageState();
@@ -50,7 +55,11 @@ class _ContactPageState extends State<ContactPage> {
         await apiModelFuture;
       },
       child: Scaffold(
-        appBar: MyAppBar(info: _info, index: 2),
+        appBar: MyAppBar(
+          info: _info,
+          index: 2,
+          onProfileTap: widget.onProfileTap,
+        ),
         body: FutureBuilder<ApiModel>(
           future: apiModelFuture,
           builder: (context, snapshot) {
@@ -87,7 +96,7 @@ class _ContactPageState extends State<ContactPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  SizedBox(height: 20,),
+                  SizedBox(height: 20),
                   Text(title, style: AppStyle.headline2),
                   SizedBox(height: 10),
                   Padding(
