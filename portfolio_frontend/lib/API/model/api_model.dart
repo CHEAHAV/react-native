@@ -2,6 +2,7 @@ import 'package:portfolio/api/model/career.dart';
 import 'package:portfolio/api/model/contact_me.dart';
 import 'package:portfolio/api/model/filter.dart';
 import 'package:portfolio/api/model/info.dart';
+import 'package:portfolio/api/model/message.dart';
 import 'package:portfolio/api/model/my_core.dart';
 import 'package:portfolio/api/model/project.dart';
 import 'package:portfolio/api/model/skill.dart';
@@ -24,6 +25,7 @@ class ApiModel {
   final List<Story> story;
   final List<Study> study;
   final List<TeachStack> teachstack;
+  final List<Message> message;
 
   const ApiModel({
     required this.career,
@@ -38,6 +40,7 @@ class ApiModel {
     required this.story,
     required this.study,
     required this.teachstack,
+    required this.message,
   });
 
   bool get isEmpty {
@@ -52,6 +55,7 @@ class ApiModel {
         social.isEmpty &&
         story.isEmpty &&
         study.isEmpty &&
-        teachstack.isEmpty;
+        teachstack.isEmpty &&
+        message.isEmpty;
   }
 }

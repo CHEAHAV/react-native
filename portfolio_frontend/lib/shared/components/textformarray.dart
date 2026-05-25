@@ -3,13 +3,23 @@ import 'package:portfolio/shared/theme/colors.dart';
 
 class TextFormArray extends StatelessWidget {
   final String hintText;
-  const TextFormArray({super.key, required this.hintText});
+  final TextEditingController? controller;
+  final String? Function(String?)? validator;
+
+  const TextFormArray({
+    super.key,
+    required this.hintText,
+    this.controller,
+    this.validator,
+  });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: 150,
       child: TextFormField(
+        controller: controller,
+        validator: validator,
         maxLines: null,
         expands: true,
         textAlignVertical: TextAlignVertical.top,

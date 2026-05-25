@@ -77,4 +77,26 @@ class ApiObject {
             '')
         .toString();
   }
+
+  static String resolveFirstName(Map<String, dynamic> item) {
+    return (item['first_name'] ?? item['firstname'] ?? item['FirstName'] ?? '')
+        .toString();
+  }
+
+  static String resolveLastName(Map<String, dynamic> item) {
+    return (item['last_name'] ?? item['lastname'] ?? item['LastName'] ?? '')
+        .toString();
+  }
+
+  static String resolveEmail(Map<String, dynamic> item) {
+    return (item['email'] ?? item['Email'] ?? '').toString();
+  }
+
+  static String resolveSubject(Map<String, dynamic> item) {
+    return (item['subject'] ?? item['Subject'] ?? '').toString();
+  }
+
+  static String resolveMessage(Map<String, dynamic> item) {
+    return (item['message'] ?? item['Message'] ?? '').toString();
+  }
 }

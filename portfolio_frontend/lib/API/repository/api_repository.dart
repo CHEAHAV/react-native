@@ -3,6 +3,7 @@ import 'package:portfolio/api/repository/certification_repository.dart';
 import 'package:portfolio/api/repository/contact_me_repository.dart';
 import 'package:portfolio/api/repository/filter_repository.dart';
 import 'package:portfolio/api/repository/info_repository.dart';
+import 'package:portfolio/api/repository/message_repository.dart';
 import 'package:portfolio/api/repository/my_core_repository.dart';
 import 'package:portfolio/api/repository/project_repository.dart';
 import 'package:portfolio/api/repository/skill_repository.dart';
@@ -33,6 +34,7 @@ class ApiRepository {
       story,
       study,
       teachstack,
+      message,
     ] = await Future.wait([
       apiClient.getAllWebsiteList(ApiRoutes.careers),
       apiClient.getAllWebsiteList(ApiRoutes.certifications),
@@ -46,6 +48,7 @@ class ApiRepository {
       apiClient.getAllWebsiteList(ApiRoutes.stories),
       apiClient.getAllWebsiteList(ApiRoutes.studies),
       apiClient.getAllWebsiteList(ApiRoutes.teachStacks),
+      apiClient.getAllWebsiteList(ApiRoutes.messages),
     ]);
     return ApiModel(
       career: career.cast<Map<String, dynamic>>().map(mapCareer).toList(),
@@ -69,6 +72,7 @@ class ApiRepository {
           .cast<Map<String, dynamic>>()
           .map(mapTeachStack)
           .toList(),
+      message: message.cast<Map<String, dynamic>>().map(mapMessage).toList(),
     );
   }
 }

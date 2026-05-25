@@ -4,7 +4,7 @@ import 'package:portfolio/shared/theme/colors.dart';
 
 class AppTextButton extends StatelessWidget {
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final IconData icon;
 
   const AppTextButton({

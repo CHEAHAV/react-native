@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/api/repository/message_repository.dart';
+import 'package:portfolio/features/contact/controller/message_validation.dart';
 import 'package:portfolio/features/contact/model/message_model.dart';
 import 'package:portfolio/shared/components/text_button.dart';
 import 'package:portfolio/shared/components/textform.dart';
@@ -15,6 +17,13 @@ class Message extends StatefulWidget {
 
 class _MessageState extends State<Message> with TickerProviderStateMixin {
   bool expanded = false;
+  bool _isSending = false;
+  final _formKey = GlobalKey<FormState>();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _subjectController = TextEditingController();
+  final _messageController = TextEditingController();
   late List<AnimationController> barControllers;
   late List<Animation<double>> barAnimations;
 
@@ -44,7 +53,46 @@ class _MessageState extends State<Message> with TickerProviderStateMixin {
     for (final c in barControllers) {
       c.dispose();
     }
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _emailController.dispose();
+    _subjectController.dispose();
+    _messageController.dispose();
     super.dispose();
+  }
+
+  Future<void> _sendMessage() async {
+    if (!_formKey.currentState!.validate() || _isSending) return;
+
+    setState(() => _isSending = true);
+    try {
+      await sendContactMessage(
+        firstName: _firstNameController.text.trim(),
+        lastName: _lastNameController.text.trim(),
+        email: _emailController.text.trim(),
+        subject: _subjectController.text.trim(),
+        message: _messageController.text.trim(),
+      );
+
+      if (!mounted) return;
+      _firstNameController.clear();
+      _lastNameController.clear();
+      _emailController.clear();
+      _subjectController.clear();
+      _messageController.clear();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Message sent successfully')),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not send message: $error')));
+    } finally {
+      if (mounted) {
+        setState(() => _isSending = false);
+      }
+    }
   }
 
   @override
@@ -65,38 +113,62 @@ class _MessageState extends State<Message> with TickerProviderStateMixin {
       ),
       child: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(messageModel[0].firstName, style: AppStyle.bodyLarge),
-            const SizedBox(height: 8),
-            TextForm(hintText: firstNameHintText),
-            const SizedBox(height: 10),
-            Text(messageModel[0].lastName, style: AppStyle.bodyLarge),
-            const SizedBox(height: 8),
-            TextForm(hintText: lastNameHintText),
-            const SizedBox(height: 10),
-            Text(messageModel[0].gmail, style: AppStyle.bodyLarge),
-            const SizedBox(height: 8),
-            TextForm(hintText: gmailHintText),
-            const SizedBox(height: 10),
-            Text(messageModel[0].subject, style: AppStyle.bodyLarge),
-            const SizedBox(height: 8),
-            TextForm(hintText: subjectHintText),
-            const SizedBox(height: 10),
-            Text(messageModel[0].message, style: AppStyle.bodyLarge),
-            const SizedBox(height: 8),
-            TextFormArray(hintText: messageModel[0].hinttext),
-            const SizedBox(height: 10),
-            Align(
-              alignment: Alignment.center,
-              child: AppTextButton(
-                text: 'Send Message',
-                onPressed: () {},
-                icon: Icons.send,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(messageModel[0].firstName, style: AppStyle.bodyLarge),
+              const SizedBox(height: 8),
+              TextForm(
+                hintText: firstNameHintText,
+                controller: _firstNameController,
+                validator: MessageValidation.requiredField,
               ),
-            ),
-          ],
+              const SizedBox(height: 10),
+              Text(messageModel[0].lastName, style: AppStyle.bodyLarge),
+              const SizedBox(height: 8),
+              TextForm(
+                hintText: lastNameHintText,
+                controller: _lastNameController,
+                validator: MessageValidation.requiredField,
+              ),
+              const SizedBox(height: 10),
+              Text(messageModel[0].gmail, style: AppStyle.bodyLarge),
+              const SizedBox(height: 8),
+              TextForm(
+                hintText: gmailHintText,
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                validator: MessageValidation.emailField,
+              ),
+              const SizedBox(height: 10),
+              Text(messageModel[0].subject, style: AppStyle.bodyLarge),
+              const SizedBox(height: 8),
+              TextForm(
+                hintText: subjectHintText,
+                controller: _subjectController,
+                validator: MessageValidation.requiredField,
+              ),
+              const SizedBox(height: 10),
+              Text(messageModel[0].message, style: AppStyle.bodyLarge),
+              const SizedBox(height: 8),
+              TextFormArray(
+                hintText: messageModel[0].hinttext,
+                controller: _messageController,
+                validator: MessageValidation.requiredField,
+              ),
+              const SizedBox(height: 10),
+              Align(
+                alignment: Alignment.center,
+                child: AppTextButton(
+                  text: _isSending ? 'Sending...' : 'Send Message',
+                  onPressed: _isSending ? null : _sendMessage,
+                  icon: _isSending ? Icons.hourglass_top : Icons.send,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
