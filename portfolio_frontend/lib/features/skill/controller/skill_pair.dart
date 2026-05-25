@@ -7,6 +7,8 @@ class SkillPair extends StatelessWidget {
   final Skill right;
   final Animation<double> leftAnimation;
   final Animation<double> rightAnimation;
+  final VoidCallback? onLeftTap;
+  final VoidCallback? onRightTap;
 
   const SkillPair({
     super.key,
@@ -14,6 +16,8 @@ class SkillPair extends StatelessWidget {
     required this.right,
     required this.leftAnimation,
     required this.rightAnimation,
+    this.onLeftTap,
+    this.onRightTap,
   });
 
   // ── Single column ─────────────────────────────────────────────────────────
@@ -94,9 +98,21 @@ class SkillPair extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(child: skillColumn(left, leftAnimation)),
+          Expanded(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onLeftTap,
+              child: skillColumn(left, leftAnimation),
+            ),
+          ),
           const SizedBox(width: 16),
-          Expanded(child: skillColumn(right, rightAnimation)),
+          Expanded(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onRightTap,
+              child: skillColumn(right, rightAnimation),
+            ),
+          ),
         ],
       ),
     );

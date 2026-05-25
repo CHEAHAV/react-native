@@ -1,4 +1,9 @@
-const String bottomNavRoute = '/bottomNav';
-const String contactRoute = '/contact';
-const String projectRoute = '/projectDetailPage';
-const String certificateRoute = '/certificateDetailPage';
+class AppRoute {
+static const String bottomNavRoute   = '/bottomNav';
+static const String contactRoute     = '/contact';
+static const String projectRoute     = '/projectDetailPage';
+static const String certificateRoute = '/certificateDetailPage';
+static const String skillRoute       = '/skillDetailPage';
+static const String mycoreRoute      = 'mycorePage';
+
+}

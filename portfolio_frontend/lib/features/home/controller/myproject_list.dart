@@ -41,7 +41,7 @@ class MyprojectList extends StatelessWidget {
                   return;
                 }
 
-                Navigator.pushNamed(context, projectRoute, arguments: index);
+                Navigator.pushNamed(context, AppRoute.projectRoute, arguments: index);
               },
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -49,7 +49,7 @@ class MyprojectList extends StatelessWidget {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
                     child: Image(
-                      image: imageProviderFor(
+                      image: ApiImage.imageProviderFor(
                         item.image,
                         fallbackAsset: 'assets/images/computer.png',
                       ),

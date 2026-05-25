@@ -36,7 +36,7 @@ class AppAvatar extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(4),
           child: CircleAvatar(
-            backgroundImage: imageProviderFor(
+            backgroundImage: ApiImage.imageProviderFor(
               imageUrl,
               fallbackAsset: 'assets/images/profile.png',
             ),

@@ -6,6 +6,7 @@ import 'package:portfolio/features/skill/controller/certification_list.dart';
 import 'package:portfolio/features/skill/controller/project_list.dart';
 import 'package:portfolio/features/skill/controller/skill_list.dart';
 import 'package:portfolio/features/skill/model/skill_item.dart';
+import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/components/tab_bar.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
@@ -116,10 +117,19 @@ class _DetailedExpertiseCardState extends State<DetailedExpertiseCard>
           const SizedBox(height: 20),
 
           if (selectedTab == 0)
-            SkillList(skill: skill, animations: _barAnimations),
+            SkillList(
+              skill: skill,
+              animations: _barAnimations,
+              onSkillDetailPage: (index) {
+                Navigator.pushNamed(
+                  context,
+                  AppRoute.skillRoute,
+                  arguments: index,
+                );
+              },
+            ),
           if (selectedTab == 1) ProjectList(project: project),
-          if (selectedTab == 2)
-            CertificationList(certification: certification),
+          if (selectedTab == 2) CertificationList(certification: certification),
           if (selectedTab > 2)
             const Text(
               'No backend data for this tab yet.',

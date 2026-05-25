@@ -51,7 +51,7 @@ class CertificationList extends StatelessWidget {
                 }
                 Navigator.pushNamed(
                   context,
-                  certificateRoute,
+                  AppRoute.certificateRoute,
                   arguments: index,
                 );
               },
@@ -72,7 +72,7 @@ class CertificationList extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(AppStyle.radiusSm),
                         child: Image(
-                          image: imageProviderFor(
+                          image: ApiImage.imageProviderFor(
                             item.icon,
                             fallbackAsset: 'assets/images/computer.png',
                           ),

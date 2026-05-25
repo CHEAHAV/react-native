@@ -6,6 +6,7 @@ class SKILL_PARENT():
     name        = Column(String(255))
     score       = Column(Numeric(8,2))
     description = Column(Text)
+    image       = Column(String(255))
     active      = Column(Boolean, default = True, nullable= False)
 
 class TBL_SKILL(SKILL_PARENT, CoreModel):

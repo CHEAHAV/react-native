@@ -10,6 +10,6 @@ Certification mapCertification(Map<String, dynamic> item) {
     issuer      : ApiObject.resolveIssuer(item),
     dateEarned  : ApiObject.resolveDateEarned(item),
     credentialId: ApiObject.resolveCredentialId(item),
-    icon        : resolveIcon(item),
+    icon        : ApiImage.resolveImage(item),
   );
 }

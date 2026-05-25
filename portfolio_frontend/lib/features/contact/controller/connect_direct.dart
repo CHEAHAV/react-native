@@ -134,7 +134,7 @@ class _ConnectDirectState extends State<ConnectDirect>
                         child: Padding(
                           padding: const EdgeInsets.all(13),
                           child: Image(
-                            image: imageProviderFor(
+                            image: ApiImage.imageProviderFor(
                               item.icon,
                               fallbackAsset: 'assets/icons/phone.png',
                             ),

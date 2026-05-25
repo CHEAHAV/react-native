@@ -7,6 +7,6 @@ ContactMe mapContactMe(Map<String, dynamic> item) {
     id         : ApiObject.resolveID(item),
     name       : ApiObject.resolveName(item),
     description: ApiObject.resolveDescription(item),
-    icon       : resolveIcon(item),
+    icon       : ApiImage.resolveIcon(item),
   );
 }

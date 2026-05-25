@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/navigation/view/bottom_nav.dart';
 import 'package:portfolio/page/certificate/view/certificate_detail_page.dart';
+import 'package:portfolio/page/mycore/view/mycore_page.dart';
 import 'package:portfolio/page/project/view/project_detail_page.dart';
+import 'package:portfolio/page/skill/view/skill_detail_page.dart';
 import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
@@ -32,10 +34,13 @@ class MyApp extends StatelessWidget {
         ),
       ),
       routes: {
-        bottomNavRoute: (context) => const BottomNav(),
-        contactRoute: (context) => const BottomNav(initialIndex: 2),
-        projectRoute: (context) => const ProjectDetailPage(projectModel: [],),
-        certificateRoute:(context) => const CertificateDetailPage(actionButtonModel: [],),
+        AppRoute.bottomNavRoute  : (context) => const BottomNav(),
+        AppRoute.contactRoute    : (context) => const BottomNav(initialIndex: 2),
+        AppRoute.projectRoute    : (context) => const ProjectDetailPage(projectModel: []),
+        AppRoute.certificateRoute: (context) =>
+            const CertificateDetailPage(actionButtonModel: []),
+        AppRoute.skillRoute : (context) => const SkillDetailPage(projectModel: [],),
+        AppRoute.mycoreRoute: (context) => const MyCorePage(),
       },
     );
   }

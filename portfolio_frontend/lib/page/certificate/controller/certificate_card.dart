@@ -35,7 +35,7 @@ class CertificateCard extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(15),
                 child: Image(
-                  image: imageProviderFor(
+                  image: ApiImage.imageProviderFor(
                     certification.icon,
                     fallbackAsset: 'assets/images/computer.png',
                   ),

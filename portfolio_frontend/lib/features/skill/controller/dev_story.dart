@@ -152,7 +152,7 @@ class _DevStoryState extends State<DevStory> with TickerProviderStateMixin {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Image(
-                    image: imageProviderFor(
+                    image: ApiImage.imageProviderFor(
                       story.icon,
                       fallbackAsset: 'assets/icons/backend.png',
                     ),

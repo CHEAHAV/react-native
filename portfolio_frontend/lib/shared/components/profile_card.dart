@@ -39,7 +39,7 @@ class ProfileCard extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(18),
         child: Image(
-          image: imageProviderFor(
+          image: ApiImage.imageProviderFor(
             assetPath,
             fallbackAsset: 'assets/images/profile.png',
           ),

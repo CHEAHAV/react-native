@@ -5,5 +5,5 @@ import 'package:portfolio/api/model/my_core.dart';
 MyCore mapMyCore(Map<String, dynamic> item) => MyCore(
   id   : ApiObject.resolveID(item),
   name : ApiObject.resolveName(item),
-  image: resolveImage(item),
+  image: ApiImage.resolveImage(item),
 );

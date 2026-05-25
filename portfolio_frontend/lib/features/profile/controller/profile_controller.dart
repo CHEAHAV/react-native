@@ -20,7 +20,7 @@ class ProfileController extends StatelessWidget {
             ),
             child: CircleAvatar(
               radius: 55,
-              backgroundImage: imageProviderFor(
+              backgroundImage: ApiImage.imageProviderFor(
                 image,
                 fallbackAsset: 'assets/images/profile.png',
               ),

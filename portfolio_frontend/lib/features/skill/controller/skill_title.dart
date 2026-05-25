@@ -34,7 +34,7 @@ class SkillTile extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image(
-            image: imageProviderFor(
+            image: ApiImage.imageProviderFor(
               assetPath,
               fallbackAsset: 'assets/icons/flutter.png',
             ),

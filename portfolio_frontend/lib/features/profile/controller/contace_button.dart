@@ -12,7 +12,8 @@ class ContaceButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedButton.icon(
       onPressed:
-          onContactTap ?? () => Navigator.pushNamed(context, contactRoute),
+          onContactTap ??
+          () => Navigator.pushNamed(context, AppRoute.contactRoute),
       icon: Icon(buttonData[1].icon, color: AppColors.textPrimary, size: 18),
       label: Text(
         buttonData[1].title,

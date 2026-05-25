@@ -6,7 +6,11 @@ import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class ProjectList extends StatelessWidget {
-  const ProjectList({super.key, required this.project, this.onProjectDetailPage});
+  const ProjectList({
+    super.key,
+    required this.project,
+    this.onProjectDetailPage,
+  });
 
   final List<Project> project;
   final void Function(int index)? onProjectDetailPage;
@@ -44,7 +48,11 @@ class ProjectList extends StatelessWidget {
                 onProjectDetailPage!(index);
                 return;
               }
-              Navigator.pushNamed(context, projectRoute, arguments: index);
+              Navigator.pushNamed(
+                context,
+                AppRoute.projectRoute,
+                arguments: index,
+              );
             },
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -52,7 +60,7 @@ class ProjectList extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: Image(
-                    image: imageProviderFor(
+                    image: ApiImage.imageProviderFor(
                       item.image,
                       fallbackAsset: 'assets/images/computer.png',
                     ),

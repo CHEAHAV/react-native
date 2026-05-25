@@ -1,5 +1,7 @@
 import os
+from typing import Optional
 from icb.core.db_session import get_db
+import shutil
 from main import website
 from fastapi import Depends, Query, Form, UploadFile, File, HTTPException
 from sqlalchemy.orm import Session
@@ -30,11 +32,15 @@ async def get_skill(
                         .all()
     total_pages = math.ceil(total / size) if size else 1
 
+    base_url = os.getenv("APP_URL", "")
+
     data_list = [{
         'id'         : s.id,
         'name'       : s.name,
         'score'      : s.score,
         'description': s.description,
+        'image'      : s.image,
+        "image_link" : f"{base_url}/static/images/Skill/{s.image}" if s.image  is not None else "",
         'active'     : s.active
     } for s in results]
 
@@ -55,6 +61,8 @@ async def get_skill(
         'error': {}
     }
 
+IMAGE_DIR = "static/images/Skill"
+os.makedirs(IMAGE_DIR, exist_ok=True)
 
 def generate_id(db: Session) -> str:
     result = generate_prefixed_id(db, [
@@ -69,13 +77,23 @@ def generate_id(db: Session) -> str:
     return result
 
 
+def save_image(image: UploadFile) -> str:
+    if not image.filename:
+        raise HTTPException(status_code=400, detail="Uploaded file has no filename")
+
+    dest = os.path.join(IMAGE_DIR, image.filename)
+    with open(dest, "wb") as f:
+        shutil.copyfileobj(image.file, f)
+    return image.filename
+
 @website.post("/skills", tags=["Skill"], status_code=201)
 async def create_skill(
-    name        : str     = Form(...,examples=[""]),
-    score       : float     = Form(...,examples=[""]),
-    description : str     = Form(...,examples=[""]),
-    active     : bool     = Form(True),
-    db          : Session = Depends(get_db),
+    name        : str                  = Form(...,examples=[""]),
+    score       : float                = Form(...,examples=[""]),
+    description : str                  = Form(...,examples=[""]),
+    image       : Optional[UploadFile] = File(None),
+    active      : bool                 = Form(True),
+    db          : Session              = Depends(get_db),
 ):
     if score < 0 or score > 5:
         raise HTTPException(status_code=400, detail="Score must be between 0 and 5")
@@ -83,12 +101,18 @@ async def create_skill(
     # 1. Generate a unique, prefixed ID
     new_id = generate_id(db)
 
-    # 2. Insert the new record
+    # 2. Persist the image (if provided)
+    image_filename: Optional[str] = None
+    if image and image.filename:
+        image_filename = save_image(image)
+
+    # 3. Insert the new record
     new_item = TBL_SKILL(
         id            = new_id,
         name          = name,
         score         = score,
         description   = description,
+        image         = image_filename,
         active        = active,
         company_id    = "SYSTEM",
         branch_id     = "HQ",
@@ -105,6 +129,8 @@ async def create_skill(
     db.add(new_item)
     db.commit()
     db.refresh(new_item)
+
+    base_url = os.getenv("APP_URL", "")
     return {
         "ok"     : True,
         "status" : 201,
@@ -115,6 +141,8 @@ async def create_skill(
             "name"       : new_item.name,
             "score"      : new_item.score,
             "description": new_item.description,
+            "image"      : new_item.image,
+            "image_link" : f"{base_url}/static/images/Skill/{new_item.image}" if new_item.image else "",
             "active"     : new_item.active,
         },
         "error": {},

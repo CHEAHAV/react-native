@@ -13,7 +13,7 @@ class ProjectCard extends StatelessWidget {
     return Stack(
       children: [
         Image(
-          image: imageProviderFor(
+          image: ApiImage.imageProviderFor(
             project.image,
             fallbackAsset: 'assets/images/computer.png',
           ),

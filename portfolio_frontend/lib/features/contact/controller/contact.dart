@@ -121,7 +121,7 @@ class _ContactState extends State<Contact> with TickerProviderStateMixin {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Image(
-                    image: imageProviderFor(
+                    image: ApiImage.imageProviderFor(
                       item.icon,
                       fallbackAsset: 'assets/icons/github.png',
                     ),

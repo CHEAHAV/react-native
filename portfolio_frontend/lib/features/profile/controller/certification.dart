@@ -97,7 +97,7 @@ class _CertificationCardState extends State<CertificationCard>
                       }
                       Navigator.pushNamed(
                         context,
-                        certificateRoute,
+                        AppRoute.certificateRoute,
                         arguments: index,
                       );
                     },
@@ -122,7 +122,7 @@ class _CertificationCardState extends State<CertificationCard>
                                 AppStyle.radiusSm,
                               ),
                               child: Image(
-                                image: imageProviderFor(
+                                image: ApiImage.imageProviderFor(
                                   item.icon,
                                   fallbackAsset: 'assets/icons/resume.png',
                                 ),

@@ -11,6 +11,6 @@ Project mapProject(Map<String, dynamic> item) {
     role       : ApiObject.resolveRole(item),
     platform   : ApiObject.resolvePlatform(item),
     challenge  : ApiObject.resolveChallenge(item),
-    image      : resolveImage(item),
+    image      : ApiImage.resolveImage(item),
   );
 }

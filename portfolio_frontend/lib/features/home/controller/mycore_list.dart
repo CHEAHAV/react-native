@@ -33,7 +33,7 @@ class MyCoreList extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image(
-                  image: imageProviderFor(
+                  image: ApiImage.imageProviderFor(
                     item.image,
                     fallbackAsset: 'assets/icons/backend.png',
                   ),

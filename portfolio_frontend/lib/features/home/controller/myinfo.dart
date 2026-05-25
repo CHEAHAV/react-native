@@ -31,7 +31,7 @@ class MyInfo extends StatelessWidget {
               text: 'Contact Me',
               onPressed:
                   onContactTap ??
-                  () => Navigator.pushNamed(context, contactRoute),
+                  () => Navigator.pushNamed(context, AppRoute.contactRoute),
               icon: Icons.arrow_forward_ios,
             ),
             const SizedBox(height: 20),

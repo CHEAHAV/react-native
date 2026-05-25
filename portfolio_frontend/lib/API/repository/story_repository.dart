@@ -7,5 +7,5 @@ Story mapStory(Map<String, dynamic> item) => Story(
   title      : ApiObject.resolveTitle(item),
   description: ApiObject.resolveDescription(item),
   iconname   : ApiObject.resolveIconName(item),
-  icon       : resolveIcon(item),
+  icon       : ApiImage.resolveIcon(item),
 );
