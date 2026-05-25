@@ -3,7 +3,7 @@ import 'package:portfolio/api/repository/api_repository.dart';
 import 'package:portfolio/api/model/api_model.dart';
 import 'package:portfolio/api/model/info.dart';
 import 'package:portfolio/features/home/controller/mycore_list.dart';
-import 'package:portfolio/features/home/controller/myfilter.dart';
+import 'package:portfolio/features/home/controller/myfilter_skill.dart';
 import 'package:portfolio/features/home/controller/myinfo.dart';
 import 'package:portfolio/features/home/controller/myproject_list.dart';
 import 'package:portfolio/features/home/model/homebackend_message.dart';
@@ -17,10 +17,12 @@ class HomePage extends StatefulWidget {
     super.key,
     required this.homeBackendMessage,
     this.onContactTap,
+    this.onProfileTap,
   });
 
   final List<HomeBackendMessage> homeBackendMessage;
   final VoidCallback? onContactTap;
+  final VoidCallback? onProfileTap;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -72,7 +74,11 @@ class _HomePageState extends State<HomePage>
         await apiModelFuture;
       },
       child: Scaffold(
-        appBar: MyAppBar(info: _info, index: 0),
+        appBar: MyAppBar(
+          info: _info,
+          index: 0,
+          onProfileTap: widget.onProfileTap,
+        ),
         body: FadeTransition(
           opacity: fadeIn,
           child: FutureBuilder<ApiModel>(
@@ -98,7 +104,7 @@ class _HomePageState extends State<HomePage>
                   message: homeBackendMessage[1].message,
                 );
               }
-              final filters = content.filter;
+              final skills = content.skill;
               final mycore = content.mycore;
               final projects = content.project;
               final info = content.info.isNotEmpty ? content.info.first : null;
@@ -126,7 +132,7 @@ class _HomePageState extends State<HomePage>
                         prefixicon: const Icon(Icons.search, size: 24),
                       ),
                       const SizedBox(height: 10),
-                      if (filters.isNotEmpty) MyFilter(filters: filters),
+                      if (skills.isNotEmpty) MyFilterSkill(skills: skills),
                       const SizedBox(height: 10),
                       MyInfo(info: info, onContactTap: widget.onContactTap),
                       if (mycore.isNotEmpty) ...[

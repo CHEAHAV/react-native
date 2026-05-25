@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/api/model/info.dart';
 import 'package:portfolio/features/home/model/headerdata.dart';
+import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/components/divider.dart';
 import 'package:portfolio/shared/style/style.dart';
 import 'package:portfolio/shared/theme/colors.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const MyAppBar({super.key, required this.info, required this.index});
+  const MyAppBar({
+    super.key,
+    required this.info,
+    required this.index,
+    this.onProfileTap,
+  });
 
   final Info? info;
   final int index;
+  final VoidCallback? onProfileTap;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight + 1);
@@ -24,14 +31,21 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
               shape: BoxShape.circle,
               border: Border.all(color: AppColors.primary, width: 1),
             ),
-            child: Padding(
-              padding: const EdgeInsets.all(2),
-              child: CircleAvatar(
-                backgroundImage: info != null
-                    ? NetworkImage(info!.image)
-                    : null,
-                radius: 20,
-                child: info == null ? const Icon(Icons.person, size: 20) : null,
+            child: GestureDetector(
+              onTap:
+                  onProfileTap ??
+                  () => Navigator.pushNamed(context, AppRoute.profileRoute),
+              child: Padding(
+                padding: const EdgeInsets.all(2),
+                child: CircleAvatar(
+                  backgroundImage: info != null
+                      ? NetworkImage(info!.image)
+                      : null,
+                  radius: 20,
+                  child: info == null
+                      ? const Icon(Icons.person, size: 20)
+                      : null,
+                ),
               ),
             ),
           ),
