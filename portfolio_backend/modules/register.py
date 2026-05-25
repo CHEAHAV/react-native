@@ -24,6 +24,7 @@ from modules.study.views import *
 from modules.skill.views import *
 from modules.teach_stack.views import *
 from modules.story.views import *
+from modules.message.views import *
 
 from modules.user.views import *
 from modules.file_upload.views import *

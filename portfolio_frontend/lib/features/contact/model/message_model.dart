@@ -1,12 +1,14 @@
 class MessageModel {
-  final String name;
+  final String firstName;
+  final String lastName;
   final String gmail;
   final String subject;
   final String message;
   final String hinttext;
 
   const MessageModel({
-    required this.name,
+    required this.firstName,
+    required this.lastName,
     required this.gmail,
     required this.subject,
     required this.message,
@@ -16,14 +18,16 @@ class MessageModel {
 
 const List<MessageModel> messageModel = [
   MessageModel(
-    name: 'Name',
-    gmail: 'Email',
-    subject: "Subject",
-    message: "Message",
-    hinttext: "How Can I help you?",
+    firstName: 'First Name',
+    lastName : 'Last Name',
+    gmail    : 'Email',
+    subject  : "Subject",
+    message  : "Message",
+    hinttext : "How Can I help you?",
   ),
 ];
 
-const String nameHintText = 'Enter your name...';
-const String gmailHintText = 'Enter your gmail...';
-const String subjectHintText = 'Enter your subject...';
+const String firstNameHintText = 'Enter your first name...';
+const String lastNameHintText  = 'Enter your last name...';
+const String gmailHintText     = 'Enter your gmail...';
+const String subjectHintText   = 'Enter your subject...';

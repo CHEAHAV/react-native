@@ -14,3 +14,4 @@ from .study.views import *
 from .skill.views import *
 from .teach_stack.views import *
 from .story.views import *
+from .message.views import *

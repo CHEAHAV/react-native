@@ -68,9 +68,13 @@ class _MessageState extends State<Message> with TickerProviderStateMixin {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(messageModel[0].name, style: AppStyle.bodyLarge),
+            Text(messageModel[0].firstName, style: AppStyle.bodyLarge),
             const SizedBox(height: 8),
-            TextForm(hintText: nameHintText),
+            TextForm(hintText: firstNameHintText),
+            const SizedBox(height: 10),
+            Text(messageModel[0].lastName, style: AppStyle.bodyLarge),
+            const SizedBox(height: 8),
+            TextForm(hintText: lastNameHintText),
             const SizedBox(height: 10),
             Text(messageModel[0].gmail, style: AppStyle.bodyLarge),
             const SizedBox(height: 8),
