@@ -20,7 +20,6 @@ class SkillPair extends StatelessWidget {
     this.onRightTap,
   });
 
-  // ── Single column ─────────────────────────────────────────────────────────
   Widget skillColumn(Skill skill, Animation<double> animation) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

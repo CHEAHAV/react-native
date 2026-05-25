@@ -1,10 +1,12 @@
 from icb.core.model import *
+from sqlalchemy import Text
 
 class MY_CORE_PARENT():
-    id     = Column(String(64), primary_key = True, index = True)
-    name   = Column(String(255))
-    image  = Column(String(255))
-    active = Column(Boolean, default = True, nullable= False)
+    id          = Column(String(64), primary_key = True, index = True)
+    name        = Column(String(255))
+    description = Column(Text)
+    image       = Column(String(255))
+    active      = Column(Boolean, default = True, nullable= False)
 
 class TBL_MY_CORE(MY_CORE_PARENT, CoreModel):
     pass

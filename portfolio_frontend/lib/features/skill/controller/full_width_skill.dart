@@ -75,6 +75,8 @@ class FullWidthSkill extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             skill.description,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               color: AppColors.textSub,
               fontSize: 12,

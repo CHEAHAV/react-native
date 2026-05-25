@@ -21,6 +21,7 @@ class MY_CORE_CRUD(CRUDAPI):
         return [
             {"field" : "id", "text" : "ID"},
             {"field" : "name", "text" : "Name"},
+            {"field" : "description", "text" : "Description"},
             {"field" : "image", "text" : "Image"},
             {"label" : "image_link", "concat": [{'field': 'image', 'separator': f"{os.getenv('APP_URL','')}/static/images/MyCore/" }], "text": "Image Link"},
             {"field" : "active", "text" : "Active"},

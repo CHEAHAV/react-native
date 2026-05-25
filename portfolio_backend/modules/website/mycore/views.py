@@ -36,11 +36,12 @@ async def get_my_core(
 
     data_list = [
         {
-            "id"        : m.id,
-            "name"      : m.name,
-            "image"     : m.image,
-            "image_link": f"{base_url}/static/images/MyCore/{m.image}" if m.image else "",
-            "active"    : m.active,
+            "id"         : m.id,
+            "name"       : m.name,
+            "description": m.description,
+            "image"      : m.image,
+            "image_link" : f"{base_url}/static/images/MyCore/{m.image}" if m.image else "",
+            "active"     : m.active,
         }
         for m in results
     ]
@@ -90,10 +91,11 @@ def save_image(image: UploadFile) -> str:
 
 @website.post("/my-cores", tags=["MyCore"], status_code=201)
 async def create_my_core(
-    name  : str  = Form(...,examples=[""]),
-    image : Optional[UploadFile] = File(None),
-    active: bool                 = Form(True),
-    db    : Session              = Depends(get_db),
+    name        : str                  = Form(...,examples=[""]),
+    description : str                  = Form(...,examples=[""]),
+    image       : Optional[UploadFile] = File(None),
+    active      : bool                 = Form(True),
+    db          : Session              = Depends(get_db),
 ):
     # 1. Generate a unique, prefixed ID
     new_id = generate_id(db)
@@ -107,6 +109,7 @@ async def create_my_core(
     new_item = TBL_MY_CORE(
         id            = new_id,
         name          = name,
+        description   = description,
         image         = image_filename,
         active        = active,
         company_id    = "SYSTEM",
