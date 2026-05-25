@@ -9,7 +9,8 @@ class MyprojectList extends StatelessWidget {
   const MyprojectList({
     super.key,
     required this.projects,
-    this.onContactTap, this.onProjectDetailPage,
+    this.onContactTap,
+    this.onProjectDetailPage,
   });
 
   final List<Project> projects;
@@ -41,7 +42,11 @@ class MyprojectList extends StatelessWidget {
                   return;
                 }
 
-                Navigator.pushNamed(context, AppRoute.projectRoute, arguments: index);
+                Navigator.pushNamed(
+                  context,
+                  AppRoute.projectRoute,
+                  arguments: index,
+                );
               },
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,

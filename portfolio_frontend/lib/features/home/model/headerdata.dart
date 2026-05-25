@@ -15,4 +15,5 @@ const List<HeaderData> headerdata = [
   HeaderData(id: '4', name: 'Profile', icon: Icons.search),
   HeaderData(id: '5', name: 'Project', icon: Icons.search),
   HeaderData(id: '6', name: 'Certification', icon: Icons.search),
+  HeaderData(id: '7', name: 'My Core', icon: Icons.search),
 ];
