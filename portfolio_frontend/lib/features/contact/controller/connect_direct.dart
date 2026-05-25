@@ -9,7 +9,6 @@ class ConnectDirect extends StatefulWidget {
   const ConnectDirect({super.key, required this.contactme});
 
   final List<ContactMe> contactme;
-  final int index = 0;
 
   @override
   State<ConnectDirect> createState() => _ConnectDirectState();
