@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:portfolio/api/repository/message_repository.dart';
 import 'package:portfolio/features/contact/controller/message_validation.dart';
 import 'package:portfolio/features/contact/model/message_model.dart';
+import 'package:portfolio/shared/components/lottie.dart';
 import 'package:portfolio/shared/components/text_button.dart';
 import 'package:portfolio/shared/components/textform.dart';
 import 'package:portfolio/shared/components/textformarray.dart';
@@ -18,6 +20,8 @@ class Message extends StatefulWidget {
 class _MessageState extends State<Message> with TickerProviderStateMixin {
   bool expanded = false;
   bool _isSending = false;
+  bool _showSuccessAnimation = false;
+  Timer? _successAnimationTimer;
   final _formKey = GlobalKey<FormState>();
   final _firstNameController = TextEditingController();
   final _lastNameController = TextEditingController();
@@ -58,13 +62,17 @@ class _MessageState extends State<Message> with TickerProviderStateMixin {
     _emailController.dispose();
     _subjectController.dispose();
     _messageController.dispose();
+    _successAnimationTimer?.cancel();
     super.dispose();
   }
 
   Future<void> _sendMessage() async {
     if (!_formKey.currentState!.validate() || _isSending) return;
 
-    setState(() => _isSending = true);
+    setState(() {
+      _isSending = true;
+      _showSuccessAnimation = false;
+    });
     try {
       await sendContactMessage(
         firstName: _firstNameController.text.trim(),
@@ -80,9 +88,13 @@ class _MessageState extends State<Message> with TickerProviderStateMixin {
       _emailController.clear();
       _subjectController.clear();
       _messageController.clear();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Message sent successfully')),
-      );
+      setState(() => _showSuccessAnimation = true);
+      _successAnimationTimer?.cancel();
+      _successAnimationTimer = Timer(const Duration(seconds: 3), () {
+        if (mounted) {
+          setState(() => _showSuccessAnimation = false);
+        }
+      });
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -159,6 +171,47 @@ class _MessageState extends State<Message> with TickerProviderStateMixin {
                 validator: MessageValidation.requiredField,
               ),
               const SizedBox(height: 10),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 3000),
+                child: _showSuccessAnimation
+                    ? Container(
+                        key: const ValueKey('success-overlay'),
+                        decoration: BoxDecoration(
+                          color: AppColors.bgColor.withValues(alpha: 0.70),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        alignment: Alignment.center,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const MyLottie(),
+                            const SizedBox(height: 16),
+                            Text(
+                              'Message Sent Successfully!',
+                              style: AppStyle.bodyLarge.copyWith(
+                                color: AppColors.textPrimary.withValues(
+                                  alpha: 0.70,
+                                ),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 20,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              "I'll get back to you soon!",
+                              style: AppStyle.bodyLarge.copyWith(
+                                color: AppColors.textPrimary.withValues(
+                                  alpha: 0.70,
+                                ),
+                                fontSize: 14,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    : const SizedBox.shrink(key: ValueKey('empty')),
+              ),
+              if (_showSuccessAnimation) const SizedBox(height: 10),
               Align(
                 alignment: Alignment.center,
                 child: AppTextButton(
