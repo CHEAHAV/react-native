@@ -165,7 +165,7 @@ class _CertificateDetailPageState extends State<CertificateDetailPage>
                       icon: actionButtonModel[1].icon,
                       label: actionButtonModel[1].label,
                       onTap: () {
-                        Navigator.pushNamed(context, AppRoute.profilePageRoute);
+                        Navigator.pushNamed(context, AppRoute.homePageRoute);
                       },
                       filled: false,
                     ),

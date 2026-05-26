@@ -3,7 +3,10 @@ import 'package:portfolio/api/model/api_model.dart';
 import 'package:portfolio/api/model/info.dart';
 import 'package:portfolio/api/repository/api_repository.dart';
 import 'package:portfolio/features/skill/model/skillbackend_message.dart';
+import 'package:portfolio/page/certificate/controller/action_button.dart';
+import 'package:portfolio/page/certificate/model/action_button_model.dart';
 import 'package:portfolio/page/skill/controller/skill_card.dart';
+import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/components/backend_message.dart';
 import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/style/style.dart';
@@ -185,6 +188,23 @@ class _SkillDetailPageState extends State<SkillDetailPage>
                                 ),
                               ),
                             ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.center,
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: SizedBox(
+                          width: MediaQuery.sizeOf(context).width,
+                          child: ActionButton(
+                            icon: actionButtonModel[1].icon,
+                            label: actionButtonModel[1].label,
+                            onTap: () {
+                              Navigator.pushNamed(context, AppRoute.skillPageRoute);
+                            },
+                            filled: false,
                           ),
                         ),
                       ),

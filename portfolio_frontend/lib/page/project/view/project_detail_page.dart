@@ -3,9 +3,12 @@ import 'package:portfolio/api/model/api_model.dart';
 import 'package:portfolio/api/model/info.dart';
 import 'package:portfolio/api/repository/api_repository.dart';
 import 'package:portfolio/features/home/model/homebackend_message.dart';
+import 'package:portfolio/page/certificate/controller/action_button.dart';
+import 'package:portfolio/page/certificate/model/action_button_model.dart';
 import 'package:portfolio/page/project/controller/meta_tile.dart';
 import 'package:portfolio/page/project/controller/project_card.dart';
 import 'package:portfolio/page/project/model/project_model.dart';
+import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/components/backend_message.dart';
 import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/style/style.dart';
@@ -169,7 +172,9 @@ class _ProjectDetailPageState extends State<ProjectDetailPage>
                         width: double.infinity,
                         decoration: BoxDecoration(
                           color: AppColors.card,
-                          borderRadius: BorderRadius.circular(AppStyle.radiusLg),
+                          borderRadius: BorderRadius.circular(
+                            AppStyle.radiusLg,
+                          ),
                           border: Border.all(color: AppColors.divider),
                         ),
                         child: Padding(
@@ -209,6 +214,26 @@ class _ProjectDetailPageState extends State<ProjectDetailPage>
                                 ),
                               ),
                             ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.center,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        child: SizedBox(
+                          width: MediaQuery.sizeOf(context).width,
+                          child: ActionButton(
+                            icon: actionButtonModel[1].icon,
+                            label: actionButtonModel[1].label,
+                            onTap: () {
+                              Navigator.pushNamed(
+                                context,
+                                AppRoute.homePageRoute,
+                              );
+                            },
+                            filled: false,
                           ),
                         ),
                       ),

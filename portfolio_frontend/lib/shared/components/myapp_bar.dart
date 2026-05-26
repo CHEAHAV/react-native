@@ -24,6 +24,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      automaticallyImplyLeading: false,
       title: Row(
         children: [
           Container(
@@ -64,7 +65,12 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
       actions: [
-        IconButton(onPressed: () {}, icon: Icon(headerdata[index].icon)),
+        IconButton(
+          onPressed: () {
+            Navigator.pushNamed(context, AppRoute.contactPageRoute);
+          },
+          icon: Icon(headerdata[index].icon),
+        ),
       ],
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1),
