@@ -8,6 +8,6 @@ class ButtonData {
 }
 
 const List<ButtonData> buttonData = [
-  ButtonData(icon: Icons.download, title: 'Download Resume'),
+  ButtonData(icon: Icons.download, title: 'Resume'),
   ButtonData(icon: Icons.message, title: 'Contact'),
 ];
