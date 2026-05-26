@@ -6,6 +6,7 @@ import 'package:portfolio/features/home/model/homebackend_message.dart';
 import 'package:portfolio/page/certificate/controller/certificate_card.dart';
 import 'package:portfolio/page/certificate/controller/action_button.dart';
 import 'package:portfolio/page/certificate/model/action_button_model.dart';
+import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/components/backend_message.dart';
 import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/theme/colors.dart';
@@ -163,7 +164,9 @@ class _CertificateDetailPageState extends State<CertificateDetailPage>
                     ActionButton(
                       icon: actionButtonModel[1].icon,
                       label: actionButtonModel[1].label,
-                      onTap: () {},
+                      onTap: () {
+                        Navigator.pushNamed(context, AppRoute.profilePageRoute);
+                      },
                       filled: false,
                     ),
                     const SizedBox(height: 32),

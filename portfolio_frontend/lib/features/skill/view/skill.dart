@@ -125,7 +125,7 @@ class _SkillPageState extends State<SkillPage>
                         end: Alignment.bottomRight,
                       ).createShader(bounds),
                       child: const Text(
-                        'My Tech Stack',
+                        'My Teach Stack',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 26,

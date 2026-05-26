@@ -123,7 +123,7 @@ class _DetailedExpertiseCardState extends State<DetailedExpertiseCard>
               onSkillDetailPage: (index) {
                 Navigator.pushNamed(
                   context,
-                  AppRoute.skillRoute,
+                  AppRoute.skillDetailRoute,
                   arguments: index,
                 );
               },

@@ -97,7 +97,7 @@ class _CertificationCardState extends State<CertificationCard>
                       }
                       Navigator.pushNamed(
                         context,
-                        AppRoute.certificateRoute,
+                        AppRoute.certificateDetailRoute,
                         arguments: index,
                       );
                     },

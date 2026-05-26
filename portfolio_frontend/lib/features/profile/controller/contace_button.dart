@@ -13,7 +13,7 @@ class ContaceButton extends StatelessWidget {
     return OutlinedButton.icon(
       onPressed:
           onContactTap ??
-          () => Navigator.pushNamed(context, AppRoute.contactRoute),
+          () => Navigator.pushNamed(context, AppRoute.contactPageRoute),
       icon: Icon(buttonData[1].icon, color: AppColors.textPrimary, size: 18),
       label: Text(
         buttonData[1].title,

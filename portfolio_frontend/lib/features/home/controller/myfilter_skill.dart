@@ -33,7 +33,7 @@ class MyFilterSkill extends StatelessWidget {
               }
               Navigator.pushNamed(
                 context,
-                AppRoute.projectRoute,
+                AppRoute.skillDetailRoute,
                 arguments: index,
               );
             },

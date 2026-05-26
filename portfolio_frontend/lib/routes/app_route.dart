@@ -1,9 +1,11 @@
 class AppRoute {
-  static const String bottomNavRoute   = '/bottomNav';
-  static const String contactRoute     = '/contact';
-  static const String profileRoute     = '/profile';
-  static const String projectRoute     = '/projectDetailPage';
-  static const String certificateRoute = '/certificateDetailPage';
-  static const String skillRoute       = '/skillDetailPage';
-  static const String mycoreRoute      = 'mycorePage';
+  static const String bottomNavRoute         = '/bottomNav';
+  static const String homePageRoute          = '/home';
+  static const String skillPageRoute         = '/skill';
+  static const String contactPageRoute       = '/contact';
+  static const String profilePageRoute       = '/profile';
+  static const String projectDetailRoute     = '/projectDetailPage';
+  static const String certificateDetailRoute = '/certificateDetailPage';
+  static const String skillDetailRoute       = '/skillDetailPage';
+  static const String mycoreDetailRoute      = 'mycorePage';
 }

@@ -8,6 +8,6 @@ class ActionButtonModel {
 }
 
 const List<ActionButtonModel> actionButtonModel = [
-  ActionButtonModel(icon: Icons.verified_outlined, label: 'Verify Credential'),
-  ActionButtonModel(icon: Icons.download_outlined, label: 'Download PDF'),
+  ActionButtonModel(icon: Icons.verified_outlined, label: 'Official Page'),
+  ActionButtonModel(icon: Icons.backspace_outlined, label: 'Back Button'),
 ];

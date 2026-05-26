@@ -34,7 +34,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             child: GestureDetector(
               onTap:
                   onProfileTap ??
-                  () => Navigator.pushNamed(context, AppRoute.profileRoute),
+                  () => Navigator.pushNamed(context, AppRoute.profilePageRoute),
               child: Padding(
                 padding: const EdgeInsets.all(2),
                 child: CircleAvatar(

@@ -30,7 +30,7 @@ class MyCoreList extends StatelessWidget {
               }
               Navigator.pushNamed(
                 context,
-                AppRoute.mycoreRoute,
+                AppRoute.mycoreDetailRoute,
                 arguments: index,
               );
             },

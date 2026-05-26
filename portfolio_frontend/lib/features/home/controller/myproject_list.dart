@@ -44,7 +44,7 @@ class MyprojectList extends StatelessWidget {
 
                 Navigator.pushNamed(
                   context,
-                  AppRoute.projectRoute,
+                  AppRoute.projectDetailRoute,
                   arguments: index,
                 );
               },

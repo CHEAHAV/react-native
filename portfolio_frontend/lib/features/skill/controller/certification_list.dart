@@ -51,7 +51,7 @@ class CertificationList extends StatelessWidget {
                 }
                 Navigator.pushNamed(
                   context,
-                  AppRoute.certificateRoute,
+                  AppRoute.certificateDetailRoute,
                   arguments: index,
                 );
               },

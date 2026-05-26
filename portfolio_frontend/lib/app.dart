@@ -34,16 +34,20 @@ class MyApp extends StatelessWidget {
         ),
       ),
       routes: {
-        AppRoute.bottomNavRoute: (context) => const BottomNav(),
-        AppRoute.contactRoute: (context) => const BottomNav(initialIndex: 2),
-        AppRoute.profileRoute: (context) => const BottomNav(initialIndex: 3),
-        AppRoute.projectRoute: (context) =>
+        AppRoute.bottomNavRoute  : (context) => const BottomNav(),
+        AppRoute.homePageRoute   : (context) => const BottomNav(initialIndex: 0),
+        AppRoute.skillPageRoute  : (context) => const BottomNav(initialIndex: 1),
+        AppRoute.contactPageRoute: (context) =>
+            const BottomNav(initialIndex: 2),
+        AppRoute.profilePageRoute: (context) =>
+            const BottomNav(initialIndex: 3),
+        AppRoute.projectDetailRoute: (context) =>
             const ProjectDetailPage(projectModel: []),
-        AppRoute.certificateRoute: (context) =>
+        AppRoute.certificateDetailRoute: (context) =>
             const CertificateDetailPage(actionButtonModel: []),
-        AppRoute.skillRoute: (context) =>
+        AppRoute.skillDetailRoute: (context) =>
             const SkillDetailPage(projectModel: []),
-        AppRoute.mycoreRoute: (context) =>
+        AppRoute.mycoreDetailRoute: (context) =>
             const MyCoreDetailPage(actionButtonModel: []),
       },
     );

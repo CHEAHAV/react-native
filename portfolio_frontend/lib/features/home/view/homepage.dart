@@ -7,6 +7,7 @@ import 'package:portfolio/features/home/controller/myfilter_skill.dart';
 import 'package:portfolio/features/home/controller/myinfo.dart';
 import 'package:portfolio/features/home/controller/myproject_list.dart';
 import 'package:portfolio/features/home/model/homebackend_message.dart';
+import 'package:portfolio/routes/app_route.dart';
 import 'package:portfolio/shared/components/backend_message.dart';
 import 'package:portfolio/shared/components/myapp_bar.dart';
 import 'package:portfolio/shared/components/appsearch_bar.dart';
@@ -35,6 +36,7 @@ class _HomePageState extends State<HomePage>
   late Animation<double> fadeIn;
   late Future<ApiModel> apiModelFuture;
   Info? _info;
+  String _searchQuery = '';
 
   @override
   void initState() {
@@ -62,6 +64,17 @@ class _HomePageState extends State<HomePage>
     setState(() {
       apiModelFuture = loadApiModel();
     });
+  }
+
+  void _onSearchChanged(String value) {
+    setState(() {
+      _searchQuery = value.trim().toLowerCase();
+    });
+  }
+
+  void _clearSearch() {
+    searchController.clear();
+    _onSearchChanged('');
   }
 
   @override
@@ -107,6 +120,22 @@ class _HomePageState extends State<HomePage>
               final skills = content.skill;
               final mycore = content.mycore;
               final projects = content.project;
+              final filteredSkills = _searchQuery.isEmpty
+                  ? skills
+                  : skills
+                      .where(
+                        (skill) =>
+                            skill.name.toLowerCase().contains(_searchQuery),
+                      )
+                      .toList();
+              final filteredProjects = _searchQuery.isEmpty
+                  ? projects
+                  : projects
+                      .where(
+                        (project) =>
+                            project.name.toLowerCase().contains(_searchQuery),
+                      )
+                      .toList();
               final info = content.info.isNotEmpty ? content.info.first : null;
               if (info == null) {
                 return BackendMessage(
@@ -130,9 +159,32 @@ class _HomePageState extends State<HomePage>
                         controller: searchController,
                         hinttext: 'Search Projects & Skills...',
                         prefixicon: const Icon(Icons.search, size: 24),
+                        onChanged: _onSearchChanged,
+                        onClear: _clearSearch,
                       ),
                       const SizedBox(height: 10),
-                      if (skills.isNotEmpty) MyFilterSkill(skills: skills),
+                      if (filteredSkills.isNotEmpty)
+                        MyFilterSkill(
+                          skills: filteredSkills,
+                          onSkillDetailPage: (index) {
+                            Navigator.pushNamed(
+                              context,
+                              AppRoute.skillDetailRoute,
+                              arguments: skills.indexOf(filteredSkills[index]),
+                            );
+                          },
+                        ),
+                      if (_searchQuery.isNotEmpty &&
+                          filteredSkills.isEmpty &&
+                          filteredProjects.isEmpty) ...[
+                        const SizedBox(height: 10),
+                        Center(
+                          child: Text(
+                            'No projects or skills found.',
+                            style: AppStyle.bodyMedium,
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 10),
                       MyInfo(info: info, onContactTap: widget.onContactTap),
                       if (mycore.isNotEmpty) ...[
@@ -141,10 +193,21 @@ class _HomePageState extends State<HomePage>
                         const SizedBox(height: 10),
                         MyCoreList(mycore: mycore),
                       ],
-                      if (projects.isNotEmpty) ...[
+                      if (filteredProjects.isNotEmpty) ...[
                         const SizedBox(height: 10),
                         Text("Featured Project", style: AppStyle.headline3),
-                        MyprojectList(projects: projects),
+                        MyprojectList(
+                          projects: filteredProjects,
+                          onProjectDetailPage: (index) {
+                            Navigator.pushNamed(
+                              context,
+                              AppRoute.projectDetailRoute,
+                              arguments: projects.indexOf(
+                                filteredProjects[index],
+                              ),
+                            );
+                          },
+                        ),
                       ],
                     ],
                   ),
