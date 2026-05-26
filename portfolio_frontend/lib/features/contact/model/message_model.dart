@@ -19,11 +19,11 @@ class MessageModel {
 const List<MessageModel> messageModel = [
   MessageModel(
     firstName: 'First Name',
-    lastName : 'Last Name',
-    gmail    : 'Email',
-    subject  : "Subject",
-    message  : "Message",
-    hinttext : "How Can I help you?",
+    lastName: 'Last Name',
+    gmail: 'Email',
+    subject: "Subject",
+    message: "Message",
+    hinttext: "How Can I help you?",
   ),
 ];
 
@@ -31,3 +31,8 @@ const String firstNameHintText = 'Enter your first name...';
 const String lastNameHintText  = 'Enter your last name...';
 const String gmailHintText     = 'Enter your gmail...';
 const String subjectHintText   = 'Enter your subject...';
+const String errormessage      = 'Could not send message';
+const String overlay           = 'success-overlay';
+const String successmessage    = 'Message Sent Successfully!';
+const String callback          = 'I\'ll get back to you soon!';
+const String emply             = 'empty';

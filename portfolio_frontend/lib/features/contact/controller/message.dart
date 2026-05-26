@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:portfolio/api/repository/message_repository.dart';
 import 'package:portfolio/features/contact/controller/message_validation.dart';
 import 'package:portfolio/features/contact/model/message_model.dart';
+import 'package:portfolio/features/contact/model/sending.dart';
 import 'package:portfolio/shared/components/lottie.dart';
 import 'package:portfolio/shared/components/text_button.dart';
 import 'package:portfolio/shared/components/textform.dart';
@@ -99,7 +100,7 @@ class _MessageState extends State<Message> with TickerProviderStateMixin {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Could not send message: $error')));
+      ).showSnackBar(SnackBar(content: Text('$errormessage: $error')));
     } finally {
       if (mounted) {
         setState(() => _isSending = false);
@@ -175,7 +176,7 @@ class _MessageState extends State<Message> with TickerProviderStateMixin {
                 duration: const Duration(milliseconds: 3000),
                 child: _showSuccessAnimation
                     ? Container(
-                        key: const ValueKey('success-overlay'),
+                        key: const ValueKey(overlay),
                         decoration: BoxDecoration(
                           color: AppColors.bgColor.withValues(alpha: 0.70),
                           borderRadius: BorderRadius.circular(20),
@@ -187,7 +188,7 @@ class _MessageState extends State<Message> with TickerProviderStateMixin {
                             const MyLottie(),
                             const SizedBox(height: 16),
                             Text(
-                              'Message Sent Successfully!',
+                              successmessage,
                               style: AppStyle.bodyLarge.copyWith(
                                 color: AppColors.textPrimary.withValues(
                                   alpha: 0.70,
@@ -198,7 +199,7 @@ class _MessageState extends State<Message> with TickerProviderStateMixin {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              "I'll get back to you soon!",
+                              callback,
                               style: AppStyle.bodyLarge.copyWith(
                                 color: AppColors.textPrimary.withValues(
                                   alpha: 0.70,
@@ -209,15 +210,15 @@ class _MessageState extends State<Message> with TickerProviderStateMixin {
                           ],
                         ),
                       )
-                    : const SizedBox.shrink(key: ValueKey('empty')),
+                    : const SizedBox.shrink(key: ValueKey(emply)),
               ),
               if (_showSuccessAnimation) const SizedBox(height: 10),
               Align(
                 alignment: Alignment.center,
                 child: AppTextButton(
-                  text: _isSending ? 'Sending...' : 'Send Message',
+                  text: _isSending ? sending[0].message : sending[1].message,
                   onPressed: _isSending ? null : _sendMessage,
-                  icon: _isSending ? Icons.hourglass_top : Icons.send,
+                  icon: _isSending ? sending[0].icon : sending[1].icon,
                 ),
               ),
             ],
